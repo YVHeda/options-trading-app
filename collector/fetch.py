@@ -1,0 +1,235 @@
+"""Collects Yahoo data into JSON for the site. Collects only; trading math lives in web/src/engine.
+
+Usage: python fetch.py --out DIR [--history DIR] [--previous URL] [--only AAPL,JPM] [--no-sentiment]
+"""
+import argparse
+import datetime as dt
+import json
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import yfinance as yf
+
+import sentiment
+from validate import (chain_ok, clean_side, is_relevant, num, pick_expiries, prices_ok, put_call)
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEXES = {"vix9d": "^VIX9D", "vix": "^VIX", "vix3m": "^VIX3M", "vix6m": "^VIX6M",
+           "irx": "^IRX", "tnx": "^TNX"}
+ETFS = ["SPY", "RSP", "HYG", "LQD", "IEF", "MTUM"]
+PAUSE = 0.25
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def retry(fn, tries=3):
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(4 * 3 ** i)
+
+
+def optional(fn, default):
+    """For fields the model can live without."""
+    try:
+        return fn()
+    except Exception as exc:
+        print(f"  note: {type(exc).__name__}: {str(exc)[:100]}")
+        return default
+
+
+def history(ticker, period):
+    h = retry(lambda: ticker.history(period=period, auto_adjust=False))
+    if h.empty:
+        raise ValueError("no price history")
+    col = "Adj Close" if "Adj Close" in h else "Close"
+    h = h[h[col].notna()]
+    return [d.strftime("%Y-%m-%d") for d in h.index], [round(float(c), 4) for c in h[col]]
+
+
+def option_data(ticker, spot, keep_legs=()):
+    today = dt.date.today()
+    expiries = pick_expiries(retry(lambda: ticker.options), today, {l["expiry"] for l in keep_legs})
+    chain, tot = [], dict(cv=0, pv=0, co=0, po=0)
+    for e in expiries:
+        time.sleep(PAUSE)
+        oc = retry(lambda: ticker.option_chain(e))
+        entry = {"expiry": e}
+        for side, frame, right in (("c", oc.calls, "call"), ("p", oc.puts, "put")):
+            tot[side + "v"] += int(frame.volume.fillna(0).sum())
+            tot[side + "o"] += int(frame.openInterest.fillna(0).sum())
+            keep = {l["strike"] for l in keep_legs if l["expiry"] == e and l["type"] == right}
+            entry[side] = clean_side(frame.to_dict("records"), spot, keep)
+        if entry["c"] and entry["p"]:
+            chain.append(entry)
+    return chain, put_call(tot)
+
+
+def fundamentals(ticker, info):
+    def annual_eps():
+        s = ticker.income_stmt.loc["Diluted EPS"].dropna().sort_index()
+        return [[d.strftime("%Y-%m-%d"), num(v, 3)] for d, v in s.items()]
+
+    return {
+        "eps": num(info.get("trailingEps")), "forwardEps": num(info.get("forwardEps")),
+        "annualEps": optional(annual_eps, []),
+        "bookValue": num(info.get("bookValue")), "debtToEquity": num(info.get("debtToEquity")),
+        "currentRatio": num(info.get("currentRatio")), "dividendRate": num(info.get("dividendRate")) or 0,
+        "marketCap": num(info.get("marketCap"), 0), "pe": num(info.get("trailingPE"), 2),
+        "pb": num(info.get("priceToBook"), 2), "beta": num(info.get("beta"), 3),
+        "roe": num(info.get("returnOnEquity"), 4),
+    }
+
+
+def catalysts(ticker):
+    cal = optional(lambda: ticker.calendar, {}) or {}
+    today = dt.date.today()
+    upcoming = [d for d in cal.get("Earnings Date", []) if d >= today]
+    stamps = optional(lambda: list(ticker.get_earnings_dates(limit=20).index), [])
+    past = sorted({d.strftime("%Y-%m-%d") for d in stamps if d.date() < today})
+    next_day = min(upcoming) if upcoming else None
+    ex = cal.get("Ex-Dividend Date")
+    return {"nextEarnings": next_day.isoformat() if next_day else None,
+            # A pre-market report hits options expiring the same day; an evening one does not.
+            "beforeOpen": any(d.date() == next_day and d.hour < 12 for d in stamps),
+            "earningsEstimated": bool(cal.get("Is Earnings Date Estimate", True)),
+            "pastEarnings": past, "exDividend": ex.isoformat() if ex else None}
+
+
+def headlines(ticker, symbol, name):
+    out = []
+    for item in optional(lambda: ticker.get_news(count=30), []) or []:
+        c = item.get("content") or {}
+        title = c.get("title")
+        if not title or not c.get("pubDate") or not is_relevant(symbol, name, title):
+            continue
+        url = (c.get("canonicalUrl") or {}).get("url") or ""
+        out.append({"title": title, "publisher": (c.get("provider") or {}).get("displayName"),
+                    "url": url if url.startswith("https://") else None, "time": c["pubDate"]})
+    return sorted(out, key=lambda n: n["time"], reverse=True)[:12]
+
+
+def previous(base, path):
+    if not base:
+        return None
+    try:
+        with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=20) as r:
+            return json.load(r)
+    except Exception:
+        return None
+
+
+def collect_ticker(symbol, keep_legs, base):
+    t = yf.Ticker(symbol)
+    info = retry(lambda: t.info)
+    price = num(info.get("regularMarketPrice"))
+    if not price or not info.get("regularMarketTime"):
+        raise ValueError("no quote")
+    dates, closes = history(t, "10y")
+    if not prices_ok(closes):
+        raise ValueError("unusable price history")
+    asof = dt.datetime.fromtimestamp(info["regularMarketTime"], dt.timezone.utc).isoformat()
+    name = info.get("longName") or symbol
+    chain, pc = option_data(t, price, keep_legs)
+    data = {
+        "symbol": symbol, "name": name, "sector": info.get("sector") or "Other",
+        "industry": info.get("industry"), "asOf": asof, "price": price,
+        "prevClose": num(info.get("regularMarketPreviousClose")),
+        "dates": dates, "closes": closes, "fundamentals": fundamentals(t, info),
+        "catalysts": catalysts(t), "news": headlines(t, symbol, name),
+        "chain": chain, "putCall": pc, "chainAsOf": now().isoformat(), "chainSpot": price,
+    }
+    if not chain_ok(chain, price):
+        # Yahoo blanks quotes after hours. Keep the last live chain with the spot it was quoted at.
+        old = previous(base, f"t/{symbol}.json")
+        if not old or not chain_ok(old["chain"], old["chainSpot"]):
+            raise ValueError("no live option quotes")
+        for k in ("chain", "putCall", "chainAsOf", "chainSpot"):
+            data[k] = old[k]
+        print(f"  {symbol}: kept option quotes from {data['chainAsOf']}")
+    return data
+
+
+def collect_market():
+    out = {"asOf": now().isoformat(), "series": {}}
+    for key, symbol in {**INDEXES, **{e.lower(): e for e in ETFS}}.items():
+        d, c = history(yf.Ticker(symbol), "2y")
+        out["series"][key] = {"dates": d, "closes": c}
+    spy = yf.Ticker("SPY")
+    _, out["putCall"] = option_data(spy, out["series"]["spy"]["closes"][-1])
+    return out
+
+
+def write(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--history")
+    ap.add_argument("--previous", help="base URL of the published data, used when a refresh fails")
+    ap.add_argument("--only")
+    ap.add_argument("--no-sentiment", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out)
+    tickers = a.only.split(",") if a.only else json.loads(
+        (ROOT / "config/universe.json").read_text(encoding="utf-8"))["tickers"]
+
+    open_file = Path(a.history) / "open.json" if a.history else None
+    open_picks = json.loads(open_file.read_text(encoding="utf-8")) if open_file and open_file.exists() else []
+
+    good, status = {}, {}
+    for s in tickers:
+        legs = [l for p in open_picks if p["symbol"] == s for l in p["legs"]]
+        try:
+            good[s] = collect_ticker(s, legs, a.previous)
+            status[s] = "fresh"
+            print(f"ok   {s}")
+        except Exception as exc:
+            print(f"FAIL {s}: {type(exc).__name__}: {str(exc)[:160]}")
+            old = previous(a.previous, f"t/{s}.json")
+            status[s] = "stale" if old else "missing"
+            if old:
+                write(out / "t" / f"{s}.json", old)
+        time.sleep(PAUSE)
+
+    if a.no_sentiment:
+        for d in good.values():
+            for n in d["news"]:
+                n["score"] = None
+        source = "unavailable"
+    else:
+        source = sentiment.score_all({s: d["news"] for s, d in good.items()})
+    for s, d in good.items():
+        d["sentimentSource"] = source
+        write(out / "t" / f"{s}.json", d)
+
+    try:
+        market = collect_market()
+        market["stale"] = False
+    except Exception as exc:
+        print(f"FAIL market: {type(exc).__name__}: {str(exc)[:160]}")
+        market = previous(a.previous, "market.json")
+        if not market:
+            sys.exit("no market data and nothing to fall back on")
+        market["stale"] = True
+    write(out / "market.json", market)
+    write(out / "status.json", {"generated": now().isoformat(), "tickers": status})
+
+    fresh = sum(v == "fresh" for v in status.values())
+    print(f"RESULT fresh={fresh}/{len(tickers)} sentiment={source}")
+    if fresh < len(tickers) / 2:
+        sys.exit("over half the tickers failed; not publishing")
+
+
+if __name__ == "__main__":
+    main()

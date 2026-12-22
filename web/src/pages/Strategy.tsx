@@ -1,0 +1,186 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { toLegs } from '../engine/pricing.ts'
+import { profitCurve, type Evaluated, type Goal } from '../engine/ranking.ts'
+import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
+import { day, legText, pct, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
+import { Ruler } from '../ui/Ruler.tsx'
+import { useStored, type Loaded } from '../ui/state.ts'
+import type { HorizonResult } from '../worker.ts'
+
+interface Props { l: Loaded; h: HorizonResult }
+const GOALS: Record<Goal, string> = { balanced: 'Balanced', return: 'Highest expected return', probability: 'Best chance of profit' }
+const ROBUST: Record<Evaluated['robustness'], [string, string]> = {
+  'no view needed': ['Works without a price view', 'Expected profit stays positive even with the forecast’s directional inputs removed. The edge comes from volatility pricing.'],
+  'survives half': ['Works if the forecast is half right', 'Expected profit stays positive with the directional inputs cut in half, but not without them.'],
+  'needs forecast': ['Needs the forecast to be right', 'Cutting the directional inputs in half turns the expected profit negative.'],
+}
+export const sorted = (h: HorizonResult, goal: Goal) => [...h.ranking.qualified].sort((a, b) => b.scores[goal] - a.scores[goal])
+
+function useCurves(e: Evaluated, { l, h }: Props) {
+  return useMemo(() => {
+    const sf = l.result.analysis.surface, f = h.forecast, [a, b] = f.range95
+    const near = [...e.legs.map(x => x.contract.strike), ...e.breakevens.filter(x => x > a * 0.8 && x < b * 1.2)]
+    const lo = Math.min(a, ...near) * 0.97, hi = Math.max(b, ...near) * 1.03
+    const prices = Array.from({ length: 161 }, (_, i) => lo + (hi - lo) * i / 160), front = Math.min(...e.legs.map(x => x.contract.days))
+    return { prices, exit: [...profitCurve(e, sf, prices, f.days)], expiry: [...profitCurve(e, sf, prices, front)] }
+  }, [e, l, h])
+}
+
+export function Strategy({ l, h, onHorizon }: Props & { onHorizon: (id: string) => void }) {
+  const [goal, setGoal] = useStored<Goal>('goal', 'balanced', ['balanced', 'return', 'probability']), [i, setI] = useState(0)
+  const list = useMemo(() => sorted(h, goal), [h, goal])
+  useEffect(() => setI(0), [list])
+  const e = list[Math.min(i, list.length - 1)] as Evaluated | undefined
+  return (
+    <>
+      <div className="controls">
+        <label className="quiet" htmlFor="goal">Rank by</label>
+        <select id="goal" value={goal} onChange={x => setGoal(x.target.value as Goal)}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      </div>
+      <div className="grid">
+        {e ? <Ticket e={e} l={l} h={h} top={i === 0} /> : <NoTrade l={l} h={h} />}
+        {e && <Payoff e={e} l={l} h={h} />}
+        {e && <GreeksPanel e={e} />}
+        {list.length > 1 && (
+          <section className="panel w12">
+            <h2>All trades that clear costs</h2>
+            <p className="quiet small">{h.ranking.considered} combinations tested, {list.length} qualified{list.length > 15 && ', top 15 shown'}. Select one to see its ticket.</p>
+            <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
+              <thead><tr><th>Strategy</th><th>Legs</th><th>Expiry</th><th className="r">Cost</th><th className="r">Max loss</th><th className="r">Expected return on risk</th><th className="r">Chance of profit</th><th>Depends on forecast</th></tr></thead>
+              <tbody>{list.slice(0, 15).map((x, j) => (
+                <tr key={j} className={x === e ? 'on' : ''}>
+                  <td><button className="btn" aria-pressed={x === e} onClick={() => { setI(j); scrollTo({ top: 0 }) }}>{x.kind}</button></td>
+                  <td>{shortLegs(toLegs(x.legs))}</td>
+                  <td>{[...new Set(x.legs.map(y => y.contract.expiry))].sort().map(y => day(y, true)).join(' / ')}</td>
+                  <td className="r">{x.entry >= 0 ? usd(x.entry * 100, 0) : `${usd(-x.entry * 100, 0)} credit`}</td>
+                  <td className="r">{usd(x.maxLoss, 0)}</td><td className="r">{signedPct(x.returnOnRisk)}</td><td className="r">{pct(x.probProfit)}</td><td>{ROBUST[x.robustness][0]}</td>
+                </tr>))}</tbody>
+            </table></div>
+          </section>
+        )}
+        <Compare l={l} goal={goal} now={h.id} onHorizon={onHorizon} />
+      </div>
+    </>
+  )
+}
+
+function Ticket({ e, l, h, top }: Props & { e: Evaluated; top: boolean }) {
+  const c = useCurves(e, { l, h }), [tag, why] = ROBUST[e.robustness], multi = e.legs.some(x => x.contract.expiry !== e.frontExpiry)
+  return (
+    <section className="ticket">
+      <div className="head" style={{ marginBottom: 0 }}><h2 style={{ fontSize: '1.5rem' }}>{e.kind}</h2><span className="tag">{tag}</span></div>
+      <p className="quiet">{top ? 'Top-ranked trade' : 'Selected trade'} for a {e.outlook} outlook. Close it by {day(e.exitDate, true)}.</p>
+      <ul className="legs">{toLegs(e.legs).map((x, j) => {
+        const k = e.legs[j].contract, fill = k.mid + Math.sign(x.qty) * l.cfg.costs.slippage * k.half
+        return (
+          <li key={j} className="num">
+            <span className="side">{x.qty > 0 ? 'Buy' : 'Sell'}</span><span>{legText(x).replace(/^(Buy|Sell) /, '')}</span>
+            <span className="fill">near {usd(fill)} (bid {usd(k.bid)}, ask {usd(k.ask)})</span>
+          </li>
+        )
+      })}</ul>
+      <Ruler spot={l.result.analysis.surface.spot} range={h.forecast.range80} breakevens={e.breakevens} prices={c.prices} profit={c.exit}
+        strikes={e.legs.map(x => ({ strike: x.contract.strike, qty: x.qty, right: x.contract.right }))} />
+      <div className="legend" style={{ margin: '-8px 0 20px' }}>
+        <span><i style={{ background: 'var(--orange)' }} />Profitable at the planned exit</span><span><i style={{ background: 'var(--blue)' }} />80% forecast range</span>
+      </div>
+      <dl className="stat">
+        <div><dt>{e.entry >= 0 ? 'You pay' : 'You receive'}</dt><dd>{usd(Math.abs(e.entry) * 100, 0)}</dd></div>
+        <div><dt>Most you can lose</dt><dd>{usd(e.maxLoss, 0)}</dd></div>
+        <div><dt>Most you can make</dt><dd>{multi ? 'Varies' : usd(e.maxProfit, 0)}</dd></div>
+        <div><dt>Breakeven at expiry</dt><dd>{e.breakevens.length ? e.breakevens.map(b => usd(b)).join(', ') : 'None'}</dd></div>
+        <div><dt>Chance of profit</dt><dd>{pct(e.probProfit)}</dd></div>
+        <div><dt>Expected profit</dt><dd>{signedUsd(e.ev)}</dd></div>
+        <div><dt>Expected return on risk</dt><dd>{signedPct(e.returnOnRisk)}</dd></div>
+        <div><dt>Average of worst 5%</dt><dd>{usd(-e.tailLoss, 0)}</dd></div>
+      </dl>
+      <p className="small quiet prose" style={{ marginTop: 16 }}>
+        Per one unit of the trade (100 shares per contract), after spreads, commissions and interest. {why}
+        {e.probProfit < 0.4 && ' This trade loses more often than it wins and relies on occasional larger gains.'}
+      </p>
+      {e.warnings.length > 0 && <ul className="warns">{e.warnings.map(w => <li key={w}>{w}</li>)}</ul>}
+    </section>
+  )
+}
+
+function NoTrade({ l, h }: Props) {
+  const c = h.ranking.closest, sym = l.data.symbol
+  return (
+    <section className="ticket none">
+      <h2 style={{ fontSize: '1.5rem' }}>No trade</h2>
+      <p className="prose" style={{ marginTop: 8 }}>
+        {h.ranking.considered === 0
+          ? `${sym} has no liquid options that last at least ${h.forecast.days} days. Try a shorter holding period.`
+          : `None of ${h.ranking.considered} combinations is expected to return at least ${pct(l.cfg.ranking.minReturnOnRisk)} of the money at risk after costs. ${sym} options look fairly priced for this forecast.`}
+      </p>
+      {c && <p className="quiet prose" style={{ marginTop: 10 }}>The closest was a {c.kind.toLowerCase().replace('leaps', 'LEAPS')} ({toLegs(c.legs).map(legText).join('; ')}) with an expected return on risk of {signedPct(c.returnOnRisk)}.</p>}
+    </section>
+  )
+}
+
+function Payoff({ e, l, h }: Props & { e: Evaluated }) {
+  const v = useCurves(e, { l, h }), spot = l.result.analysis.surface.spot, multi = e.legs.some(x => x.contract.expiry !== e.frontExpiry)
+  const build = useCallback((c: Colors) => {
+    const rule = { color: c.ink2, type: 'solid' as const, width: 1 }
+    return {
+      grid: { left: 8, right: 16, top: 28, bottom: 24, containLabel: true },
+      tooltip: {
+        ...tip(c), trigger: 'axis' as const,
+        formatter: (p: unknown) => { const i = (p as { dataIndex: number }[])[0].dataIndex; return `Stock at ${usd(v.prices[i])}<br/>Planned exit ${signedUsd(v.exit[i])}<br/>Expiry ${signedUsd(v.expiry[i])}` },
+      },
+      xAxis: { type: 'value' as const, min: v.prices[0], max: v.prices[160], name: 'Stock price', nameLocation: 'middle' as const, nameGap: 28, ...axis(c), splitLine: { show: false }, axisLabel: { color: c.ink2, hideOverlap: true, showMinLabel: false, showMaxLabel: false, formatter: (x: number) => usd(x, 0) } },
+      yAxis: { type: 'value' as const, ...axis(c), axisLabel: { color: c.ink2, formatter: (x: number) => usd(x, 0) } },
+      series: [
+        { type: 'line' as const, data: v.prices.map((p, i) => [p, v.exit[i]]), symbol: 'none', color: c.orange, lineStyle: { width: 3 }, markLine: { symbol: 'none', silent: true, lineStyle: rule, label: { formatter: 'Price now', color: c.ink2 }, data: [{ xAxis: spot }] } },
+        { type: 'line' as const, data: v.prices.map((p, i) => [p, v.expiry[i]]), symbol: 'none', color: c.blue, lineStyle: { width: 2 }, markLine: { symbol: 'none', silent: true, lineStyle: rule, label: { show: false }, data: [{ yAxis: 0 }] } },
+      ],
+    }
+  }, [v, spot])
+  return (
+    <section className="panel w8">
+      <h2>Profit and loss by stock price</h2>
+      <Chart build={build} height={320} label="Profit at the planned exit and at expiry, by stock price"
+        legend={c => [{ color: c.orange, name: `Planned exit, ${day(e.exitDate, true)}`, line: true }, { color: c.blue, name: `${multi ? 'First expiry' : 'Expiry'}, ${day(e.frontExpiry, true)}`, line: true }]}
+        table={{ head: ['Stock price', 'Planned exit', 'Expiry'], rows: v.prices.flatMap((p, i) => (i % 8 ? [] : [[usd(p), signedUsd(v.exit[i]), signedUsd(v.expiry[i])]])) }} />
+    </section>
+  )
+}
+
+function GreeksPanel({ e }: { e: Evaluated }) {
+  const g = e.greeks, m = (x: number) => signedUsd(x, Math.abs(x) < 10 ? 2 : 0)
+  const rows: [string, string, string][] = [
+    ['Delta', m(g.delta), 'if the stock rises $1'],
+    ['Gamma', g.gamma.toFixed(2).replace('-', '−'), 'change in delta per $1 move'],
+    ['Theta', m(g.theta), 'per day from time passing'],
+    ['Vega', m(g.vega), 'if implied volatility rises 1 point'],
+    ['Rho', m(g.rho), 'if interest rates rise 1 point'],
+  ]
+  return (
+    <section className="panel w4">
+      <h2>Greeks</h2>
+      <p className="quiet small">What one unit gains or loses today.</p>
+      <table><tbody>{rows.map(([n, v, t]) => <tr key={n}><td><strong>{n}</strong><div className="small quiet">{t}</div></td><td className="r">{v}</td></tr>)}</tbody></table>
+    </section>
+  )
+}
+
+function Compare({ l, goal, now, onHorizon }: { l: Loaded; goal: Goal; now: string; onHorizon: (id: string) => void }) {
+  const same = sorted(l.result.horizons[0], goal), longest = (x: Evaluated) => Math.max(...x.legs.map(y => y.contract.days))
+  const groups = ([['Expires within 60 days', 0, 60], ['60 to 270 days', 60, 270], ['LEAPS, 270 days or more', 270, 9999]] as const)
+    .map(([label, a, b]) => ({ label, e: same.find(x => longest(x) >= a && longest(x) < b) }))
+  const cells = (e?: Evaluated) => e
+    ? <><td>{e.kind} <span className="quiet">{shortLegs(toLegs(e.legs))}</span></td><td className="r">{usd(e.maxLoss, 0)}</td><td className="r">{signedPct(e.returnOnRisk)}</td><td className="r">{pct(e.probProfit)}</td><td className="r">{pct(e.tailLoss / e.maxLoss)}</td></>
+    : <><td className="quiet">No trade</td><td /><td /><td /><td /></>
+  const head = (first: string) => <thead><tr><th>{first}</th><th>Best trade</th><th className="r">Max loss</th><th className="r">Expected return on risk</th><th className="r">Chance of profit</th><th className="r">Risk lost in worst 5%</th></tr></thead>
+  return (
+    <section className="panel w12">
+      <h2>Short-dated or LEAPS?</h2>
+      <p className="quiet small">Best trade for each holding period. Longer holds tie up money longer, so weigh the return against the time.</p>
+      <div className="scroll"><table className="dense" style={{ margin: '10px 0 24px' }}>{head('Holding period')}
+        <tbody>{l.result.horizons.map(h => <tr key={h.id} className={h.id === now ? 'on' : ''}><td><button className="btn" onClick={() => onHorizon(h.id)}>{h.label}</button></td>{cells(sorted(h, goal)[0])}</tr>)}</tbody></table></div>
+      <h3>Which option length suits a 2-3 week hold</h3>
+      <div className="scroll"><table className="dense" style={{ marginTop: 6 }}>{head('Option length')}
+        <tbody>{groups.map(g => <tr key={g.label}><td>{g.label}</td>{cells(g.e)}</tr>)}</tbody></table></div>
+    </section>
+  )
+}

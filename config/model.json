@@ -1,0 +1,21 @@
+{
+  "paths": 20000,
+  "seed": 20261222,
+  "horizons": [
+    { "id": "swing", "label": "2-3 weeks", "days": 21 },
+    { "id": "quarter", "label": "3 months", "days": 91 },
+    { "id": "leap", "label": "1 year", "days": 365 }
+  ],
+  "tilts": {
+    "momentum": { "enabled": false, "cap": 0.25, "weightByDays": [[30, 1], [91, 0.5], [365, 0]] },
+    "value": { "enabled": true, "cap": 0.25, "weightByDays": [[30, 0], [91, 0.5], [365, 1]] },
+    "news": { "enabled": true, "cap": 0.1, "weightByDays": [[21, 0.7], [91, 0.3], [365, 0]] }
+  },
+  "newsHalfLifeDays": 2,
+  "overreaction": { "z": 2, "lookbackDays": 21, "shrink": 0.7 },
+  "volatility": { "impliedWeight": 0.75, "riskOffLift": 0.15 },
+  "graham": { "maxGrowth": 15, "aaaSpreadOverTreasury": 1.0, "bearishWeight": 0 },
+  "liquidity": { "minOpenInterest": 50, "maxSpreadPct": 0.15, "maxSpreadAbs": 0.1 },
+  "costs": { "slippage": 0.75, "commissionPerContract": 0.65 },
+  "ranking": { "minReturnOnRisk": 0.02, "tailWeight": 0.2, "lossOddsWeight": 0.5 }
+}

@@ -1,0 +1,43 @@
+export type Right = 'call' | 'put'
+/** [strike, bid, ask, volume, open interest] */
+export type Quote = [number, number, number, number, number]
+export interface ChainExpiry { expiry: string; c: Quote[]; p: Quote[] }
+
+export interface Fundamentals {
+  eps: number | null; forwardEps: number | null; annualEps: [string, number | null][]
+  bookValue: number | null; debtToEquity: number | null; currentRatio: number | null
+  dividendRate: number; marketCap: number | null; pe: number | null; pb: number | null
+  beta: number | null; roe: number | null
+}
+export interface NewsItem { title: string; publisher: string | null; url: string | null; time: string; score: number | null }
+
+export interface TickerData {
+  symbol: string; name: string; sector: string; industry: string | null
+  asOf: string; price: number; prevClose: number | null
+  dates: string[]; closes: number[]
+  fundamentals: Fundamentals
+  catalysts: { nextEarnings: string | null; beforeOpen: boolean; earningsEstimated: boolean; pastEarnings: string[]; exDividend: string | null }
+  news: NewsItem[]; sentimentSource: string
+  chain: ChainExpiry[]; chainAsOf: string; chainSpot: number
+  putCall: { volume: number | null; openInterest: number | null }
+}
+export interface Series { dates: string[]; closes: number[] }
+export interface MarketData {
+  asOf: string; stale: boolean; series: Record<string, Series>
+  putCall: { volume: number | null; openInterest: number | null }
+}
+
+export interface Leg { right: Right; strike: number; expiry: string; qty: number }
+
+export interface ModelConfig {
+  paths: number; seed: number
+  horizons: { id: string; label: string; days: number }[]
+  tilts: Record<'momentum' | 'value' | 'news', { enabled: boolean; cap: number; weightByDays: number[][] }>
+  newsHalfLifeDays: number
+  overreaction: { z: number; lookbackDays: number; shrink: number }
+  volatility: { impliedWeight: number; riskOffLift: number }
+  graham: { maxGrowth: number; aaaSpreadOverTreasury: number; bearishWeight: number }
+  liquidity: { minOpenInterest: number; maxSpreadPct: number; maxSpreadAbs: number }
+  costs: { slippage: number; commissionPerContract: number }
+  ranking: { minReturnOnRisk: number; tailWeight: number; lossOddsWeight: number }
+}

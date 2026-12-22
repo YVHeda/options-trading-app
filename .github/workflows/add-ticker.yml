@@ -1,0 +1,31 @@
+name: Add ticker
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "Stock symbol, e.g. ADBE. Large companies with active options work best."
+        required: true
+permissions:
+  contents: write
+  actions: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -q -r collector/requirements.txt
+      - run: python collector/add_ticker.py "$TICKER"
+        env:
+          TICKER: ${{ inputs.ticker }}
+      - name: Commit and refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Nothing to add"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -am "Add ticker to the universe"
+          git push -q
+          # Commits made by a workflow do not trigger other workflows, so start the refresh here.
+          gh workflow run refresh.yml

@@ -1,0 +1,88 @@
+name: Refresh data
+on:
+  # UTC. The first three fall inside US market hours in both winter and summer time;
+  # the last is after the close. Odd minutes avoid GitHub's top-of-hour queue.
+  schedule:
+    - cron: "7 15 * * 1-5"
+    - cron: "37 17 * * 1-5"
+    - cron: "37 19 * * 1-5"
+    - cron: "47 21 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["web/**", "config/**", "collector/**", ".github/workflows/refresh.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # commits history to the data branch
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip }
+      - uses: actions/setup-node@v7
+        with: { node-version: "26", cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: finbert-v1
+      - run: pip install -q -r collector/requirements.txt
+      - name: Install headline scoring
+        # Optional: without it, news counts as neutral and the site says so.
+        continue-on-error: true
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers
+      - run: npm ci
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - name: Load history
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q --depth 1 origin data
+            git worktree add -q -B data ../history origin/data
+          else
+            git worktree add -q --orphan -b data ../history
+          fi
+      - name: Fetch from Yahoo
+        run: >
+          python collector/fetch.py --out web/public/data --history ../history
+          --previous https://yvheda.github.io/options-trading-app/data
+      - name: Compute forecasts
+        working-directory: web
+        # Forecasts are logged once a day, from mid-afternoon on.
+        run: |
+          LOG=""; [ "$(date -u +%H)" -ge 19 ] && LOG="--log"
+          node scripts/prepare.ts --history ../../history $LOG
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: web/dist }
+      - name: Save history
+        working-directory: ../history
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "History $(date -u +%F)"
+            git push -q origin data
+          fi
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

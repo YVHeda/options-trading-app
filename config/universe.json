@@ -1,0 +1,15 @@
+{
+  "tickers": [
+    "AAPL", "MSFT", "NVDA", "AVGO", "ORCL", "CRM",
+    "GOOGL", "META", "NFLX", "DIS", "TMUS",
+    "AMZN", "HD", "MCD", "LOW", "NKE",
+    "WMT", "COST", "PG", "KO", "PEP",
+    "JPM", "BAC", "GS", "V", "MA", "AXP",
+    "LLY", "UNH", "JNJ", "ABBV", "MRK", "ABT",
+    "CAT", "GE", "HON", "UNP", "RTX", "DE",
+    "XOM", "CVX", "COP",
+    "LIN", "SHW", "FCX",
+    "NEE", "SO", "DUK",
+    "PLD", "AMT"
+  ]
+}
