@@ -72,7 +72,7 @@ function Search({ s, tab }: { s: Summary; tab: string }) {
   }
   const go = (symbol: string) => { location.hash = `#/${encodeURIComponent(symbol)}/${tab}` }
   return (
-    <form className="pick" role="search" onSubmit={e => {
+    <form className="pick find" role="search" onSubmit={e => {
       e.preventDefault()
       const t = q.trim(), hit = find(t) ?? (t.length > 2 ? s.rows.find(r => r.name.toLowerCase().includes(t.toLowerCase())) : undefined)
       if (t) go(hit?.symbol ?? t.toUpperCase())

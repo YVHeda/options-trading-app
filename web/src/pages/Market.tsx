@@ -4,6 +4,7 @@ import type { PickLine, Summary, SummaryRow } from '../engine/summary.ts'
 import { Board, QuoteBoard, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { levelOf } from '../engine/strategies.ts'
+import { Swap } from '../ui/Icon.tsx'
 import { day, pct, signedPct, usd } from '../ui/format.ts'
 import type { Mine, Settings } from '../ui/state.ts'
 
@@ -103,7 +104,7 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
             <thead><tr>{cols.map(c => (
               <th key={c.key} className={c.right ? 'r' : ''} title={c.title} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
                 <button onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? (sort.dir === 1 ? -1 : 1) : c.right || c.key === 'pick' || c.key === 'vol' ? -1 : 1 })}>
-                  {c.label}<span aria-hidden="true">{sort.key === c.key ? (sort.dir === 1 ? '▲' : '▼') : ''}</span>
+                  {c.label}{sort.key === c.key && <Swap on={sort.dir === -1} a="up" b="down" />}
                 </button>
               </th>))}</tr></thead>
             <tbody>{(more ? rows : rows.slice(0, SHOWN)).map(r => <tr key={r.symbol}>{cols.map(c => <td key={c.key} className={c.right ? 'r' : ''}>{c.show(r)}</td>)}</tr>)}</tbody>

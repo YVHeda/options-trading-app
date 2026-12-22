@@ -6,6 +6,7 @@ import { profitCurve, type Evaluated, type Goal, type Group } from '../engine/ra
 import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, pct, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
+import { Swap } from '../ui/Icon.tsx'
 import { Ruler } from '../ui/Ruler.tsx'
 import { useStored, type Loaded, type Mine } from '../ui/state.ts'
 import type { HorizonResult } from '../worker.ts'
@@ -139,7 +140,7 @@ function Track({ e, symbol, opened, mine }: { e: Evaluated; symbol: string; open
   return (
     <div className="stack" style={{ marginTop: 18 }}>
       {!on && max !== null && total > max && <p className="banner" style={{ margin: 0 }}>Adding this would put {usd(total, 0)} at risk, over your {usd(max, 0)} total limit.</p>}
-      <p className="num"><button className="btn" disabled={on} onClick={() => mine.setTrades([...mine.trades, { id: `${Date.now()}`, symbol, opened, exit: e.exitDate, kind: e.kind, legs, entry: e.entry, maxLoss: e.maxLoss, expected: e.returnOnRisk, group: e.group }])}>{on ? 'Tracking' : 'Track this trade'}</button> <span className="quiet small">{on ? <>See it in <a href="#/mine">My limits and trades</a>.</> : 'Saves it in this browser as a paper trade. No order is placed.'}</span></p>
+      <p className="num"><button className="btn" disabled={on} onClick={() => mine.setTrades([...mine.trades, { id: `${Date.now()}`, symbol, opened, exit: e.exitDate, kind: e.kind, legs, entry: e.entry, maxLoss: e.maxLoss, expected: e.returnOnRisk, group: e.group }])}><Swap on={on} a="plus" b="check" />{on ? 'Tracking' : 'Track this trade'}</button> <span className="quiet small">{on ? <>See it in <a href="#/mine">My limits and trades</a>.</> : 'Saves it in this browser as a paper trade. No order is placed.'}</span></p>
     </div>
   )
 }

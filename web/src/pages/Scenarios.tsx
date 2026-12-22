@@ -4,7 +4,7 @@ import { toLegs } from '../engine/pricing.ts'
 import type { Goal } from '../engine/ranking.ts'
 import { heatmap, presets, scenarioProfit } from '../engine/scenarios.ts'
 import { Board, Sheet } from '../ui/Board.tsx'
-import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
+import { axis, blend, Chart, readable, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
 import { useStored, type Loaded } from '../ui/state.ts'
 import type { HorizonResult } from '../worker.ts'
@@ -28,7 +28,7 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
     return { moves, z: e ? heatmap(e, sf, moves.map(m => sf.spot * (1 + m)), IVS.map(x => 1 + x), d, rate / 100) : [] }
   }, [e, sf, d, rate, span])
   const build = useCallback((c: Colors) => {
-    const m = Math.max(1, ...map.z.flat().map(Math.abs)), narrow = innerWidth < 1000
+    const m = 1.25 * Math.max(1, ...map.z.flat().map(Math.abs)), narrow = innerWidth < 1000
     return {
       grid: { left: 8, right: 8, top: 8, bottom: 26, containLabel: true },
       tooltip: {
@@ -39,7 +39,7 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
       yAxis: { type: 'category' as const, data: IVS.map(x => `IV ${signedPct(x, 0)}`), ...axis(c), splitLine: { show: false } },
       visualMap: { show: false, min: -m, max: m, inRange: { color: [c.red, c.neutral, c.blue] } },
       series: [{
-        type: 'heatmap' as const, data: map.z.flatMap((r, y) => r.map((z, x) => ({ value: [x, y, Math.round(z)], label: { color: Math.abs(z) > 0.55 * m ? c.plane : c.ink } }))),
+        type: 'heatmap' as const, data: map.z.flatMap((r, y) => r.map((z, x) => ({ value: [x, y, Math.round(z)], label: { color: readable(blend(c.neutral, z < 0 ? c.red : c.blue, Math.abs(z) / m), 'rgb(0,0,0)', 'rgb(255,255,255)') } }))),
         itemStyle: { borderColor: c.plane, borderWidth: 2, borderRadius: 3 },
         label: { show: !narrow, color: c.ink, fontSize: 11, formatter: (p: { value: unknown }) => String((p.value as number[])[2]).replace('-', '−') },
       }],

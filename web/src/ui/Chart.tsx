@@ -3,6 +3,7 @@ import { GridComponent, MarkLineComponent, TooltipComponent, VisualMapComponent 
 import * as echarts from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
+import { Icon } from './Icon.tsx'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 echarts.use([BarChart, HeatmapChart, LineChart, GridComponent, MarkLineComponent, TooltipComponent, VisualMapComponent, SVGRenderer])
@@ -12,9 +13,28 @@ const NAMES: [keyof Colors, string][] = [
   ['plane', '--plane'], ['panel', '--panel'], ['ink', '--ink'], ['ink2', '--ink-2'], ['line', '--line'], ['blue', '--blue'], ['orange', '--orange'],
   ['red', '--red'], ['neutral', '--neutral'], ['band1', '--band-1'], ['band2', '--band-2'], ['band3', '--band-3'],
 ]
+/** ECharts cannot read OKLCH, so let the browser turn each color into rgba by painting one pixel. */
+const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+const toRgba = (color: string) => {
+  brush.clearRect(0, 0, 1, 1)
+  brush.fillStyle = color
+  brush.fillRect(0, 0, 1, 1)
+  const [r, g, b, a] = brush.getImageData(0, 0, 1, 1).data
+  return `rgba(${r},${g},${b},${+(a / 255).toFixed(3)})`
+}
+const parts = (rgba: string) => rgba.match(/[\d.]+/g)!.slice(0, 3).map(Number)
+/** The color ECharts paints a share `t` of the way from a to b. */
+export const blend = (a: string, b: string, t: number) => { const y = parts(b); return `rgb(${parts(a).map((x, i) => Math.round(x + (y[i] - x) * t)).join(',')})` }
+const luminance = (color: string) => {
+  const [r, g, b] = parts(color).map(v => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+export const contrast = (a: string, b: string) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+/** Whichever of two text colors stands out more on a background. */
+export const readable = (on: string, a: string, b: string) => (contrast(on, a) >= contrast(on, b) ? a : b)
 const readColors = (el: Element) => {
   const s = getComputedStyle(el)
-  return Object.fromEntries(NAMES.map(([k, v]) => [k, s.getPropertyValue(v).trim()])) as Colors
+  return Object.fromEntries(NAMES.map(([k, v]) => [k, toRgba(s.getPropertyValue(v).trim())])) as Colors
 }
 /** Colors come from where the chart sits, so the same chart works on the board and on paper. */
 function useColors(el: RefObject<HTMLElement | null>) {
@@ -58,7 +78,7 @@ export function Chart({ build, height = 280, label, legend, table, children }: P
       {children}
       {table && (
         <details>
-          <summary>Show the numbers</summary>
+          <summary><Icon name="right" />Show the numbers</summary>
           <div className="scroll"><table><thead><tr>{table.head.map(h => <th key={h}>{h}</th>)}</tr></thead>
             <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}>{x}</td>)}</tr>)}</tbody></table></div>
         </details>
