@@ -1,7 +1,7 @@
 import { grahamValue, type GrahamValue } from './graham.ts'
 import { atmVol, buildSurface, carryTo, marketQuantiles, type Surface } from './ivSurface.ts'
 import { clamp, daysBetween, interp, mean, quantile } from './math.ts'
-import { simulate, type SimResult } from './monteCarlo.ts'
+import { simulate, type SimInput, type SimResult } from './monteCarlo.ts'
 import type { Regime } from './regime.ts'
 import {
   inWindow, momentum, newsScore, overreaction, realizedForecast, volHistory, type Momentum, type VolHistory,
@@ -25,6 +25,8 @@ export interface Forecast {
   vol: { forecast: number; realized: number; implied: number }
   earnings: { inside: boolean; move: number; implied: number; historical: number | null }
   sim: SimResult
+  /** What the simulation was given, so exit rules can replay it path by path. */
+  input: SimInput
   mean: number; median: number; noNewsMedian: number; probUp: number
   range50: [number, number]; range80: [number, number]; range95: [number, number]
 }
@@ -81,19 +83,20 @@ export function forecast(d: TickerData, a: Analysis, regime: Regime, cfg: ModelC
   const tilts = { momentum: u.momentum * sigma, value: u.value * sigma, news: u.news * sigma }
   // Use the carry option prices imply, so a dividend inside the window never looks like an edge.
   const carry = hasSurface ? carryTo(a.surface, days) : (regime.rates.short - d.fundamentals.dividendRate / spot) * t
-  const sim = simulate({
+  const input: SimInput = {
     spot, days, drift: carry + tilts.momentum + tilts.value + tilts.news,
     vol: Math.sqrt(realized ** 2 - jumpVar * keep),
     jumpsPerYear: jumps * keep, jumpMean: h.jumpMean, jumpSd: h.jumpSd,
     event: move ? { day: daysBetween(d.asOf, d.catalysts.nextEarnings!), sd: move } : null,
     paths: cfg.paths, seed: cfg.seed,
     market: hasSurface ? { weight: w, quantiles: day => marketQuantiles(a.surface, day) } : undefined,
-  })
+  }
+  const sim = simulate(input)
   const s = sim.terminal, q = (p: number) => quantile(s, p)
   let up = 0
   for (const x of s) if (x > spot) up++
   return {
-    days, spot, sigma, carry, tilts, sim, vol: { forecast: vol, realized: realizedTotal, implied },
+    days, spot, sigma, carry, tilts, sim, input, vol: { forecast: vol, realized: realizedTotal, implied },
     earnings: { inside, move: past !== null && impliedMove > 0.005 ? (past + impliedMove) / 2 : past ?? impliedMove, implied: impliedMove, historical: past },
     mean: mean(s), median: q(0.5), noNewsMedian: q(0.5) * Math.exp(-tilts.news), probUp: up / s.length,
     range50: [q(0.25), q(0.75)], range80: [q(0.1), q(0.9)], range95: [q(0.025), q(0.975)],

@@ -41,5 +41,8 @@ export interface ModelConfig {
   graham: { maxGrowth: number; aaaSpreadOverTreasury: number; bearishWeight: number }
   liquidity: { minOpenInterest: number; maxSpreadPct: number; maxSpreadAbs: number }
   costs: { slippage: number; commissionPerContract: number }
+  /** What counts as an evergreen company; see tags.ts. */
+  evergreen: { maxVolatility: number; minMarketCap: number }
+  thinBelow: number
   ranking: { minReturnOnRisk: number; tailWeight: number; lossOddsWeight: number }
 }

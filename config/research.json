@@ -1,0 +1,63 @@
+{
+  "stocks": 491,
+  "from": "2017-01-01",
+  "to": "2026-12-22",
+  "momentum": [
+    {
+      "id": "sector",
+      "label": "Against its sector",
+      "first": {
+        "mean": 0.0002,
+        "t": 0.01,
+        "dates": 101,
+        "stocks": 451
+      },
+      "second": null,
+      "passed": false
+    },
+    {
+      "id": "drift",
+      "label": "After earnings surprises",
+      "first": {
+        "mean": -0.0169,
+        "t": -1.71,
+        "dates": 101,
+        "stocks": 271
+      },
+      "second": null,
+      "passed": false
+    },
+    {
+      "id": "high",
+      "label": "Near its 52-week high",
+      "first": {
+        "mean": -0.0101,
+        "t": -0.44,
+        "dates": 101,
+        "stocks": 452
+      },
+      "second": null,
+      "passed": false
+    },
+    {
+      "id": "adjusted",
+      "label": "Adjusted for the market",
+      "first": {
+        "mean": 0.0038,
+        "t": 0.17,
+        "dates": 101,
+        "stocks": 452
+      },
+      "second": null,
+      "passed": false
+    }
+  ],
+  "winner": null,
+  "value": {
+    "mean": 0.0308,
+    "t": 0.72,
+    "dates": 10,
+    "stocks": 393,
+    "passed": false
+  }
+}

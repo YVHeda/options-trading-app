@@ -3,6 +3,14 @@ import type { Contract, PricedLeg } from './pricing.ts'
 export type Outlook = 'bullish' | 'bearish' | 'big move' | 'range-bound'
 export interface Candidate { kind: string; outlook: Outlook; legs: PricedLeg[] }
 
+/** Broker approval usually comes in steps like these. */
+export const LEVELS = {
+  long: 'Buying calls and puts', spread: 'Two-leg spreads', multi: 'Condors and butterflies', calendar: 'Calendars',
+} as const
+export type Level = keyof typeof LEVELS
+export const levelOf = (kind: string): Level =>
+  /calendar/.test(kind) ? 'calendar' : /condor|butterfly/.test(kind) ? 'multi' : /spread/.test(kind) ? 'spread' : 'long'
+
 const nearest = (list: Contract[], delta: number) => {
   let best: Contract | undefined, gap = 0.12
   for (const c of list) {

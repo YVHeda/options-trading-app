@@ -11,12 +11,15 @@ export interface SimInput {
   event: { day: number; sd: number } | null
   paths: number; seed: number
   /** Blend toward the option-implied distribution, matched rank by rank. */
+  /** Also return every path at every step, in a fixed path order. Needed for exit rules. */
+  keepPaths?: boolean
   market?: { weight: number; quantiles: (day: number) => Float64Array }
 }
 export interface SimResult {
   /** Final prices, sorted ascending. */
   terminal: Float64Array
   fan: { day: number; q: number[] }[]
+  steps?: { day: number; price: Float64Array }[]
 }
 export const FAN_LEVELS = [0.025, 0.1, 0.25, 0.5, 0.75, 0.9, 0.975]
 
@@ -35,6 +38,7 @@ export function simulate(i: SimInput): SimResult {
   const dt = i.days / 365 / steps, sd = i.vol * Math.sqrt(dt), pJump = 1 - Math.exp(-i.jumpsPerYear * dt)
   const fan = [{ day: 0, q: FAN_LEVELS.map(() => i.spot) }]
   let terminal = new Float64Array(n)
+  const kept: NonNullable<SimResult['steps']> = []
   for (let k = 1; k <= steps; k++) {
     const day = i.days * k / steps, prev = i.days * (k - 1) / steps
     const event = i.event && i.event.day >= prev && i.event.day < day ? i.event.sd : 0
@@ -49,7 +53,13 @@ export function simulate(i: SimInput): SimResult {
     if (i.market && i.market.weight > 0) blend(y, i.market.quantiles(day), i.market.weight)
     const shift = i.drift * k / steps - Math.log(mean(y.map(Math.exp)))
     terminal = y.map(v => i.spot * Math.exp(v + shift))
+    if (i.keepPaths) {
+      // The blend works on sorted prices; hand each path back the price at its own rank.
+      const order = Uint32Array.from(x, (_, p) => p).sort((a, b) => x[a] - x[b]), price = new Float64Array(n)
+      order.forEach((p, rank) => { price[p] = terminal[rank] })
+      kept.push({ day, price })
+    }
     fan.push({ day, q: FAN_LEVELS.map(q => quantile(terminal, q)) })
   }
-  return { terminal, fan }
+  return i.keepPaths ? { terminal, fan, steps: kept } : { terminal, fan }
 }

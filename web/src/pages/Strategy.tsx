@@ -1,20 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { ExitTest } from '../engine/exits.ts'
 import { toLegs } from '../engine/pricing.ts'
-import { profitCurve, type Evaluated, type Goal } from '../engine/ranking.ts'
+import { profitCurve, type Evaluated, type Goal, type Group } from '../engine/ranking.ts'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, pct, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
 import { Ruler } from '../ui/Ruler.tsx'
-import { useStored, type Loaded } from '../ui/state.ts'
+import { useStored, type Loaded, type Mine } from '../ui/state.ts'
 import type { HorizonResult } from '../worker.ts'
 
 interface Props { l: Loaded; h: HorizonResult }
+type Ask = (horizon: string, index: number, done: (t: ExitTest) => void) => () => void
+const GROUPS: Record<Group, [string, string]> = {
+  directional: ['Directional', 'These need the stock to go the way the forecast leans.'],
+  volatility: ['Volatility', 'These are not a view on the company. They profit only if options are mispriced compared with the model’s volatility estimate.'],
+}
 const GOALS: Record<Goal, string> = { balanced: 'Balanced', return: 'Highest expected return', probability: 'Best chance of profit' }
 const ROBUST: Record<Evaluated['robustness'], [string, string]> = {
   'no view needed': ['Works without a price view', 'Expected profit stays positive even with the forecast’s directional inputs removed. The edge comes from volatility pricing.'],
   'survives half': ['Works if the forecast is half right', 'Expected profit stays positive with the directional inputs cut in half, but not without them.'],
   'needs forecast': ['Needs the forecast to be right', 'Cutting the directional inputs in half turns the expected profit negative.'],
 }
-export const sorted = (h: HorizonResult, goal: Goal) => [...h.ranking.qualified].sort((a, b) => b.scores[goal] - a.scores[goal])
+export const sorted = (h: HorizonResult, goal: Goal, group?: Group) => h.ranking.qualified.filter(e => !group || e.group === group).sort((a, b) => b.scores[goal] - a.scores[goal])
 
 function useCurves(e: Evaluated, { l, h }: Props) {
   return useMemo(() => {
@@ -26,24 +32,31 @@ function useCurves(e: Evaluated, { l, h }: Props) {
   }, [e, l, h])
 }
 
-export function Strategy({ l, h, onHorizon }: Props & { onHorizon: (id: string) => void }) {
+export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizon: (id: string) => void; mine: Mine; askExits: Ask }) {
   const [goal, setGoal] = useStored<Goal>('goal', 'balanced', ['balanced', 'return', 'probability']), [i, setI] = useState(0)
-  const list = useMemo(() => sorted(h, goal), [h, goal])
+  const [picked, setPicked] = useState<Group>(), count = (g: Group) => h.ranking.qualified.filter(e => e.group === g).length
+  const group = picked && count(picked) ? picked : count('directional') ? 'directional' : 'volatility'
+  const list = useMemo(() => sorted(h, goal, group), [h, goal, group])
   useEffect(() => setI(0), [list])
   const e = list[Math.min(i, list.length - 1)] as Evaluated | undefined
   return (
     <>
       <div className="controls">
+        {h.ranking.qualified.length > 0 && <div className="seg" role="group" aria-label="Kind of trade">
+          {(Object.keys(GROUPS) as Group[]).map(g => <button key={g} disabled={!count(g)} aria-pressed={group === g} onClick={() => setPicked(g)}>{GROUPS[g][0]} ({count(g)})</button>)}
+        </div>}
         <label className="quiet" htmlFor="goal">Rank by</label>
         <select id="goal" value={goal} onChange={x => setGoal(x.target.value as Goal)}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </div>
+      {e && <p className="quiet" style={{ margin: '-8px 0 16px' }}>{GROUPS[group][1]}{!count('directional') && ' No trade that relies on direction clears costs here.'}</p>}
       <div className="grid">
-        {e ? <Ticket e={e} l={l} h={h} top={i === 0} /> : <NoTrade l={l} h={h} />}
+        {e ? <Ticket e={e} l={l} h={h} top={i === 0} mine={mine} /> : <NoTrade l={l} h={h} />}
         {e && <Payoff e={e} l={l} h={h} />}
         {e && <GreeksPanel e={e} />}
+        {e && <Exits key={h.id + h.ranking.qualified.indexOf(e)} h={h} index={h.ranking.qualified.indexOf(e)} ask={askExits} />}
         {list.length > 1 && (
           <section className="panel w12">
-            <h2>All trades that clear costs</h2>
+            <h2>All {GROUPS[group][0].toLowerCase()} trades that clear costs</h2>
             <p className="quiet small">{h.ranking.considered} combinations tested, {list.length} qualified{list.length > 15 && ', top 15 shown'}. Select one to see its ticket.</p>
             <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
               <thead><tr><th>Strategy</th><th>Legs</th><th>Expiry</th><th className="r">Cost</th><th className="r">Max loss</th><th className="r">Expected return on risk</th><th className="r">Chance of profit</th><th>Depends on forecast</th></tr></thead>
@@ -64,7 +77,7 @@ export function Strategy({ l, h, onHorizon }: Props & { onHorizon: (id: string) 
   )
 }
 
-function Ticket({ e, l, h, top }: Props & { e: Evaluated; top: boolean }) {
+function Ticket({ e, l, h, top, mine }: Props & { e: Evaluated; top: boolean; mine: Mine }) {
   const c = useCurves(e, { l, h }), [tag, why] = ROBUST[e.robustness], multi = e.legs.some(x => x.contract.expiry !== e.frontExpiry)
   return (
     <section className="ticket">
@@ -98,7 +111,42 @@ function Ticket({ e, l, h, top }: Props & { e: Evaluated; top: boolean }) {
         Per one unit of the trade (100 shares per contract), after spreads, commissions and interest. {why}
         {e.probProfit < 0.4 && ' This trade loses more often than it wins and relies on occasional larger gains.'}
       </p>
+      <Track e={e} symbol={l.data.symbol} opened={l.data.chainAsOf.slice(0, 10)} mine={mine} />
       {e.warnings.length > 0 && <ul className="warns">{e.warnings.map(w => <li key={w}>{w}</li>)}</ul>}
+    </section>
+  )
+}
+
+function Track({ e, symbol, opened, mine }: { e: Evaluated; symbol: string; opened: string; mine: Mine }) {
+  const legs = toLegs(e.legs), same = (x: unknown) => JSON.stringify(x) === JSON.stringify(legs), on = mine.trades.some(t => t.symbol === symbol && same(t.legs))
+  const total = mine.atRisk + e.maxLoss, max = mine.settings.maxTotal
+  return (
+    <div className="stack" style={{ marginTop: 18 }}>
+      {!on && max !== null && total > max && <p className="banner" style={{ margin: 0 }}>Adding this would put {usd(total, 0)} at risk, over your {usd(max, 0)} total limit.</p>}
+      <p className="num"><button className="btn" disabled={on} onClick={() => mine.setTrades([...mine.trades, { id: `${Date.now()}`, symbol, opened, exit: e.exitDate, kind: e.kind, legs, entry: e.entry, maxLoss: e.maxLoss, expected: e.returnOnRisk, group: e.group }])}>{on ? 'Tracking' : 'Track this trade'}</button> <span className="quiet small">{on ? <>See it in <a href="#/mine">My limits and trades</a>.</> : 'Saves it in this browser as a paper trade. No order is placed.'}</span></p>
+    </div>
+  )
+}
+
+function Exits({ h, index, ask }: { h: HorizonResult; index: number; ask: Ask }) {
+  const [t, set] = useState<ExitTest>()
+  useEffect(() => ask(h.id, index, set), [ask, h, index])
+  const best = t?.results.filter(r => r.verdict === 'better').sort((a, b) => b.gain - a.gain)[0]
+  return (
+    <section className="panel w12">
+      <h2>When to close</h2>
+      {!t ? <p className="quiet" role="status">Testing exit rules…</p> : (
+        <>
+          <p className="quiet small">{best ? `“${best.label}” raised the average result in the simulation.` : 'No rule clearly beat holding to the planned exit. Targets and stops change how results are spread out more than how much you make on average.'} {t.checkEvery < 1.5 ? 'Checked once a day.' : `Checked about every ${Math.round(t.checkEvery)} days.`}</p>
+          <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
+            <thead><tr><th>Rule</th><th className="r">Expected profit</th><th className="r">Chance of profit</th><th className="r">Average of worst 5%</th><th className="r">Average days held</th><th>Compared with holding</th></tr></thead>
+            <tbody>{t.results.map(r => (
+              <tr key={r.label}><td>{r.label}</td><td className="r">{signedUsd(r.ev)}</td><td className="r">{pct(r.probProfit)}</td><td className="r">{usd(-r.tailLoss, 0)}</td><td className="r">{r.averageDays.toFixed(0)}</td>
+                <td>{r.verdict === 'baseline' ? 'Your default' : r.verdict === 'no clear difference' ? 'No clear difference' : `${r.verdict === 'better' ? 'Better' : 'Worse'} by ${usd(Math.abs(r.gain), 0)}`}</td></tr>))}</tbody>
+          </table></div>
+          <p className="small quiet" style={{ marginTop: 8 }}>Uses 4,000 paths, so the first row can differ slightly from the ticket. Real stops can fill well below their level when a stock gaps.</p>
+        </>
+      )}
     </section>
   )
 }
@@ -109,9 +157,12 @@ function NoTrade({ l, h }: Props) {
     <section className="ticket none">
       <h2 style={{ fontSize: '1.5rem' }}>No trade</h2>
       <p className="prose" style={{ marginTop: 8 }}>
-        {h.ranking.considered === 0
+        {h.ranking.considered === 0 && h.ranking.blocked > 0
+          ? <>All {h.ranking.blocked} possible {sym} trades are outside <a href="#/mine">your limits</a>.</>
+          : h.ranking.considered === 0
           ? `${sym} has no liquid options that last at least ${h.forecast.days} days. Try a shorter holding period.`
           : `None of ${h.ranking.considered} combinations is expected to return at least ${pct(l.cfg.ranking.minReturnOnRisk)} of the money at risk after costs. ${sym} options look fairly priced for this forecast.`}
+        {h.ranking.considered > 0 && h.ranking.blocked > 0 && ` Another ${h.ranking.blocked} were skipped because of your limits.`}
       </p>
       {c && <p className="quiet prose" style={{ marginTop: 10 }}>The closest was a {c.kind.toLowerCase().replace('leaps', 'LEAPS')} ({toLegs(c.legs).map(legText).join('; ')}) with an expected return on risk of {signedPct(c.returnOnRisk)}.</p>}
     </section>

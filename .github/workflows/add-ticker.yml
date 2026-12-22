@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       ticker:
-        description: "Stock symbol, e.g. ADBE. Large companies with active options work best."
+        description: "Any US-listed stock or fund priced in dollars, e.g. ROKU"
         required: true
 permissions:
   contents: write

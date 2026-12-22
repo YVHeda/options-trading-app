@@ -39,6 +39,7 @@ button, select, input { font: inherit; color: inherit; }
 .tabs a[aria-current] { color: var(--ink); background: var(--panel); font-weight: 600; }
 .top nav a[aria-current] { color: var(--ink); background: var(--sunk); font-weight: 600; }
 .pick { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.top .pick input { width: 17em; }
 select, input[type='search'] { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-width: 0; max-width: 100%; }
 main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 56px; }
 footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; color: var(--ink-2); font-size: 0.875rem; }
@@ -50,6 +51,12 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 40px; color: var(--i
 .seg button { border: 0; background: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; color: var(--ink-2); }
 .seg button[aria-pressed='true'] { background: var(--ink); color: var(--panel); font-weight: 600; }
 .check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.steps { padding-left: 1.4em; } .steps li + li { margin-top: 8px; }
+.fields { display: grid; gap: 18px; margin-top: 14px; } .fields > label { display: grid; gap: 4px; }
+.fields fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; } .fields legend { padding: 0; margin-bottom: 8px; }
+.money { display: inline-flex; align-items: center; gap: 6px; } .money input { width: 9em; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.btn:disabled, .seg button:disabled { cursor: default; opacity: 0.55; }
 .check input { width: 18px; height: 18px; accent-color: var(--blue); }
 
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
@@ -108,7 +115,7 @@ input[type='range'] { width: 100%; accent-color: var(--blue); height: 28px; }
   .stat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   h1 { font-size: 1.625rem; } .lead { font-size: 1.125rem; }
   .sliders { grid-template-columns: minmax(0, 1fr); }
-  .pick { margin-left: 0; width: 100%; } .pick select { flex: 1; }
+  .pick { margin-left: 0; width: 100%; } .pick select, .pick input { flex: 1; min-width: 0; }
   .legs .fill { margin-left: 0; width: 100%; }
   .top nav { flex-wrap: wrap; } .seg { max-width: 100%; } .seg button { padding: 6px 10px; }
 }

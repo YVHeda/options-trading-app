@@ -1,13 +1,18 @@
 name: Refresh data
 on:
   # UTC. The first three fall inside US market hours in both winter and summer time;
-  # the last is after the close. Odd minutes avoid GitHub's top-of-hour queue.
+  # the last is after the close. The second also refreshes the once-a-day list, about 465 stocks. Odd minutes avoid GitHub's top-of-hour queue.
   schedule:
     - cron: "7 15 * * 1-5"
     - cron: "37 17 * * 1-5"
     - cron: "37 19 * * 1-5"
     - cron: "47 21 * * 1-5"
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Also refresh the once-a-day list (takes much longer)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["web/**", "config/**", "collector/**", ".github/workflows/refresh.yml"]
@@ -19,7 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     permissions:
       contents: write # commits history to the data branch
     steps:
@@ -52,8 +57,10 @@ jobs:
             git worktree add -q --orphan -b data ../history
           fi
       - name: Fetch from Yahoo
+        env:
+          ALL: ${{ (github.event.schedule == '37 17 * * 1-5' || inputs.full) && '--all' || '' }}
         run: >
-          python collector/fetch.py --out web/public/data --history ../history
+          python collector/fetch.py $ALL --out web/public/data --history ../history
           --previous https://yvheda.github.io/options-trading-app/data
       - name: Compute forecasts
         working-directory: web

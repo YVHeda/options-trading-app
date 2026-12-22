@@ -1,11 +1,18 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import type { Summary, SummaryRow } from '../engine/summary.ts'
+import type { PickLine, Summary, SummaryRow } from '../engine/summary.ts'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
+import { levelOf } from '../engine/strategies.ts'
 import { day, pct, signedPct, usd } from '../ui/format.ts'
+import type { Mine, Settings } from '../ui/state.ts'
 
 const ADD = 'https://github.com/YVHeda/options-trading-app/actions/workflows/add-ticker.yml'
 interface Col { key: string; label: string; value: (r: SummaryRow) => number | string | null; show: (r: SummaryRow) => ReactNode; right?: boolean; title?: string }
-const COLS: Col[] = [
+const allowed = (p: PickLine | null, s: Settings) => !!p && s.levels.includes(levelOf(p.kind)) && (s.maxTrade === null || p.maxLoss <= s.maxTrade)
+const trade = (r: SummaryRow, p: PickLine | null, s: Settings) => !p ? <span className="quiet">None</span>
+  : <a href={`#/${r.symbol}/strategy`}>{p.kind}, {signedPct(p.returnOnRisk)}{!allowed(p, s) && <div className="small quiet">outside your limits</div>}</a>
+const SHOWN = 60
+type Show = 'all' | 'trades' | 'often' | 'Evergreen' | 'Cyclical or growth' | 'Fund'
+const columns = (s: Settings): Col[] => [
   { key: 'symbol', label: 'Stock', value: r => r.symbol, show: r => <><a href={`#/${r.symbol}/forecast`}><strong>{r.symbol}</strong></a> <span className="quiet">{r.name}</span></> },
   { key: 'price', label: 'Price', right: true, value: r => r.price, show: r => usd(r.price) },
   { key: 'change', label: 'Today', right: true, value: r => r.change, show: r => (r.change === null ? 'n/a' : <span className={r.change >= 0 ? 'gain' : 'loss'}>{signedPct(r.change)}</span>) },
@@ -14,21 +21,24 @@ const COLS: Col[] = [
   { key: 'iv', label: 'Implied vol', right: true, value: r => r.iv30, show: r => (r.iv30 === null ? 'n/a' : pct(r.iv30)) },
   { key: 'gap', label: 'vs realized', right: true, title: 'Implied relative to realized volatility. Positive means options look expensive', value: r => r.volGap, show: r => signedPct(r.volGap, 0) },
   { key: 'earnings', label: 'Earnings', value: r => r.nextEarnings, show: r => (r.nextEarnings ? day(r.nextEarnings) : 'n/a') },
-  { key: 'pick', label: 'Best 2-3 week trade', value: r => r.pick?.returnOnRisk ?? null, show: r => (r.pick ? <a href={`#/${r.symbol}/strategy`}>{r.pick.kind}, {signedPct(r.pick.returnOnRisk)} expected</a> : <span className="quiet">No trade</span>) },
+  { key: 'pick', label: 'Directional trade', title: 'Best 2-3 week trade that relies on where the stock goes', value: r => r.picks.directional?.returnOnRisk ?? null, show: r => trade(r, r.picks.directional, s) },
+  { key: 'vol', label: 'Volatility trade', title: 'Best 2-3 week trade that relies on options looking mispriced', value: r => r.picks.volatility?.returnOnRisk ?? null, show: r => trade(r, r.picks.volatility, s) },
 ]
 
-export function Market({ s }: { s: Summary }) {
-  const g = s.regime, [sort, setSort] = useState<{ key: string; dir: 1 | -1 }>({ key: 'pick', dir: -1 }), [q, setQ] = useState('')
+export function Market({ s, mine }: { s: Summary; mine: Mine }) {
+  const g = s.regime, [sort, setSort] = useState<{ key: string; dir: 1 | -1 }>({ key: 'vol', dir: -1 }), [q, setQ] = useState('')
+  const [show, setShow] = useState<Show>('all'), [more, setMore] = useState(false), cols = useMemo(() => columns(mine.settings), [mine.settings])
   const mood = g.score > 0.35 ? 'calm' : g.score > 0.1 ? 'mildly supportive' : g.score > -0.1 ? 'mixed' : g.score > -0.35 ? 'cautious' : 'stressed'
-  const trades = s.rows.filter(r => r.pick).length
+  const trades = s.rows.filter(r => r.picks.directional || r.picks.volatility).length, directional = s.rows.filter(r => r.picks.directional).length
   const rows = useMemo(() => {
-    const col = COLS.find(c => c.key === sort.key)!, t = q.trim().toLowerCase()
-    return s.rows.filter(r => !t || `${r.symbol} ${r.name} ${r.sector}`.toLowerCase().includes(t)).sort((a, b) => {
+    const col = cols.find(c => c.key === sort.key)!, t = q.trim().toLowerCase()
+    const keep = (r: SummaryRow) => show === 'all' || (show === 'trades' ? allowed(r.picks.directional, mine.settings) || allowed(r.picks.volatility, mine.settings) : show === 'often' ? r.status !== 'daily' : r.tag === show)
+    return s.rows.filter(keep).filter(r => !t || `${r.symbol} ${r.name} ${r.sector}`.toLowerCase().includes(t)).sort((a, b) => {
       const x = col.value(a), y = col.value(b)
       if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1
       return (x < y ? -1 : x > y ? 1 : 0) * sort.dir
     })
-  }, [s, sort, q])
+  }, [s, sort, q, show, cols, mine.settings])
   const crowd = g.parts.find(p => p.id === 'crowding')!
   const curve = useCallback((c: Colors) => ({
     grid: { left: 8, right: 24, top: 24, bottom: 4, containLabel: true },
@@ -56,7 +66,7 @@ export function Market({ s }: { s: Summary }) {
       <section className="w12" style={{ marginBottom: 4 }}>
         <h1>The market looks {mood}</h1>
         <p className="lead" style={{ marginTop: 8 }}>
-          {trades} of {s.rows.length} tracked stocks {trades === 1 ? 'has' : 'have'} a 2-3 week options trade that clears costs.{trades < s.rows.length / 2 && ' That is normal: most options are priced about right most of the time.'}
+          {trades} of {s.rows.length} tracked stocks {trades === 1 ? 'has' : 'have'} a 2-3 week options trade that clears costs: {directional} directional, {trades - directional} on volatility alone.{trades < s.rows.length / 2 && ' That is normal: most options are priced about right most of the time.'}
         </p>
       </section>
       <section className="panel w7">
@@ -74,23 +84,28 @@ export function Market({ s }: { s: Summary }) {
       <section className="panel w12">
         <div className="head" style={{ marginBottom: 12, alignItems: 'center' }}>
           <h2>Tracked stocks</h2>
-          <div className="pick" style={{ width: 'auto' }}>
+          <div className="pick" style={{ width: 'auto', flexWrap: 'wrap' }}>
+            <select aria-label="Stocks to show" value={show} onChange={e => { setShow(e.target.value as Show); setMore(false) }}>
+              <option value="all">All {s.rows.length} stocks</option><option value="trades">Trades within my limits</option><option value="often">Refreshed four times a day</option>
+              <option>Evergreen</option><option>Cyclical or growth</option><option value="Fund">Funds</option>
+            </select>
             <input type="search" aria-label="Filter stocks" placeholder="Filter by name or sector" value={q} onChange={e => setQ(e.target.value)} />
             <a href={ADD}>Add a stock</a>
           </div>
         </div>
         <div className="scroll">
           <table className="dense">
-            <thead><tr>{COLS.map(c => (
+            <thead><tr>{cols.map(c => (
               <th key={c.key} className={c.right ? 'r' : ''} title={c.title} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
-                <button onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? (sort.dir === 1 ? -1 : 1) : c.right || c.key === 'pick' ? -1 : 1 })}>
+                <button onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? (sort.dir === 1 ? -1 : 1) : c.right || c.key === 'pick' || c.key === 'vol' ? -1 : 1 })}>
                   {c.label}<span aria-hidden="true">{sort.key === c.key ? (sort.dir === 1 ? '▲' : '▼') : ''}</span>
                 </button>
               </th>))}</tr></thead>
-            <tbody>{rows.map(r => <tr key={r.symbol}>{COLS.map(c => <td key={c.key} className={c.right ? 'r' : ''}>{c.show(r)}</td>)}</tr>)}</tbody>
+            <tbody>{(more ? rows : rows.slice(0, SHOWN)).map(r => <tr key={r.symbol}>{cols.map(c => <td key={c.key} className={c.right ? 'r' : ''}>{c.show(r)}</td>)}</tr>)}</tbody>
           </table>
-          {!rows.length && <p className="quiet" style={{ padding: 12 }}>No tracked stock matches “{q}”.</p>}
+          {!rows.length && <p className="quiet" style={{ padding: 12 }}>{q ? `No loaded stock matches “${q}”. Search for its ticker at the top of the page to add it.` : 'Nothing matches this filter right now.'}</p>}
         </div>
+        {!more && rows.length > SHOWN && <button className="btn" style={{ marginTop: 14 }} onClick={() => setMore(true)}>Show all {rows.length}</button>}
       </section>
     </div>
   )

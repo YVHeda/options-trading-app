@@ -18,6 +18,7 @@ export function grahamValue(
   const bondYield = treasury10y + cfg.aaaSpreadOverTreasury
   const none = (reason: string): GrahamValue =>
     ({ applicable: false, reason, normalizedEps: 0, growth: 0, bondYield, value: 0, number: null, marginOfSafety: 0 })
+  if (sector === 'Fund') return none('Funds have no earnings of their own to value')
   if (sector === 'Real Estate') return none('Earnings understate REIT cash flow, so the formula does not fit')
   if (f.reportsIn) return none(`The company reports in ${f.reportsIn}, so its earnings do not line up with a dollar price`)
   if (f.eps === null || f.eps <= 0) return none('Trailing earnings are negative or missing')

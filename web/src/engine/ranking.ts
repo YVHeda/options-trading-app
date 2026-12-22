@@ -3,10 +3,13 @@ import type { Forecast } from './forecast.ts'
 import { carryTo, marketQuantiles, type Surface } from './ivSurface.ts'
 import { addDays, clamp, daysBetween, mean } from './math.ts'
 import { liquidContracts, valueAt, type Contract, type PricedLeg, type Shock } from './pricing.ts'
-import { buildCandidates, payoffBounds, type Candidate, type Outlook } from './strategies.ts'
+import { buildCandidates, levelOf, payoffBounds, type Candidate, type Level, type Outlook } from './strategies.ts'
 import type { ModelConfig, TickerData } from './types.ts'
 
 export type Goal = 'balanced' | 'return' | 'probability'
+export type Group = 'directional' | 'volatility'
+/** Personal limits. Applied before ranking, so affordable trades are never crowded out. */
+export interface Limits { maxLoss: number | null; levels: Level[] }
 /** Dollar figures are for one unit of the structure (100 shares per contract). */
 export interface Evaluated {
   kind: string; outlook: Outlook; legs: PricedLeg[]
@@ -19,13 +22,20 @@ export interface Evaluated {
   /** Expected value with the directional view halved, and removed. */
   evHalf: number; evNoView: number
   robustness: 'no view needed' | 'survives half' | 'needs forecast'
+  /** Volatility trades profit without any view on direction, so they are listed apart. */
+  group: Group
   breakevens: number[]
   greeks: Greeks
   exitDate: string; frontExpiry: string; holdDays: number
   scores: Record<Goal, number>
   warnings: string[]
 }
-export interface Ranking { horizonDays: number; considered: number; qualified: Evaluated[]; closest: Evaluated | null }
+export interface Ranking { horizonDays: number; considered: number; qualified: Evaluated[]; closest: Evaluated | null
+  /** Combinations removed by personal limits. */
+  blocked: number
+  /** Contracts liquid enough to trade. */
+  liquid: number
+}
 
 /** Averages sorted paths in equal-probability groups: far fewer revaluations, same distribution. */
 export function bucket(sorted: Float64Array, n: number, scale: number): Float64Array {
@@ -39,7 +49,7 @@ export function bucket(sorted: Float64Array, n: number, scale: number): Float64A
   return out
 }
 
-type Valuer = (c: Contract) => Float64Array
+export type Valuer = (c: Contract) => Float64Array
 const memo = (fn: Valuer): Valuer => {
   const m = new Map<Contract, Float64Array>()
   return c => { let v = m.get(c); if (!v) { v = fn(c); m.set(c, v) } return v }
@@ -109,7 +119,12 @@ export function breakevens(legs: PricedLeg[], sf: Surface, entry: number): numbe
 }
 
 /** Interest forgone on a debit, or earned on a credit, while the position is open. */
-const financing = (entry: number, sf: Surface, days: number) => entry * 100 * (Math.exp(sf.r * days / 365) - 1)
+export const financing = (entry: number, sf: Surface, days: number) => entry * 100 * (Math.exp(sf.r * days / 365) - 1)
+
+/** Most one unit can lose, in dollars, including the commission to open it. */
+export function riskOf(legs: PricedLeg[], costs: ModelConfig['costs']): number {
+  return (entryPrice(legs, costs.slippage) - payoffBounds(legs).min) * 100 + costs.commissionPerContract * legs.reduce((a, l) => a + Math.abs(l.qty), 0)
+}
 
 function sane(entry: number, legs: PricedLeg[]): boolean {
   const { min, max } = payoffBounds(legs)
@@ -118,10 +133,12 @@ function sane(entry: number, legs: PricedLeg[]): boolean {
   return max === Infinity || (max - entry) / (max - min) > 0.08
 }
 
-export function rank(d: TickerData, sf: Surface, f: Forecast, cfg: ModelConfig): Ranking {
+export function rank(d: TickerData, sf: Surface, f: Forecast, cfg: ModelConfig, limits?: Limits): Ranking {
   const contracts = liquidContracts(d.chain, sf, cfg.liquidity)
-  const all = buildCandidates(contracts, f.days, sf.spot).filter(c => sane(entryPrice(c.legs, cfg.costs.slippage), c.legs))
-  if (!all.length) return { horizonDays: f.days, considered: 0, qualified: [], closest: null }
+  const possible = buildCandidates(contracts, f.days, sf.spot).filter(c => sane(entryPrice(c.legs, cfg.costs.slippage), c.legs))
+  const all = limits ? possible.filter(c => limits.levels.includes(levelOf(c.kind)) && (limits.maxLoss === null || riskOf(c.legs, cfg.costs) <= limits.maxLoss)) : possible
+  const blocked = possible.length - all.length, liquid = contracts.length
+  if (!all.length) return { horizonDays: f.days, considered: 0, qualified: [], closest: null, blocked, liquid }
   // Entry quotes belong to the spot they were quoted at, so the simulation starts there too.
   const scale = sf.spot / f.spot, tilt = f.tilts.momentum + f.tilts.value + f.tilts.news
   const market = marketView(sf, f.days)
@@ -146,7 +163,7 @@ export function rank(d: TickerData, sf: Surface, f: Forecast, cfg: ModelConfig):
   const views = { full: grid(2000, 1), half: grid(2000, 0.5), none: grid(2000, 0) }
   const done = [...keep].map(c => evaluate(c, d, sf, f, cfg, views, market.bias(c.legs))).sort((a, b) => b.scores.balanced - a.scores.balanced)
   const qualified = done.filter(e => e.returnOnRisk >= cfg.ranking.minReturnOnRisk && e.ev > 1.64 * e.evError)
-  return { horizonDays: f.days, considered: all.length, qualified, closest: qualified.length ? null : done[0] ?? null }
+  return { horizonDays: f.days, considered: all.length, qualified, closest: qualified.length ? null : done[0] ?? null, blocked, liquid }
 }
 
 function evaluate(c: Candidate, d: TickerData, sf: Surface, f: Forecast, cfg: ModelConfig, views: Record<'full' | 'half' | 'none', Valuer>, bias: number): Evaluated {
@@ -164,6 +181,7 @@ function evaluate(c: Candidate, d: TickerData, sf: Surface, f: Forecast, cfg: Mo
   return {
     kind: c.kind, outlook: c.outlook, legs: c.legs, entry, maxLoss, maxProfit, ev, returnOnRisk, probProfit, tailLoss, evHalf, evNoView,
     evError: Math.sqrt(sq / n / f.sim.terminal.length),
+    group: evNoView > 0 ? 'volatility' : 'directional',
     robustness: evNoView > 0 ? 'no view needed' : evHalf > 0 ? 'survives half' : 'needs forecast',
     breakevens: breakevens(c.legs, sf, entry), greeks: g,
     exitDate: addDays(sf.asOf, f.days), frontExpiry: c.legs.map(l => l.contract.expiry).sort()[0], holdDays: f.days,

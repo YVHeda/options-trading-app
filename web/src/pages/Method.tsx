@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import backtest from '../../../config/backtest.json'
 import macro from '../../../config/macro_events.json'
+import research from '../../../config/research.json'
 import type { Summary } from '../engine/summary.ts'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, pct, signedPct, signedUsd, stamp } from '../ui/format.ts'
@@ -8,6 +9,9 @@ import { baseConfig as c } from '../ui/state.ts'
 
 const LEVELS = ['50', '80', '95'] as const
 const num = (x: number, d: number) => x.toFixed(d).replace('-', '−')
+
+interface Period { mean: number; t: number; dates: number; stocks: number }
+const tests = research as unknown as { stocks: number; winner: string | null; momentum: { id: string; label: string; first: Period; second: Period | null; passed: boolean }[]; value: Period & { passed: boolean } }
 
 export function Method({ s }: { s: Summary }) {
   const [short, long] = backtest.results, t = s.track, scored = t.forecasts.filter(f => f.count)
@@ -42,6 +46,15 @@ export function Method({ s }: { s: Summary }) {
         <p>Extreme moves without earnings behind them tended to partly reverse ({short.overreaction.count} cases), which fits Graham’s view. The sample is too small and clustered to trade on alone.</p>
       </section>
       <section className="panel w12 stack">
+        <h2>Could another kind of momentum work?</h2>
+        <p className="prose">Four other definitions were tested on {tests.stocks} companies. The rules and the pass mark were <a href="https://github.com/YVHeda/options-trading-app/blob/main/research/PROTOCOL.md">written down before seeing the data</a>: t above 2.5 in 2017-2022, then the same direction in 2023-2026. {tests.winner ? '' : 'None passed, so momentum stays off.'}</p>
+        <div className="scroll"><table>
+          <thead><tr><th>Definition</th><th className="r">Link to later return, 2017-2022</th><th className="r">t</th><th className="r">2023-2026</th><th>Result</th></tr></thead>
+          <tbody>{tests.momentum.map(m => <tr key={m.id}><td>{m.label}</td><td className="r">{num(m.first.mean, 3)}</td><td className="r">{num(m.first.t, 1)}</td><td className="r">{m.second ? num(m.second.mean, 3) : 'Not opened'}</td><td>{m.passed ? 'Passed' : 'Did not pass'}</td></tr>)}</tbody>
+        </table></div>
+        <p className="prose">Comparing each stock’s earnings yield with its own past gave {num(tests.value.mean, 3)} (t = {num(tests.value.t, 1)}) on only {tests.value.dates} dates, because Yahoo has about four years of earnings. {tests.value.passed ? 'It passed.' : 'It did not pass, so Graham value is unchanged.'}</p>
+      </section>
+      <section className="panel w12 stack">
         <h2>Live record</h2>
         {!t.since ? <p className="quiet">The first forecasts will be logged at the next mid-afternoon refresh. Results appear here as they come due, starting about three weeks later.</p> : (
           <>
@@ -66,6 +79,8 @@ export function Method({ s }: { s: Summary }) {
           <p><strong>2. Tilt the average.</strong> The average starts at the interest rate less dividends. Three inputs can move it, each capped as a share of the stock’s typical move over the period (σ): momentum {c.tilts.momentum.cap}σ (off by default), Graham value {c.tilts.value.cap}σ, news {c.tilts.news.cap}σ. Momentum and news fade with time, while value grows.</p>
           <p><strong>3. Price every trade.</strong> Black-Scholes revalues each option on the exit date across the simulated prices. Volatility expected to vanish after earnings is removed. Every option is first calibrated so that the market’s own view gives zero profit, so only a real disagreement counts as an edge.</p>
           <p><strong>4. Subtract costs and rank.</strong> Fills are assumed {pct(c.costs.slippage)} of the way from the middle to the worse side of the quote, plus ${c.costs.commissionPerContract} per contract each way. The balanced score is expected return on risk, less {c.ranking.tailWeight} × the share of risk lost in the worst 5% of outcomes, less {c.ranking.lossOddsWeight} × the chance of a loss.</p>
+          <p><strong>Two kinds of trade.</strong> A trade that still makes money with every directional input removed is listed as a volatility trade: it is a bet that options are mispriced, not a view on the company. The rest are directional. A trade must be expected to return at least {pct(c.ranking.minReturnOnRisk)} of the money at risk.</p>
+          <p><strong>Evergreen</strong> means a market value of at least ${c.evergreen.minMarketCap / 1e9} billion, a profit in every year Yahoo reports, a dividend, and three-year volatility of {pct(c.evergreen.maxVolatility)} or less.</p>
           <p><strong>Graham value</strong> is averaged EPS × (8.5 + 2 × growth) × 4.4 ÷ AAA bond yield. Growth is half the past rate, capped at {c.graham.maxGrowth}%. The bond yield is the 10-year Treasury plus {c.graham.aaaSpreadOverTreasury} point.</p>
         </div>
       </section>

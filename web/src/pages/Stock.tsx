@@ -28,7 +28,7 @@ export function Stock({ l, h }: Props) {
         {a.graham.applicable ? <Graham l={l} /> : <p className="quiet">{a.graham.reason}. The value input is off for this stock.</p>}
         {a.over.flagged && <p style={{ marginTop: 12 }}><strong>Possible overreaction.</strong> The last month’s move is {Math.abs(a.over.z).toFixed(1)} times its normal size with no earnings report behind it.</p>}
       </section>
-      <Skew l={l} h={h} />
+      {a.surface.smiles.length > 0 && <Skew l={l} h={h} />}
       <Term l={l} />
       <section className="panel w7">
         <h2>Recent headlines</h2>
@@ -122,7 +122,7 @@ function Drivers({ l, h }: Props) {
       <div className="stack small" style={{ marginTop: 14 }}>
         <p>Momentum score {minus(a.momentum.score)} on a −1 to +1 scale.{!on && ' Not used.'}</p>
         <p>{l.data.sentimentSource === 'finbert' ? `News score ${minus(a.news)}.` : 'News score unavailable.'} News can move the average by at most {pct(l.cfg.tilts.news.cap * f.sigma, 1)}.</p>
-        <p>Volatility {pct(f.vol.forecast)}: options imply {pct(f.vol.implied)}, history suggests {pct(f.vol.realized)}.</p>
+        <p>{a.surface.smiles.length ? `Volatility ${pct(f.vol.forecast)}: options imply ${pct(f.vol.implied)}, history suggests ${pct(f.vol.realized)}.` : `Volatility ${pct(f.vol.forecast)}, from the stock’s own history.`}</p>
       </div>
     </section>
   )

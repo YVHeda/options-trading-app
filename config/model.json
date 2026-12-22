@@ -17,5 +17,7 @@
   "graham": { "maxGrowth": 15, "aaaSpreadOverTreasury": 1.0, "bearishWeight": 0 },
   "liquidity": { "minOpenInterest": 50, "maxSpreadPct": 0.15, "maxSpreadAbs": 0.1 },
   "costs": { "slippage": 0.75, "commissionPerContract": 0.65 },
+  "evergreen": { "maxVolatility": 0.3, "minMarketCap": 5e10 },
+  "thinBelow": 20,
   "ranking": { "minReturnOnRisk": 0.02, "tailWeight": 0.2, "lossOddsWeight": 0.5 }
 }

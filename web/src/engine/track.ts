@@ -6,7 +6,7 @@ export interface LogLine {
   date: string; symbol: string; price: number; iv30: number | null; putCall: number | null
   forecasts: Record<string, { median: number; r50: [number, number]; r80: [number, number] }>
 }
-export interface OpenPick { symbol: string; opened: string; exit: string; kind: string; legs: Leg[]; entry: number; maxLoss: number; expected: number }
+export interface OpenPick { symbol: string; opened: string; exit: string; kind: string; legs: Leg[]; entry: number; maxLoss: number; expected: number; group?: 'directional' | 'volatility' }
 export interface ClosedPick extends OpenPick { closed: string; profit: number | null; returnOnRisk: number | null }
 export interface ForecastScore { days: number; count: number; in50: number; in80: number }
 export interface PickSummary { open: number; closed: number; unresolved: number; winRate: number | null; average: number | null; expected: number | null }

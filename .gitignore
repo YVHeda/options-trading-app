@@ -7,3 +7,5 @@ web/public/data/
 .cache/
 .claude/
 *.log
+research/data/
+graphify-out/
