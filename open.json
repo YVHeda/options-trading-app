@@ -273,5 +273,1421 @@
   "maxLoss": 579.4,
   "expected": 0.03303587199248245,
   "group": "volatility"
+ },
+ {
+  "symbol": "ADI",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 370,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 9.1,
+  "maxLoss": 910.65,
+  "expected": 0.046735428524363326,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ALAB",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 180,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 11.90625,
+  "maxLoss": 1191.925,
+  "expected": 0.09744360812527515,
+  "group": "volatility"
+ },
+ {
+  "symbol": "AMAT",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 300,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 300,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 35.8,
+  "maxLoss": 3581.2999999999997,
+  "expected": 0.045482024332774165,
+  "group": "volatility"
+ },
+ {
+  "symbol": "AMD",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 470,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 470,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 58.29375,
+  "maxLoss": 5830.675,
+  "expected": 0.07074388147243874,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ANET",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 8.96875,
+  "maxLoss": 898.175,
+  "expected": 0.03448646005976004,
+  "group": "volatility"
+ },
+ {
+  "symbol": "APH",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 82.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.425,
+  "maxLoss": 143.15,
+  "expected": 0.026817696386199918,
+  "group": "volatility"
+ },
+ {
+  "symbol": "APP",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 500,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 500,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 53.5,
+  "maxLoss": 5351.3,
+  "expected": 0.0539657255675111,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ARM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 185,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 185,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 25.7,
+  "maxLoss": 2571.3,
+  "expected": 0.05171758258967596,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ASML",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 1340,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 1340,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 115.3375,
+  "maxLoss": 11535.05,
+  "expected": 0.028237416142805546,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ASX",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 32.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 32.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 3.9187499999999997,
+  "maxLoss": 393.175,
+  "expected": 0.032458549072053214,
+  "group": "volatility"
+ },
+ {
+  "symbol": "AU",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 80,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 70,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 3.2687500000000003,
+  "maxLoss": 328.175,
+  "expected": 0.030930221905114245,
+  "group": "volatility"
+ },
+ {
+  "symbol": "BE",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 32.01875,
+  "maxLoss": 3203.1749999999997,
+  "expected": 0.08351645403842128,
+  "group": "volatility"
+ },
+ {
+  "symbol": "BHP",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 77.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.2875,
+  "maxLoss": 129.4,
+  "expected": 0.02673810894122967,
+  "group": "volatility"
+ },
+ {
+  "symbol": "BMY",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 57.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 55,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.94625,
+  "maxLoss": 195.925,
+  "expected": 0.03724410740172575,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CCL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 31,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 0.94625,
+  "maxLoss": 95.275,
+  "expected": 0.020439233418019353,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CDNS",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 290,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 8.687500000000002,
+  "maxLoss": 869.4000000000002,
+  "expected": 0.03609631848262117,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CEG",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 300,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 270,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 12.349999999999998,
+  "maxLoss": 1236.2999999999997,
+  "expected": 0.021191092422160294,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CLS",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 230,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 230,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 32.35,
+  "maxLoss": 3236.3,
+  "expected": 0.03679600309053684,
+  "group": "volatility"
+ },
+ {
+  "symbol": "COHR",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 38.087500000000006,
+  "maxLoss": 3810.0500000000006,
+  "expected": 0.031051477383695847,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CRWV",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 60,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.98125,
+  "maxLoss": 198.775,
+  "expected": 0.060846500332170136,
+  "group": "volatility"
+ },
+ {
+  "symbol": "CVNA",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 86,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.63375,
+  "maxLoss": 164.025,
+  "expected": 0.055218524578455504,
+  "group": "volatility"
+ },
+ {
+  "symbol": "DDOG",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 220,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 180,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 8.575000000000001,
+  "maxLoss": 858.8000000000001,
+  "expected": 0.021808779051729163,
+  "group": "volatility"
+ },
+ {
+  "symbol": "DELL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 45.09375,
+  "maxLoss": 4510.675,
+  "expected": 0.057132430366219775,
+  "group": "volatility"
+ },
+ {
+  "symbol": "DIA",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 510,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.98125,
+  "maxLoss": 198.775,
+  "expected": 0.1448296848774895,
+  "group": "volatility"
+ },
+ {
+  "symbol": "EMR",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 170,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.68125,
+  "maxLoss": 168.775,
+  "expected": 0.05199073043454164,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ETN",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 340,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 320,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 16.95,
+  "maxLoss": 1696.3,
+  "expected": 0.02548016131351942,
+  "group": "volatility"
+ },
+ {
+  "symbol": "GEV",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 800,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 800,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 75.8125,
+  "maxLoss": 7582.55,
+  "expected": 0.045814742872017276,
+  "group": "volatility"
+ },
+ {
+  "symbol": "GLW",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 120,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 100,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 5.0525,
+  "maxLoss": 506.55,
+  "expected": 0.08553639232469423,
+  "group": "volatility"
+ },
+ {
+  "symbol": "HOOD",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 85,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 70,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 4.0575,
+  "maxLoss": 407.05,
+  "expected": 0.020564938263784995,
+  "group": "volatility"
+ },
+ {
+  "symbol": "HPE",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 55,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 0.63125,
+  "maxLoss": 63.775,
+  "expected": 0.09033675173680362,
+  "group": "volatility"
+ },
+ {
+  "symbol": "IBM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 280,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 280,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 18.549999999999997,
+  "maxLoss": 1856.2999999999997,
+  "expected": 0.0336060426275169,
+  "group": "volatility"
+ },
+ {
+  "symbol": "INTC",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 57.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 57.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 7.425000000000002,
+  "maxLoss": 743.8000000000001,
+  "expected": 0.02378840566169848,
+  "group": "volatility"
+ },
+ {
+  "symbol": "IWM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 266,
+    "expiry": "2027-01-22",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 266,
+    "expiry": "2027-01-22",
+    "qty": 1
+   }
+  ],
+  "entry": 10.1425,
+  "maxLoss": 1015.55,
+  "expected": 0.024633133011230983,
+  "group": "volatility"
+ },
+ {
+  "symbol": "KLAC",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 125,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.9937499999999995,
+  "maxLoss": 700.675,
+  "expected": 0.02831866237672622,
+  "group": "volatility"
+ },
+ {
+  "symbol": "LITE",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 700,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 570,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 37.712500000000006,
+  "maxLoss": 3772.5500000000006,
+  "expected": 0.13737672791865252,
+  "group": "volatility"
+ },
+ {
+  "symbol": "LRCX",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 190,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 170,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 13.825,
+  "maxLoss": 1383.8,
+  "expected": 0.05417205787659172,
+  "group": "volatility"
+ },
+ {
+  "symbol": "MRNA",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 250,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 42.90625,
+  "maxLoss": 4291.925,
+  "expected": 0.02716308230021844,
+  "group": "volatility"
+ },
+ {
+  "symbol": "MRVL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 185,
+    "expiry": "2027-02-19",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 150,
+    "expiry": "2027-02-19",
+    "qty": 1
+   }
+  ],
+  "entry": 19.6375,
+  "maxLoss": 1965.05,
+  "expected": 0.031295043866154545,
+  "group": "volatility"
+ },
+ {
+  "symbol": "MU",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 860,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 700,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 34.7,
+  "maxLoss": 3471.3000000000006,
+  "expected": 0.21378331210752366,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NBIS",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 95,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 95,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 17.931250000000002,
+  "maxLoss": 1794.4250000000002,
+  "expected": 0.04523812483568897,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NEM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 115,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 100,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 3.195,
+  "maxLoss": 320.8,
+  "expected": 0.04063105624438571,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NET",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 420,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 370,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 27.16875,
+  "maxLoss": 2718.175,
+  "expected": 0.03837682575556277,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NVO",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 40,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 37.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.32375,
+  "maxLoss": 133.675,
+  "expected": 0.03525166852118567,
+  "group": "volatility"
+ },
+ {
+  "symbol": "P",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 3.7624999999999997,
+  "maxLoss": 376.9,
+  "expected": 0.028743144226784513,
+  "group": "volatility"
+ },
+ {
+  "symbol": "PLTR",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 19.25,
+  "maxLoss": 1926.3,
+  "expected": 0.03619271810108095,
+  "group": "volatility"
+ },
+ {
+  "symbol": "PWR",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 690,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 610,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 27.225000000000005,
+  "maxLoss": 2723.8000000000006,
+  "expected": 0.045887477055416986,
+  "group": "volatility"
+ },
+ {
+  "symbol": "PYPL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 57.5,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 0.8037500000000001,
+  "maxLoss": 81.02500000000002,
+  "expected": 0.023970644964696714,
+  "group": "volatility"
+ },
+ {
+  "symbol": "QCOM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 175,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.35625,
+  "maxLoss": 636.925,
+  "expected": 0.05494229640329591,
+  "group": "volatility"
+ },
+ {
+  "symbol": "QQQ",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 690,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 5.44,
+  "maxLoss": 544.65,
+  "expected": 0.2223405013287126,
+  "group": "volatility"
+ },
+ {
+  "symbol": "RKLB",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 65,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 50,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 3.105,
+  "maxLoss": 311.8,
+  "expected": 0.04943947746364783,
+  "group": "volatility"
+ },
+ {
+  "symbol": "SNDK",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 86.25,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 86.25,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 15.024999999999999,
+  "maxLoss": 1503.7999999999997,
+  "expected": 0.04128646494737383,
+  "group": "volatility"
+ },
+ {
+  "symbol": "SPOT",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 660,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.81875,
+  "maxLoss": 682.525,
+  "expected": 0.06476934056051953,
+  "group": "volatility"
+ },
+ {
+  "symbol": "SPY",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 729,
+    "expiry": "2027-01-22",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 729,
+    "expiry": "2027-01-22",
+    "qty": 1
+   }
+  ],
+  "entry": 23.96,
+  "maxLoss": 2397.3,
+  "expected": 0.051959510794968855,
+  "group": "volatility"
+ },
+ {
+  "symbol": "STM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 46,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.925,
+  "maxLoss": 193.15,
+  "expected": 0.021230048421884244,
+  "group": "volatility"
+ },
+ {
+  "symbol": "STX",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 700,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 530,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 27.975,
+  "maxLoss": 2798.8,
+  "expected": 0.03535051003937648,
+  "group": "volatility"
+ },
+ {
+  "symbol": "TER",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 240,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 200,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 15.075,
+  "maxLoss": 1508.8,
+  "expected": 0.03166267801871396,
+  "group": "volatility"
+ },
+ {
+  "symbol": "TSLA",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 390,
+    "expiry": "2027-01-22",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 390,
+    "expiry": "2027-01-22",
+    "qty": 1
+   }
+  ],
+  "entry": 36.90625000000001,
+  "maxLoss": 3691.925000000001,
+  "expected": 0.030582856035830497,
+  "group": "volatility"
+ },
+ {
+  "symbol": "TSM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 29.537499999999998,
+  "maxLoss": 2955.05,
+  "expected": 0.05721085756237436,
+  "group": "volatility"
+ },
+ {
+  "symbol": "TXN",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 315,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 270,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 8.206249999999999,
+  "maxLoss": 821.9249999999998,
+  "expected": 0.09695262589502665,
+  "group": "volatility"
+ },
+ {
+  "symbol": "VRT",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 180,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 180,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 21.862500000000004,
+  "maxLoss": 2187.5500000000006,
+  "expected": 0.031565142625363515,
+  "group": "volatility"
+ },
+ {
+  "symbol": "VST",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 12.925,
+  "maxLoss": 1293.8,
+  "expected": 0.03239323984718686,
+  "group": "volatility"
+ },
+ {
+  "symbol": "WDC",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 350,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 46.29375,
+  "maxLoss": 4630.675,
+  "expected": 0.04930092395069535,
+  "group": "volatility"
+ },
+ {
+  "symbol": "ZM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 95,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 0.98,
+  "maxLoss": 98.65,
+  "expected": 0.06278324632723664,
+  "group": "volatility"
  }
 ]
