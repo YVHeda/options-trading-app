@@ -6,6 +6,7 @@ import { Method } from './pages/Method.tsx'
 import { Scenarios } from './pages/Scenarios.tsx'
 import { Stock } from './pages/Stock.tsx'
 import { Strategy } from './pages/Strategy.tsx'
+import { Board, Sheet } from './ui/Board.tsx'
 import { hoursSince, signedPct, stamp, usd } from './ui/format.ts'
 import { baseConfig, getJson, useAnalysis, useMine, useStored, type Mine } from './ui/state.ts'
 
@@ -34,7 +35,7 @@ export function App() {
 
   return (
     <>
-      <header className="top"><div className="top-in">
+      <header className="top board"><div className="in top-in">
         <a className="brand" href="#/market">Options Desk</a>
         <nav aria-label="Main">
           <a href="#/market" aria-current={page === 'market' ? 'page' : undefined}>Market</a>
@@ -46,8 +47,10 @@ export function App() {
         )}
       </div></header>
       <main>
+        {(error || !summary) && <Sheet>
         {error && <p className="banner">Market data did not load ({error}). Reload the page. If it keeps failing, check the latest “Refresh data” run on GitHub.</p>}
         {!summary && !error && <p className="quiet">Loading market data…</p>}
+        </Sheet>}
         {summary && <Freshness s={summary} />}
         {summary && page === 'market' && <Market s={summary} mine={mine} />}
         {summary && page === 'method' && <Method s={summary} />}
@@ -84,15 +87,17 @@ function Search({ s, tab }: { s: Summary; tab: string }) {
 
 function Unknown({ symbol }: { symbol: string }) {
   return (
-    <section className="panel stack" style={{ maxWidth: 640 }}>
-      <h1>{symbol} is not loaded yet</h1>
+    <>
+    <Board><h1>{symbol} is not loaded yet</h1></Board>
+    <Sheet><div className="stack prose">
       <p>You can add any US-listed stock or fund priced in dollars. It takes about 10 minutes and you only do it once.</p>
       <ol className="steps">
         <li><a href={ADD} target="_blank" rel="noopener noreferrer">Open the Add ticker form</a> on GitHub and sign in.</li>
         <li>Select “Run workflow”, enter <strong>{symbol}</strong>, and select the green button.</li>
         <li>Come back to this page and reload it.</li>
       </ol>
-    </section>
+    </div></Sheet>
+    </>
   )
 }
 
@@ -100,7 +105,7 @@ function Freshness({ s }: { s: Summary }) {
   // Weekends and the Monday before the first refresh legitimately show Friday's data.
   const weekday = new Date().getUTCDay(), limit = weekday === 0 || weekday === 1 || weekday === 6 ? 90 : 30
   if (hoursSince(s.generated) < limit && !s.marketStale) return null
-  return <p className="banner">This data is from {stamp(s.generated)}. The scheduled refresh may have stopped or Yahoo may be unavailable. Treat every price here as out of date.</p>
+  return <Board><p className="banner">This data is from {stamp(s.generated)}. The scheduled refresh may have stopped or Yahoo may be unavailable. Treat every price here as out of date.</p></Board>
 }
 
 function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab: string; mine: Mine }) {
@@ -111,6 +116,7 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
   const quoteLag = loaded ? hoursSince(loaded.data.chainAsOf) - hoursSince(loaded.data.asOf) : 0
   return (
     <>
+      <Board>
       <div className="head">
         <div>
           <h1>{row.name}</h1>
@@ -134,6 +140,7 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
       {loaded && quoteLag > 4 && <p className="banner">Option quotes are from {stamp(loaded.data.chainAsOf)}, when the market was last open. The stock price is newer.</p>}
       {error && <p className="banner">{symbol} could not be analyzed: {error}. Try reloading.</p>}
       {!loaded && busy && <p className="quiet" role="status">Running {baseConfig.paths.toLocaleString()} price paths for each holding period…</p>}
+      </Board>
       {loaded && h && (
         <div style={{ opacity: busy ? 0.6 : 1 }} aria-busy={busy}>
           {tab === 'strategy' ? <Strategy l={loaded} h={h} onHorizon={setHorizon} mine={mine} askExits={askExits} />

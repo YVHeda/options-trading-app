@@ -3,6 +3,7 @@ import { addDays } from '../engine/math.ts'
 import { toLegs } from '../engine/pricing.ts'
 import type { Goal } from '../engine/ranking.ts'
 import { heatmap, presets, scenarioProfit } from '../engine/scenarios.ts'
+import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
 import { useStored, type Loaded } from '../ui/state.ts'
@@ -38,13 +39,13 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
       yAxis: { type: 'category' as const, data: IVS.map(x => `IV ${signedPct(x, 0)}`), ...axis(c), splitLine: { show: false } },
       visualMap: { show: false, min: -m, max: m, inRange: { color: [c.red, c.neutral, c.blue] } },
       series: [{
-        type: 'heatmap' as const, data: map.z.flatMap((r, y) => r.map((z, x) => [x, y, Math.round(z)])),
-        itemStyle: { borderColor: c.panel, borderWidth: 2, borderRadius: 3 },
+        type: 'heatmap' as const, data: map.z.flatMap((r, y) => r.map((z, x) => ({ value: [x, y, Math.round(z)], label: { color: Math.abs(z) > 0.55 * m ? c.plane : c.ink } }))),
+        itemStyle: { borderColor: c.plane, borderWidth: 2, borderRadius: 3 },
         label: { show: !narrow, color: c.ink, fontSize: 11, formatter: (p: { value: unknown }) => String((p.value as number[])[2]).replace('-', '−') },
       }],
     }
   }, [map, sf])
-  if (!e) return <p>There is no trade to test: {l.data.symbol} has no liquid options for this holding period. Try a shorter one.</p>
+  if (!e) return <Board><p>There is no trade to test: {l.data.symbol} has no liquid options for this holding period. Try a shorter one.</p></Board>
 
   const price = sf.spot * (1 + move / 100), now = scenarioProfit(e, sf, { price, ivScale: 1 + iv / 100, day: d, rateShift: rate / 100 })
   const slider = (label: string, shown: string, v: number, set: (n: number) => void, min: number, max: number, step: number) => (
@@ -54,10 +55,10 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
     </label>
   )
   return (
-    <div className="grid">
-      <section className="panel w12">
+    <>
+      <Board>
         <div className="head" style={{ marginBottom: 8 }}>
-          <div><h2>{e.kind}</h2><p className="quiet">{toLegs(e.legs).map(legText).join('; ')}</p></div>
+          <div><h2 className="call">{e.kind}</h2><p className="quiet">{toLegs(e.legs).map(legText).join('; ')}</p></div>
           {list.length > 1 && (
             <select aria-label="Trade to test" value={i} onChange={x => setI(+x.target.value)}>
               {list.map((x, j) => <option key={j} value={j}>{x.kind} {shortLegs(toLegs(x.legs))}, {day(x.frontExpiry, true)}</option>)}
@@ -78,7 +79,8 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
             <p className="quiet">{signedPct(now / e.maxLoss, 0)} of the {usd(e.maxLoss, 0)} at risk, before exit costs</p>
           </div>
         </div>
-      </section>
+      </Board>
+      <Sheet><div className="grid">
       <section className="panel w5">
         <h2>What if</h2>
         <p className="quiet small">Sized to this stock’s own earnings moves and market sensitivity. Select one to load it into the sliders.</p>
@@ -101,6 +103,7 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
         <Chart build={build} height={440} label="Profit by stock move and implied volatility change"
           table={{ head: ['IV', ...map.moves.map(x => signedPct(x, 0))], rows: map.z.map((r, y) => [signedPct(IVS[y], 0), ...r.map(z => signedUsd(z))]) }} />
       </section>
-    </div>
+      </div></Sheet>
+    </>
   )
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LEVELS, type Level } from '../engine/strategies.ts'
 import { closePick } from '../engine/track.ts'
 import type { TickerData } from '../engine/types.ts'
+import { Board, Sheet } from '../ui/Board.tsx'
 import { day, legText, pct, signedPct, signedUsd, stamp, usd } from '../ui/format.ts'
 import { baseConfig, getJson, type Mine as MineState, type MyTrade } from '../ui/state.ts'
 
@@ -27,8 +28,9 @@ export function Mine({ mine }: { mine: MineState }) {
   const { settings: s, setSettings, trades, setTrades, atRisk } = mine, marks = useMarks(trades, s.commission), today = new Date().toISOString().slice(0, 10)
   const known = trades.map(t => marks[t.id]).filter((m): m is Mark => !!m && m !== 'failed' && m.profit !== null)
   return (
-    <div className="grid">
-      <section className="w12"><h1>My limits and trades</h1><p className="quiet" style={{ marginTop: 6 }}>Everything on this page is stored in this browser only. Clearing your browser data erases it, and other devices will not see it.</p></section>
+    <>
+      <Board><h1>My limits and trades</h1><p className="quiet" style={{ marginTop: 6 }}>Everything on this page is stored in this browser only. Clearing your browser data erases it, and other devices will not see it.</p></Board>
+      <Sheet><div className="grid">
       <section className="panel w5">
         <h2>Limits</h2>
         <div className="fields">
@@ -77,7 +79,8 @@ export function Mine({ mine }: { mine: MineState }) {
           </table></div>
         )}
       </section>
-    </div>
+      </div></Sheet>
+    </>
   )
 }
 

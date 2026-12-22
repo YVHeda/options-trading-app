@@ -3,26 +3,28 @@ import { GridComponent, MarkLineComponent, TooltipComponent, VisualMapComponent 
 import * as echarts from 'echarts/core'
 import { SVGRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 echarts.use([BarChart, HeatmapChart, LineChart, GridComponent, MarkLineComponent, TooltipComponent, VisualMapComponent, SVGRenderer])
 
-export type Colors = Record<'panel' | 'ink' | 'ink2' | 'line' | 'blue' | 'orange' | 'aqua' | 'red' | 'neutral' | 'band1' | 'band2' | 'band3', string>
+export type Colors = Record<'plane' | 'panel' | 'ink' | 'ink2' | 'line' | 'blue' | 'orange' | 'red' | 'neutral' | 'band1' | 'band2' | 'band3', string>
 const NAMES: [keyof Colors, string][] = [
-  ['panel', '--panel'], ['ink', '--ink'], ['ink2', '--ink-2'], ['line', '--line'], ['blue', '--blue'], ['orange', '--orange'], ['aqua', '--aqua'],
+  ['plane', '--plane'], ['panel', '--panel'], ['ink', '--ink'], ['ink2', '--ink-2'], ['line', '--line'], ['blue', '--blue'], ['orange', '--orange'],
   ['red', '--red'], ['neutral', '--neutral'], ['band1', '--band-1'], ['band2', '--band-2'], ['band3', '--band-3'],
 ]
-const readColors = () => {
-  const s = getComputedStyle(document.documentElement)
+const readColors = (el: Element) => {
+  const s = getComputedStyle(el)
   return Object.fromEntries(NAMES.map(([k, v]) => [k, s.getPropertyValue(v).trim()])) as Colors
 }
-function useColors() {
-  const [c, set] = useState(readColors)
-  useEffect(() => {
-    const m = matchMedia('(prefers-color-scheme: dark)'), f = () => set(readColors())
+/** Colors come from where the chart sits, so the same chart works on the board and on paper. */
+function useColors(el: RefObject<HTMLElement | null>) {
+  const [c, set] = useState(() => readColors(document.documentElement))
+  useLayoutEffect(() => {
+    const m = matchMedia('(prefers-color-scheme: dark)'), f = () => set(readColors(el.current!))
+    f()
     m.addEventListener('change', f)
     return () => m.removeEventListener('change', f)
-  }, [])
+  }, [el])
   return c
 }
 
@@ -35,7 +37,7 @@ interface Props {
 
 /** An accessible chart: theme-aware, resizes with its panel, and always offers its numbers as a table. */
 export function Chart({ build, height = 280, label, legend, table, children }: Props) {
-  const el = useRef<HTMLDivElement>(null), chart = useRef<echarts.ECharts | null>(null), c = useColors()
+  const el = useRef<HTMLDivElement>(null), chart = useRef<echarts.ECharts | null>(null), c = useColors(el)
   useEffect(() => {
     const e = echarts.init(el.current!, null, { renderer: 'svg' }), ro = new ResizeObserver(() => e.resize())
     chart.current = e

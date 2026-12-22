@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ExitTest } from '../engine/exits.ts'
 import { toLegs } from '../engine/pricing.ts'
 import { profitCurve, type Evaluated, type Goal, type Group } from '../engine/ranking.ts'
+import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, pct, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
 import { Ruler } from '../ui/Ruler.tsx'
@@ -41,6 +42,7 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
   const e = list[Math.min(i, list.length - 1)] as Evaluated | undefined
   return (
     <>
+      <Board>
       <div className="controls">
         {h.ranking.qualified.length > 0 && <div className="seg" role="group" aria-label="Kind of trade">
           {(Object.keys(GROUPS) as Group[]).map(g => <button key={g} disabled={!count(g)} aria-pressed={group === g} onClick={() => setPicked(g)}>{GROUPS[g][0]} ({count(g)})</button>)}
@@ -48,9 +50,10 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
         <label className="quiet" htmlFor="goal">Rank by</label>
         <select id="goal" value={goal} onChange={x => setGoal(x.target.value as Goal)}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </div>
-      {e && <p className="quiet" style={{ margin: '-8px 0 16px' }}>{GROUPS[group][1]}{!count('directional') && ' No trade that relies on direction clears costs here.'}</p>}
-      <div className="grid">
-        {e ? <Ticket e={e} l={l} h={h} top={i === 0} mine={mine} /> : <NoTrade l={l} h={h} />}
+      {e ? <Called e={e} l={l} h={h} top={i === 0} note={GROUPS[group][1] + (count('directional') ? '' : ' No trade that relies on direction clears costs here.')} /> : <NoTrade l={l} h={h} />}
+      </Board>
+      <Sheet><div className="grid">
+        {e && <Ticket e={e} l={l} mine={mine} />}
         {e && <Payoff e={e} l={l} h={h} />}
         {e && <GreeksPanel e={e} />}
         {e && <Exits key={h.id + h.ranking.qualified.indexOf(e)} h={h} index={h.ranking.qualified.indexOf(e)} ask={askExits} />}
@@ -72,17 +75,33 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
           </section>
         )}
         <Compare l={l} goal={goal} now={h.id} onHorizon={onHorizon} />
-      </div>
+      </div></Sheet>
     </>
   )
 }
 
-function Ticket({ e, l, h, top, mine }: Props & { e: Evaluated; top: boolean; mine: Mine }) {
-  const c = useCurves(e, { l, h }), [tag, why] = ROBUST[e.robustness], multi = e.legs.some(x => x.contract.expiry !== e.frontExpiry)
+/** The chosen trade, chalked up: what it is and where it makes money. */
+function Called({ e, l, h, top, note }: Props & { e: Evaluated; top: boolean; note: string }) {
+  const c = useCurves(e, { l, h })
+  return (
+    <section>
+      <h2 className="call">{e.kind}</h2>
+      <p>{top ? 'Top-ranked trade' : 'Selected trade'} for a {e.outlook} outlook. Close it by {day(e.exitDate, true)}.</p>
+      <p className="quiet prose">{note}</p>
+      <Ruler spot={l.result.analysis.surface.spot} range={h.forecast.range80} breakevens={e.breakevens} prices={c.prices} profit={c.exit}
+        strikes={e.legs.map(x => ({ strike: x.contract.strike, qty: x.qty, right: x.contract.right }))} />
+      <div className="legend">
+        <span><i style={{ background: 'var(--orange)' }} />Profitable at the planned exit</span><span><i style={{ background: 'var(--blue)' }} />80% forecast range</span>
+      </div>
+    </section>
+  )
+}
+
+function Ticket({ e, l, mine }: { l: Loaded; e: Evaluated; mine: Mine }) {
+  const [tag, why] = ROBUST[e.robustness], multi = e.legs.some(x => x.contract.expiry !== e.frontExpiry)
   return (
     <section className="ticket">
-      <div className="head" style={{ marginBottom: 0 }}><h2 style={{ fontSize: '1.5rem' }}>{e.kind}</h2><span className="tag">{tag}</span></div>
-      <p className="quiet">{top ? 'Top-ranked trade' : 'Selected trade'} for a {e.outlook} outlook. Close it by {day(e.exitDate, true)}.</p>
+      <div className="head" style={{ marginBottom: 0 }}><h2>Order for one unit</h2><span className="tag">{tag}</span></div>
       <ul className="legs">{toLegs(e.legs).map((x, j) => {
         const k = e.legs[j].contract, fill = k.mid + Math.sign(x.qty) * l.cfg.costs.slippage * k.half
         return (
@@ -92,11 +111,6 @@ function Ticket({ e, l, h, top, mine }: Props & { e: Evaluated; top: boolean; mi
           </li>
         )
       })}</ul>
-      <Ruler spot={l.result.analysis.surface.spot} range={h.forecast.range80} breakevens={e.breakevens} prices={c.prices} profit={c.exit}
-        strikes={e.legs.map(x => ({ strike: x.contract.strike, qty: x.qty, right: x.contract.right }))} />
-      <div className="legend" style={{ margin: '-8px 0 20px' }}>
-        <span><i style={{ background: 'var(--orange)' }} />Profitable at the planned exit</span><span><i style={{ background: 'var(--blue)' }} />80% forecast range</span>
-      </div>
       <dl className="stat">
         <div><dt>{e.entry >= 0 ? 'You pay' : 'You receive'}</dt><dd>{usd(Math.abs(e.entry) * 100, 0)}</dd></div>
         <div><dt>Most you can lose</dt><dd>{usd(e.maxLoss, 0)}</dd></div>
@@ -154,8 +168,8 @@ function Exits({ h, index, ask }: { h: HorizonResult; index: number; ask: Ask })
 function NoTrade({ l, h }: Props) {
   const c = h.ranking.closest, sym = l.data.symbol
   return (
-    <section className="ticket none">
-      <h2 style={{ fontSize: '1.5rem' }}>No trade</h2>
+    <section>
+      <h2 className="call">No trade</h2>
       <p className="prose" style={{ marginTop: 8 }}>
         {h.ranking.considered === 0 && h.ranking.blocked > 0
           ? <>All {h.ranking.blocked} possible {sym} trades are outside <a href="#/mine">your limits</a>.</>

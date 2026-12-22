@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 import macro from '../../../config/macro_events.json'
 import { atmVol } from '../engine/ivSurface.ts'
 import { addDays, daysBetween } from '../engine/math.ts'
+import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, pct, signedPct, usd } from '../ui/format.ts'
 import type { Loaded } from '../ui/state.ts'
@@ -13,17 +14,18 @@ const minus = (x: number) => x.toFixed(2).replace('-', '−')
 export function Stock({ l, h }: Props) {
   const { data: d, result: { analysis: a } } = l, f = h.forecast, exit = addDays(d.asOf, f.days)
   return (
-    <div className="grid">
-      <section className="w12">
+    <>
+      <Board>
         <p className="lead">
           By {day(exit, true)} the model’s middle outcome for {d.symbol} is <strong>{usd(f.median)}</strong> ({signedPct(f.median / f.spot - 1)}), with an 80% chance of landing between <strong>{usd(f.range80[0])}</strong> and <strong>{usd(f.range80[1])}</strong>.
           {f.earnings.inside && ` Earnings on ${day(d.catalysts.nextEarnings!)} fall inside this window and typically move the stock about ${pct(f.earnings.move, 1)}.`}
         </p>
-      </section>
-      <Fan l={l} h={h} />
+        <Fan l={l} h={h} />
+      </Board>
+      <Sheet><div className="grid">
       <Drivers l={l} h={h} />
       <Distribution h={h} />
-      <section className="panel">
+      <section className="panel w4">
         <h2>Graham value</h2>
         {a.graham.applicable ? <Graham l={l} /> : <p className="quiet">{a.graham.reason}. The value input is off for this stock.</p>}
         {a.over.flagged && <p style={{ marginTop: 12 }}><strong>Possible overreaction.</strong> The last month’s move is {Math.abs(a.over.z).toFixed(1)} times its normal size with no earnings report behind it.</p>}
@@ -41,7 +43,8 @@ export function Stock({ l, h }: Props) {
           </li>))}</ul>
       </section>
       <Catalysts l={l} exit={exit} />
-    </div>
+      </div></Sheet>
+    </>
   )
 }
 
@@ -81,8 +84,8 @@ function Fan({ l, h }: Props) {
     }
   }, [d, f, past])
   return (
-    <section className="panel w8">
-      <h2>Where the price could go</h2>
+    <section style={{ marginTop: 28 }}>
+      <h2 className="sr">Where the price could go</h2>
       <Chart build={build} height={360} label={`Price history and simulated range for ${d.symbol}`}
         legend={c => [{ color: c.ink2, name: 'Past price', line: true }, { color: c.ink, name: 'Middle outcome', line: true }, { color: c.band3, name: '50% range' }, { color: c.band2, name: '80% range' }, { color: c.band1, name: '95% range' }]}
         table={{ head: ['Date', '2.5%', '10%', '25%', 'Middle', '75%', '90%', '97.5%'], rows: f.fan.map(p => [day(addDays(d.asOf, Math.round(p.day)), true), ...p.q.map(x => usd(x))]) }} />
@@ -144,7 +147,7 @@ function Distribution({ h }: { h: HorizonResult }) {
     ],
   }), [bins])
   return (
-    <section className="panel">
+    <section className="panel w8">
       <h2>Chance of each ending price</h2>
       <p className="quiet small">{pct(f.probUp)} chance of ending above today’s price. {same ? 'News currently has almost no effect.' : `News moves the middle outcome from ${usd(f.noNewsMedian)} to ${usd(f.median)}.`}</p>
       <Chart build={build} height={250} label="Distribution of simulated ending prices, with and without news"
@@ -197,7 +200,7 @@ function Skew({ l, h }: Props) {
   if (!m) return <section className="panel"><h2>Volatility skew</h2><p className="quiet">No usable option quotes.</p></section>
   const k = m.skew25
   return (
-    <section className="panel">
+    <section className="panel w4">
       <h2>Volatility skew, {day(m.expiry, true)} expiry</h2>
       <p className="quiet small">{k === null ? 'Too few quotes to measure skew.'
         : k > 0.02 ? `Downside puts cost ${(k * 100).toFixed(1)} volatility points more than matching calls: traders are paying for protection.`
@@ -221,7 +224,7 @@ function Term({ l }: { l: Loaded }) {
   }), [s])
   if (!s.smiles.length) return null
   return (
-    <section className="panel">
+    <section className="panel w4">
       <h2>Volatility by expiry</h2>
       <p className="quiet small">{s.earningsMove > 0.005 && e
         ? `Options price in a ${pct(s.earningsMove, 1)} move for earnings on ${day(e)}. That premium disappears once results are out.`

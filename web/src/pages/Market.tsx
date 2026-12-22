@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import type { PickLine, Summary, SummaryRow } from '../engine/summary.ts'
+import { Board, QuoteBoard, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { levelOf } from '../engine/strategies.ts'
 import { day, pct, signedPct, usd } from '../ui/format.ts'
@@ -62,13 +63,15 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
   }, [g])
 
   return (
-    <div className="grid">
-      <section className="w12" style={{ marginBottom: 4 }}>
+    <>
+      <Board>
         <h1>The market looks {mood}</h1>
         <p className="lead" style={{ marginTop: 8 }}>
           {trades} of {s.rows.length} tracked stocks {trades === 1 ? 'has' : 'have'} a 2-3 week options trade that clears costs: {directional} directional, {trades - directional} on volatility alone.{trades < s.rows.length / 2 && ' That is normal: most options are priced about right most of the time.'}
         </p>
-      </section>
+        <QuoteBoard rows={s.rows} />
+      </Board>
+      <Sheet><div className="grid">
       <section className="panel w7">
         <h2>Risk appetite: {g.score >= 0 ? '+' : '−'}{Math.abs(g.score).toFixed(2)} on a −1 to +1 scale</h2>
         <p className="quiet small">Sets how volatile the simulation is and how far momentum is trusted. It never sets a price target.</p>
@@ -94,7 +97,7 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
           </div>
         </div>
         <div className="scroll">
-          <table className="dense">
+          <table className="dense bars">
             <thead><tr>{cols.map(c => (
               <th key={c.key} className={c.right ? 'r' : ''} title={c.title} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
                 <button onClick={() => setSort({ key: c.key, dir: sort.key === c.key ? (sort.dir === 1 ? -1 : 1) : c.right || c.key === 'pick' || c.key === 'vol' ? -1 : 1 })}>
@@ -107,6 +110,7 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
         </div>
         {!more && rows.length > SHOWN && <button className="btn" style={{ marginTop: 14 }} onClick={() => setMore(true)}>Show all {rows.length}</button>}
       </section>
-    </div>
+      </div></Sheet>
+    </>
   )
 }

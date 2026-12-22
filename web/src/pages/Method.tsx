@@ -3,6 +3,7 @@ import backtest from '../../../config/backtest.json'
 import macro from '../../../config/macro_events.json'
 import research from '../../../config/research.json'
 import type { Summary } from '../engine/summary.ts'
+import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, pct, signedPct, signedUsd, stamp } from '../ui/format.ts'
 import { baseConfig as c } from '../ui/state.ts'
@@ -29,8 +30,9 @@ export function Method({ s }: { s: Summary }) {
     ],
   }), [])
   return (
-    <div className="grid">
-      <section className="w12"><h1>Method and track record</h1><p className="quiet" style={{ marginTop: 6 }}>Data refreshed {stamp(s.generated)}. Backtest run {day(backtest.run, true)}.</p></section>
+    <>
+      <Board><h1>Method and track record</h1><p className="quiet" style={{ marginTop: 6 }}>Data refreshed {stamp(s.generated)}. Backtest run {day(backtest.run, true)}.</p></Board>
+      <Sheet><div className="grid">
       <section className="panel w7">
         <h2>Are the price ranges honest?</h2>
         <p className="quiet small">{short.forecasts.toLocaleString()} past 3-week forecasts on {backtest.stocks} stocks since {short.from!.slice(0, 4)}, using only prices known at the time.</p>
@@ -95,6 +97,7 @@ export function Method({ s }: { s: Summary }) {
           <li>Fed and CPI dates come from official calendars ({Object.entries(macro.sources).map(([k, u], i) => <span key={k}>{i > 0 && ', '}<a href={u}>{k}</a></span>)}), checked {day(macro.checked, true)}.</li>
         </ul>
       </section>
-    </div>
+      </div></Sheet>
+    </>
   )
 }
