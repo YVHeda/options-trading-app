@@ -161,11 +161,13 @@ def collect_ticker(symbol, keep_legs, base):
     if has_options and not chain_ok(chain, price):
         # Yahoo blanks quotes after hours. Keep the last live chain with the spot it was quoted at.
         old = previous(base, f"t/{symbol}.json")
-        if not old or not chain_ok(old["chain"], old["chainSpot"]):
-            raise ValueError("no live option quotes")
-        for k in ("chain", "putCall", "chainAsOf", "chainSpot"):
-            data[k] = old[k]
-        print(f"  {symbol}: kept option quotes from {data['chainAsOf']}")
+        if old and chain_ok(old["chain"], old["chainSpot"]):
+            for k in ("chain", "putCall", "chainAsOf", "chainSpot"):
+                data[k] = old[k]
+            print(f"  {symbol}: kept option quotes from {data['chainAsOf']}")
+        else:
+            data["chain"] = []
+            print(f"  {symbol}: no live option quotes; price forecast only")
     return data
 
 
@@ -233,8 +235,9 @@ def main():
             in_a_row = 0
             print(f"ok   {s}")
         except Exception as exc:
-            in_a_row += 1
-            if in_a_row == GIVE_UP:
+            # A ValueError is about this one stock's data. Anything else may be Yahoo refusing us.
+            in_a_row += not isinstance(exc, ValueError)
+            if in_a_row == GIVE_UP and not isinstance(exc, ValueError):
                 print(f"STOP {GIVE_UP} failures in a row; keeping earlier data for the rest")
             print(f"FAIL {s}: {type(exc).__name__}: {str(exc)[:160]}")
             old = previous(a.previous, f"t/{s}.json")

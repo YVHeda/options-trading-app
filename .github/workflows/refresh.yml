@@ -13,11 +13,15 @@ on:
         description: "Also refresh the once-a-day list (takes much longer)"
         type: boolean
         default: false
+      seed:
+        description: "One-off: run id whose data artifact to start from"
+        default: ""
   push:
     branches: [main]
     paths: ["web/**", "config/**", "collector/**", ".github/workflows/refresh.yml"]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: refresh
   cancel-in-progress: false
@@ -26,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
+      actions: read
       contents: write # commits history to the data branch
     steps:
       - uses: actions/checkout@v7
@@ -56,12 +61,16 @@ jobs:
           else
             git worktree add -q --orphan -b data ../history
           fi
+      - name: Start from an earlier run
+        if: inputs.seed
+        env: { GH_TOKEN: "${{ github.token }}", SEED: "${{ inputs.seed }}" }
+        run: gh run download "$SEED" -n data -D /tmp/seed
       - name: Fetch from Yahoo
         env:
           ALL: ${{ (github.event.schedule == '37 17 * * 1-5' || inputs.full) && '--all' || '' }}
         run: >
           python collector/fetch.py $ALL --out web/public/data --history ../history
-          --previous https://yvheda.github.io/options-trading-app/data
+          --previous ${{ inputs.seed && 'file:///tmp/seed' || 'https://yvheda.github.io/options-trading-app/data' }}
       - name: Compute forecasts
         working-directory: web
         # Forecasts are logged once a day, from mid-afternoon on.

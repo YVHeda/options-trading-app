@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import vol from '../../../config/volatility_test.json'
 import type { ExitTest } from '../engine/exits.ts'
 import { toLegs } from '../engine/pricing.ts'
 import { profitCurve, type Evaluated, type Goal, type Group } from '../engine/ranking.ts'
@@ -85,6 +86,7 @@ function Called({ e, l, h, top, note }: Props & { e: Evaluated; top: boolean; no
   const c = useCurves(e, { l, h })
   return (
     <section>
+      {e.group === 'volatility' && <p className="banner"><strong>This kind of trade lost in our history test.</strong> When options looked this cheap in the past, they still turned out too expensive {pct(1 - vol.cheap.all.won)} of the time. Treat the expected profit below as unproven. <a href="#/method">See the test</a>.</p>}
       <h2 className="call">{e.kind}</h2>
       <p>{top ? 'Top-ranked trade' : 'Selected trade'} for a {e.outlook} outlook. Close it by {day(e.exitDate, true)}.</p>
       <p className="quiet prose">{note}</p>

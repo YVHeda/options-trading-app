@@ -61,6 +61,7 @@ button, select, input { font: inherit; color: inherit; }
 select, input[type='search'] { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; min-width: 0; max-width: 100%; }
 footer { max-width: 1240px; margin: 0 auto; padding: 0 28px 40px; color: var(--ink-2); font-size: 0.875rem; }
 
+.banner a { color: inherit; }
 .banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 4px; margin-bottom: 20px; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: end; margin-bottom: 20px; }
 .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 24px; }

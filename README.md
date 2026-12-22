@@ -31,6 +31,7 @@ The Method page on the site gives the formulas, backtest results and live track 
 - **Momentum is off by default.** In the backtest it did not predict returns. Each stock page has a switch, and `momentum.enabled` changes the default.
 - **A high price against Graham value does not lower a forecast.** Nearly every large company looks expensive on Graham's formula, which would make almost every one-year view bearish. Set `graham.bearishWeight` above 0 to change this.
 - **Other kinds of momentum** were tested under rules fixed in advance. See `research/PROTOCOL.md` and the Method page.
+- **Volatility trades lost in a history test** (`research/volatility.py`): when options looked cheap to the model, they were usually still too expensive.
 - **Volatility trades are listed apart from directional ones.** With momentum off, nearly all short trades are volatility trades.
 - **Your limits and tracked trades stay in your browser.** They are never sent to GitHub.
 - **Strategy profits are not backtested**, because Yahoo has no historical option prices. The live record builds up from daily logs on the `data` branch.

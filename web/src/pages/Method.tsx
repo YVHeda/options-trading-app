@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import backtest from '../../../config/backtest.json'
 import macro from '../../../config/macro_events.json'
 import research from '../../../config/research.json'
+import vol from '../../../config/volatility_test.json'
 import type { Summary } from '../engine/summary.ts'
 import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
@@ -55,6 +56,15 @@ export function Method({ s }: { s: Summary }) {
           <tbody>{tests.momentum.map(m => <tr key={m.id}><td>{m.label}</td><td className="r">{num(m.first.mean, 3)}</td><td className="r">{num(m.first.t, 1)}</td><td className="r">{m.second ? num(m.second.mean, 3) : 'Not opened'}</td><td>{m.passed ? 'Passed' : 'Did not pass'}</td></tr>)}</tbody>
         </table></div>
         <p className="prose">Comparing each stock’s earnings yield with its own past gave {num(tests.value.mean, 3)} (t = {num(tests.value.t, 1)}) on only {tests.value.dates} dates, because Yahoo has about four years of earnings. {tests.value.passed ? 'It passed.' : 'It did not pass, so Graham value is unchanged.'}</p>
+      </section>
+      <section className="panel w12 stack">
+        <h2>Volatility trades lost in this test</h2>
+        <p className="prose">The model buys options when a stock has been moving more than its options imply. Cboe publishes real implied volatility going back years for {vol.symbols.length} funds and stocks, so this can be checked. It happened {vol.cheap.all.cases} times between {vol.from.slice(0, 4)} and {vol.to.slice(0, 4)}.</p>
+        <div className="scroll"><table>
+          <thead><tr><th>When options looked at least 10% cheap</th><th className="r">Cases</th><th className="r">Moved more than implied</th><th className="r">Average gain on a fair volatility bet</th><th className="r">t</th></tr></thead>
+          <tbody>{([['Index funds', vol.cheap.funds], ['Single stocks', vol.cheap.stocks], ['Together', vol.cheap.all]] as const).map(([n, x]) => <tr key={n}><td>{n}</td><td className="r">{x.cases}</td><td className="r">{pct(x.won)}</td><td className="r">{signedPct(x.average, 0)}</td><td className="r">{num(x.t, 1)}</td></tr>)}</tbody>
+        </table></div>
+        <p className="prose">Big recent moves tend to calm down, and option prices already allow for that. So a positive expected profit on a volatility trade is probably the model’s mistake, not an opportunity. This tests the idea behind the trades, not each trade: past prices of individual options are not available.</p>
       </section>
       <section className="panel w12 stack">
         <h2>Live record</h2>

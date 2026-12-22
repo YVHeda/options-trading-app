@@ -1,3 +1,4 @@
+import vol from '../../../config/volatility_test.json'
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
 import type { PickLine, Summary, SummaryRow } from '../engine/summary.ts'
 import { Board, QuoteBoard, Sheet } from '../ui/Board.tsx'
@@ -69,6 +70,7 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
         <p className="lead" style={{ marginTop: 8 }}>
           {trades} of {s.rows.length} tracked stocks {trades === 1 ? 'has' : 'have'} a 2-3 week options trade that clears costs: {directional} directional, {trades - directional} on volatility alone.{trades < s.rows.length / 2 && ' That is normal: most options are priced about right most of the time.'}
         </p>
+        {trades > directional && <p className="banner" style={{ margin: '20px 0 0', maxWidth: '78ch' }}><strong>Do not rely on the volatility trades.</strong> In our history test, options that looked cheap still turned out too expensive {pct(1 - vol.cheap.all.won)} of the time. <a href="#/method">See the test</a>.</p>}
         <QuoteBoard rows={s.rows} />
       </Board>
       <Sheet><div className="grid">

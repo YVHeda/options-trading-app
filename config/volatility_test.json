@@ -1,0 +1,44 @@
+{
+  "symbols": [
+    "SPY",
+    "QQQ",
+    "DIA",
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "GS",
+    "IBM"
+  ],
+  "from": "1994-01-27",
+  "to": "2026-12-01",
+  "cheap": {
+    "all": {
+      "cases": 379,
+      "dates": 222,
+      "won": 0.195,
+      "average": -0.264,
+      "t": -7.4
+    },
+    "funds": {
+      "cases": 109,
+      "dates": 109,
+      "won": 0.11,
+      "average": -0.402,
+      "t": -11.1
+    },
+    "stocks": {
+      "cases": 270,
+      "dates": 134,
+      "won": 0.23,
+      "average": -0.209,
+      "t": -3.3
+    }
+  },
+  "always": {
+    "cases": 2674,
+    "dates": 1338,
+    "won": 0.208,
+    "average": -0.19,
+    "t": -11.2
+  }
+}
