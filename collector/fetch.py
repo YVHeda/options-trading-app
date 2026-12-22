@@ -1,6 +1,9 @@
 """Collects Yahoo data into JSON for the site. Collects only; trading math lives in web/src/engine.
 
-Usage: python fetch.py --out DIR [--history DIR] [--previous URL] [--only AAPL,JPM] [--no-sentiment]
+Usage: python fetch.py --out DIR [--history DIR] [--previous URL] [--all] [--only AAPL,JPM] [--no-sentiment]
+
+By default only the often-refreshed "tickers" list is fetched; the "daily" list is carried over from the
+published site. --all fetches both.
 """
 import argparse
 import datetime as dt
@@ -8,6 +11,7 @@ import json
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yfinance as yf
@@ -20,6 +24,7 @@ INDEXES = {"vix9d": "^VIX9D", "vix": "^VIX", "vix3m": "^VIX3M", "vix6m": "^VIX6M
            "irx": "^IRX", "tnx": "^TNX"}
 ETFS = ["SPY", "RSP", "HYG", "LQD", "IEF", "MTUM"]
 PAUSE = 0.25
+GIVE_UP = 12  # failures in a row that mean Yahoo is refusing us, not that one stock is odd
 
 
 def now():
@@ -77,10 +82,15 @@ def fundamentals(ticker, info):
         s = ticker.income_stmt.loc["Diluted EPS"].dropna().sort_index()
         return [[d.strftime("%Y-%m-%d"), num(v, 3)] for d, v in s.items()]
 
+    foreign = info.get("financialCurrency") not in (None, info.get("currency"))
+    pb = num(info.get("priceToBook"), 4)
     return {
+        # Statements in another currency cannot be compared with a dollar price.
+        "reportsIn": info["financialCurrency"] if foreign else None,
         "eps": num(info.get("trailingEps")), "forwardEps": num(info.get("forwardEps")),
         "annualEps": optional(annual_eps, []),
-        "bookValue": num(info.get("bookValue")), "debtToEquity": num(info.get("debtToEquity")),
+        # A tiny price-to-book means the book value belongs to another share class (Berkshire).
+        "bookValue": num(info.get("bookValue")) if pb and pb > 0.05 else None, "debtToEquity": num(info.get("debtToEquity")),
         "currentRatio": num(info.get("currentRatio")), "dividendRate": num(info.get("dividendRate")) or 0,
         "marketCap": num(info.get("marketCap"), 0), "pe": num(info.get("trailingPE"), 2),
         "pb": num(info.get("priceToBook"), 2), "beta": num(info.get("beta"), 3),
@@ -138,15 +148,17 @@ def collect_ticker(symbol, keep_legs, base):
     asof = dt.datetime.fromtimestamp(info["regularMarketTime"], dt.timezone.utc).isoformat()
     name = info.get("longName") or symbol
     chain, pc = option_data(t, price, keep_legs)
+    has_options = bool(chain) or bool(optional(lambda: t.options, ()))
     data = {
-        "symbol": symbol, "name": name, "sector": info.get("sector") or "Other",
+        "symbol": symbol, "name": name, "sector": info.get("sector") or ("Fund" if info.get("quoteType") == "ETF" else "Other"),
         "industry": info.get("industry"), "asOf": asof, "price": price,
         "prevClose": num(info.get("regularMarketPreviousClose")),
         "dates": dates, "closes": closes, "fundamentals": fundamentals(t, info),
         "catalysts": catalysts(t), "news": headlines(t, symbol, name),
         "chain": chain, "putCall": pc, "chainAsOf": now().isoformat(), "chainSpot": price,
     }
-    if not chain_ok(chain, price):
+    # With no listed options there is still a price forecast, just no trades.
+    if has_options and not chain_ok(chain, price):
         # Yahoo blanks quotes after hours. Keep the last live chain with the spot it was quoted at.
         old = previous(base, f"t/{symbol}.json")
         if not old or not chain_ok(old["chain"], old["chainSpot"]):
@@ -172,29 +184,58 @@ def write(path, obj):
     path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 
+def carry_over(symbols, base, out):
+    """Copies today's published files for stocks this run does not fetch. Returns the ones found."""
+    def one(s):
+        old = previous(base, f"t/{s}.json") or previous(base, f"t/{s}.json")
+        if old:
+            write(out / "t" / f"{s}.json", old)
+        return s if old else None
+
+    with ThreadPoolExecutor(12) as pool:
+        return {s for s in pool.map(one, symbols) if s}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--history")
     ap.add_argument("--previous", help="base URL of the published data, used when a refresh fails")
     ap.add_argument("--only")
+    ap.add_argument("--all", action="store_true", help="also fetch the once-a-day list")
     ap.add_argument("--no-sentiment", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
-    tickers = a.only.split(",") if a.only else json.loads(
-        (ROOT / "config/universe.json").read_text(encoding="utf-8"))["tickers"]
+    universe = json.loads((ROOT / "config/universe.json").read_text(encoding="utf-8"))
+    tickers = a.only.split(",") if a.only else universe["tickers"]
+    daily = [] if a.only else [s for s in universe.get("daily", []) if s not in tickers]
 
     open_file = Path(a.history) / "open.json" if a.history else None
     open_picks = json.loads(open_file.read_text(encoding="utf-8")) if open_file and open_file.exists() else []
 
-    good, status = {}, {}
+    good, status, in_a_row = {}, {}, 0
+    if a.all:
+        tickers = tickers + daily
+    else:
+        status = {s: "daily" for s in carry_over(daily, a.previous, out)}
+        print(f"carried over {len(status)} of {len(daily)} once-a-day stocks")
     for s in tickers:
+        if in_a_row >= GIVE_UP:
+            old = previous(a.previous, f"t/{s}.json")
+            status[s] = "stale" if old else "missing"
+            if old:
+                write(out / "t" / f"{s}.json", old)
+            continue
         legs = [l for p in open_picks if p["symbol"] == s for l in p["legs"]]
         try:
             good[s] = collect_ticker(s, legs, a.previous)
             status[s] = "fresh"
+            in_a_row = 0
             print(f"ok   {s}")
         except Exception as exc:
+            in_a_row += 1
+            if in_a_row == GIVE_UP:
+                print(f"STOP {GIVE_UP} failures in a row; keeping earlier data for the rest")
             print(f"FAIL {s}: {type(exc).__name__}: {str(exc)[:160]}")
             old = previous(a.previous, f"t/{s}.json")
             status[s] = "stale" if old else "missing"

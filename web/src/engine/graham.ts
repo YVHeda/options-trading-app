@@ -19,6 +19,7 @@ export function grahamValue(
   const none = (reason: string): GrahamValue =>
     ({ applicable: false, reason, normalizedEps: 0, growth: 0, bondYield, value: 0, number: null, marginOfSafety: 0 })
   if (sector === 'Real Estate') return none('Earnings understate REIT cash flow, so the formula does not fit')
+  if (f.reportsIn) return none(`The company reports in ${f.reportsIn}, so its earnings do not line up with a dollar price`)
   if (f.eps === null || f.eps <= 0) return none('Trailing earnings are negative or missing')
   const annual = f.annualEps.map(e => e[1]).filter((x): x is number => x !== null)
   const recent = annual.slice(-3)

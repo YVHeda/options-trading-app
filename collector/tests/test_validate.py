@@ -104,3 +104,38 @@ def test_logged_trades_keep_their_contracts(monkeypatch):
     first = next(e for e in chain if e["expiry"] == dates[0])
     assert [r[0] for r in first["c"]] == [100, 300]
     assert [r[0] for r in first["p"]] == [100]
+
+
+def run_main(monkeypatch, tmp_path, collect, args, site):
+    monkeypatch.setattr(fetch, "ROOT", tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/universe.json").write_text('{"tickers": ["A"], "daily": ["D1", "D2"]}')
+    monkeypatch.setattr(fetch, "collect_ticker", collect)
+    monkeypatch.setattr(fetch, "collect_market", lambda: {})
+    monkeypatch.setattr(fetch, "previous", lambda base, path: site.get(path))
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path / "o"), "--no-sentiment", *args])
+    fetch.main()
+    return fetch.json.loads((tmp_path / "o/status.json").read_text())["tickers"]
+
+
+def test_daily_stocks_are_carried_over_between_full_runs(monkeypatch, tmp_path):
+    asked = []
+    status = run_main(monkeypatch, tmp_path, lambda s, *_: asked.append(s) or {"symbol": s, "news": []}, [], {"t/D1.json": {"x": 1}})
+    assert asked == ["A"]
+    assert status == {"D1": "daily", "A": "fresh"}
+    assert (tmp_path / "o/t/D1.json").exists() and not (tmp_path / "o/t/D2.json").exists()
+
+
+def test_full_run_fetches_everything(monkeypatch, tmp_path):
+    status = run_main(monkeypatch, tmp_path, lambda s, *_: {"symbol": s, "news": []}, ["--all"], {})
+    assert status == {"A": "fresh", "D1": "fresh", "D2": "fresh"}
+
+
+def test_universe_skips_preferreds_and_second_share_classes():
+    from build_universe import choose
+    def q(s, n, v, cap=1, t="EQUITY"):
+        return dict(symbol=s, longName=n, averageDailyVolume3Month=v, marketCap=cap, quoteType=t)
+    quotes = [q("GOOG", "Alphabet", 9e6, 9), q("GOOGL", "Alphabet", 5e6, 9), q("BRK-B", "Berkshire", 4e6, 8), q("BRK-A", "Berkshire", 1e3, 8),
+              q("JPM-PC", "JPMorgan", 9e6, 7), q("TINY", "Tiny", 1e4, 6), q("XYZ", "Block", 6e6, 5), q("ZZ", "Last", 6e6, 1)]
+    assert choose(quotes, {"GOOGL"}, 2) == ["BRK-B", "XYZ"]

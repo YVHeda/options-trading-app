@@ -8,6 +8,8 @@ export interface Fundamentals {
   bookValue: number | null; debtToEquity: number | null; currentRatio: number | null
   dividendRate: number; marketCap: number | null; pe: number | null; pb: number | null
   beta: number | null; roe: number | null
+  /** Set when statements are in another currency than the price. */
+  reportsIn?: string | null
 }
 export interface NewsItem { title: string; publisher: string | null; url: string | null; time: string; score: number | null }
 
