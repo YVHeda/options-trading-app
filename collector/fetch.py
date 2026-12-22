@@ -65,7 +65,7 @@ def option_data(ticker, spot, keep_legs=()):
         for side, frame, right in (("c", oc.calls, "call"), ("p", oc.puts, "put")):
             tot[side + "v"] += int(frame.volume.fillna(0).sum())
             tot[side + "o"] += int(frame.openInterest.fillna(0).sum())
-            keep = {l["strike"] for l in keep_legs if l["expiry"] == e and l["type"] == right}
+            keep = {l["strike"] for l in keep_legs if l["expiry"] == e and l["right"] == right}
             entry[side] = clean_side(frame.to_dict("records"), spot, keep)
         if entry["c"] and entry["p"]:
             chain.append(entry)

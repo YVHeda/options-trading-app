@@ -86,3 +86,21 @@ def test_sentiment_failure_is_neutral(monkeypatch):
     monkeypatch.setitem(sys.modules, "transformers", None)
     news = {"A": [{"title": "x"}]}
     assert sentiment.score_all(news) == "unavailable" and news["A"][0]["score"] is None
+
+
+def test_logged_trades_keep_their_contracts(monkeypatch):
+    """Legs use the format web/scripts/prepare.ts writes to open.json."""
+    from types import SimpleNamespace
+
+    import pandas as pd
+
+    monkeypatch.setattr(fetch, "PAUSE", 0)
+    today = dt.date.today()
+    dates = [(today + dt.timedelta(days=d)).isoformat() for d in (20, 50, 90, 200, 400)]
+    frame = pd.DataFrame([row(100, 5, 5.2), row(300, 0.1, 0.2)])
+    ticker = SimpleNamespace(options=dates, option_chain=lambda e: SimpleNamespace(calls=frame, puts=frame))
+    legs = [{"right": "call", "strike": 300, "expiry": dates[0], "qty": 1}]
+    chain, _ = fetch.option_data(ticker, 100, legs)
+    first = next(e for e in chain if e["expiry"] == dates[0])
+    assert [r[0] for r in first["c"]] == [100, 300]
+    assert [r[0] for r in first["p"]] == [100]
