@@ -221,5 +221,22 @@
   "entry": 6.6375,
   "maxLoss": 664.4,
   "expected": 0.029598872498317132
+ },
+ {
+  "symbol": "GS",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 850,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 11.0375,
+  "maxLoss": 1104.4,
+  "expected": 0.02295555613810367
  }
 ]
