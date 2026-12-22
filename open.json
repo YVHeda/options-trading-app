@@ -255,5 +255,23 @@
   "entry": 8.0875,
   "maxLoss": 809.4,
   "expected": 0.037380043716137595
+ },
+ {
+  "symbol": "GOOGL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 300,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 5.7875,
+  "maxLoss": 579.4,
+  "expected": 0.03303587199248245,
+  "group": "volatility"
  }
 ]
