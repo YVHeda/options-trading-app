@@ -1,0 +1,225 @@
+[
+ {
+  "symbol": "AMZN",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 275,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.65,
+  "maxLoss": 665.65,
+  "expected": 0.06174367581435653
+ },
+ {
+  "symbol": "AVGO",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 390,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 390,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 33.650000000000006,
+  "maxLoss": 3366.3000000000006,
+  "expected": 0.06033672284836579
+ },
+ {
+  "symbol": "CVX",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 210,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 4.4875,
+  "maxLoss": 449.4,
+  "expected": 0.032933153690392104
+ },
+ {
+  "symbol": "FCX",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 55,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 47,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.5187499999999998,
+  "maxLoss": 153.17499999999998,
+  "expected": 0.025144468509211614
+ },
+ {
+  "symbol": "GE",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 360,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 340,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 11.962499999999999,
+  "maxLoss": 1197.5499999999997,
+  "expected": 0.023013301878797535
+ },
+ {
+  "symbol": "META",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long straddle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 735,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 735,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 52.50000000000001,
+  "maxLoss": 5251.300000000001,
+  "expected": 0.030103197676369122
+ },
+ {
+  "symbol": "MRK",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 140,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 2.51375,
+  "maxLoss": 252.025,
+  "expected": 0.030884050313427915
+ },
+ {
+  "symbol": "MSFT",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 470,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 9.31875,
+  "maxLoss": 932.525,
+  "expected": 0.02109200614438795
+ },
+ {
+  "symbol": "NVDA",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 150,
+    "expiry": "2027-02-19",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 130,
+    "expiry": "2027-02-19",
+    "qty": 1
+   }
+  ],
+  "entry": 13.43125,
+  "maxLoss": 1344.425,
+  "expected": 0.043884200663467536
+ },
+ {
+  "symbol": "ORCL",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long strangle",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 125,
+    "expiry": "2027-01-15",
+    "qty": 1
+   },
+   {
+    "right": "put",
+    "strike": 110,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.5625,
+  "maxLoss": 657.55,
+  "expected": 0.03172989526971147
+ },
+ {
+  "symbol": "XOM",
+  "opened": "2026-12-22",
+  "exit": "2027-01-12",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 155,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.6375,
+  "maxLoss": 664.4,
+  "expected": 0.029598872498317132
+ }
+]
