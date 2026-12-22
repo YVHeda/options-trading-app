@@ -47,7 +47,7 @@ export function Method({ s }: { s: Summary }) {
       </section>
       <section className="panel w12 stack">
         <h2>Could another kind of momentum work?</h2>
-        <p className="prose">Four other definitions were tested on {tests.stocks} companies. The rules and the pass mark were <a href="https://github.com/YVHeda/options-trading-app/blob/main/research/PROTOCOL.md">written down before seeing the data</a>: t above 2.5 in 2017-2022, then the same direction in 2023-2026. {tests.winner ? '' : 'None passed, so momentum stays off.'}</p>
+        <p className="prose">Four other definitions were tested on {tests.stocks} companies. The rules and the pass mark were <a href="https://github.com/YVHeda/options-trading-app/blob/main/research/PROTOCOL.md">written down before the test data was downloaded</a>: t above 2.5 in 2017-2022, then the same direction in 2023-2026. {tests.winner ? '' : 'None passed, so momentum stays off.'}</p>
         <div className="scroll"><table>
           <thead><tr><th>Definition</th><th className="r">Link to later return, 2017-2022</th><th className="r">t</th><th className="r">2023-2026</th><th>Result</th></tr></thead>
           <tbody>{tests.momentum.map(m => <tr key={m.id}><td>{m.label}</td><td className="r">{num(m.first.mean, 3)}</td><td className="r">{num(m.first.t, 1)}</td><td className="r">{m.second ? num(m.second.mean, 3) : 'Not opened'}</td><td>{m.passed ? 'Passed' : 'Did not pass'}</td></tr>)}</tbody>
