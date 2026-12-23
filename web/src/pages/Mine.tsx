@@ -71,7 +71,7 @@ export function Mine({ mine }: { mine: MineState }) {
                   <td>{day(t.opened, true)}</td>
                   <td>{day(t.exit, true)}{t.exit <= today && <div className="small loss">Due</div>}</td>
                   <td className="r">{usd(t.maxLoss, 0)}</td>
-                  <td className="r">{!m ? '…' : m === 'failed' || m.profit === null ? 'No quote' : <><span className={m.profit >= 0 ? 'gain' : 'loss'}>{signedUsd(m.profit)} ({signedPct(m.profit / t.maxLoss, 0)})</span><div className="small quiet">{stamp(m.at)}</div></>}</td>
+                  <td className="r">{!m ? '…' : m === 'failed' ? <>No longer updated<div className="small"><a href={`#/${t.symbol}/forecast`}>Add {t.symbol} back</a></div></> : m.profit === null ? 'No quote' : <><span className={m.profit >= 0 ? 'gain' : 'loss'}>{signedUsd(m.profit)} ({signedPct(m.profit / t.maxLoss, 0)})</span><div className="small quiet">{stamp(m.at)}</div></>}</td>
                   <td className="r"><button className="btn" onClick={() => setTrades(trades.filter(x => x.id !== t.id))} aria-label={`Remove ${t.symbol} ${t.kind}`}>Remove</button></td>
                 </tr>
               )

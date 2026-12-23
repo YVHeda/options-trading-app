@@ -10,11 +10,18 @@ export interface Fundamentals {
   beta: number | null; roe: number | null
   /** Set when statements are in another currency than the price. */
   reportsIn?: string | null
+  /** For the financial summary only. Money is in the statement currency, except fund assets. */
+  annualRevenue?: [string, number | null][]; annualIncome?: [string, number | null][]
+  revenue?: number | null; revenueGrowth?: number | null; netIncome?: number | null; margin?: number | null
+  freeCashFlow?: number | null; cash?: number | null; debt?: number | null; payout?: number | null
+  dividendYield?: number | null; low52?: number | null; high52?: number | null; expenseRatio?: number | null; assets?: number | null
 }
 export interface NewsItem { title: string; publisher: string | null; url: string | null; time: string; score: number | null }
 
 export interface TickerData {
   symbol: string; name: string; sector: string; industry: string | null
+  /** One sentence from Yahoo's profile. */
+  about?: string
   asOf: string; price: number; prevClose: number | null
   dates: string[]; closes: number[]
   fundamentals: Fundamentals

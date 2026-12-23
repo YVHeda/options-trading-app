@@ -3,6 +3,7 @@ import macro from '../../../config/macro_events.json'
 import { atmVol } from '../engine/ivSurface.ts'
 import { addDays, daysBetween } from '../engine/math.ts'
 import { Board, Sheet } from '../ui/Board.tsx'
+import { Company } from '../ui/Company.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, pct, signedPct, usd } from '../ui/format.ts'
 import type { Loaded } from '../ui/state.ts'
@@ -23,6 +24,7 @@ export function Stock({ l, h }: Props) {
         <Fan l={l} h={h} />
       </Board>
       <Sheet><div className="grid">
+      <Company d={d} />
       <Drivers l={l} h={h} />
       <Distribution h={h} />
       <section className="panel w4">
@@ -235,7 +237,7 @@ function Term({ l }: { l: Loaded }) {
 }
 
 function Catalysts({ l, exit }: { l: Loaded; exit: string }) {
-  const { catalysts: c, asOf, putCall } = l.data, today = asOf.slice(0, 10), min = addDays(today, 60), last = exit > min ? exit : min
+  const { catalysts: c, asOf } = l.data, today = asOf.slice(0, 10), min = addDays(today, 60), last = exit > min ? exit : min
   const list = [
     ...(c.nextEarnings ? [{ d: c.nextEarnings, t: `${l.data.symbol} earnings${c.earningsEstimated ? ' (estimated date)' : ''}` }] : []),
     ...(c.exDividend ? [{ d: c.exDividend, t: 'Ex-dividend date' }] : []),
@@ -247,7 +249,6 @@ function Catalysts({ l, exit }: { l: Loaded; exit: string }) {
       <table><tbody>{list.map(x => (
         <tr key={x.d + x.t}><td>{day(x.d, true)}</td><td>{x.t}{x.d <= exit && <div className="small quiet">During the hold</div>}</td><td className="r quiet">{daysBetween(today, x.d)} days</td></tr>))}</tbody></table>
       {!list.length && <p className="quiet">Nothing scheduled in this window.</p>}
-      <p className="small quiet" style={{ marginTop: 10 }}>Put/call ratio for {l.data.symbol}: {putCall.volume?.toFixed(2) ?? 'n/a'} by volume, {putCall.openInterest?.toFixed(2) ?? 'n/a'} by open interest.</p>
     </section>
   )
 }

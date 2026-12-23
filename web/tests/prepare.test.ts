@@ -12,7 +12,7 @@ import type { TickerData } from '../src/engine/types.ts'
 import { ASOF, chain, market, ticker } from './fixture.ts'
 
 /** Runs the real script the way the daily refresh does. */
-const today = ASOF.slice(0, 10), [core] = universe.tickers, [daily] = universe.daily
+const today = ASOF.slice(0, 10), [core, second] = universe.screened, off = 'ZZZZ'
 let dir = '', data = '', hist = ''
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'prepare-')); data = join(dir, 'data'); hist = join(dir, 'history'); mkdirSync(join(data, 't'), { recursive: true }); mkdirSync(hist) })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))
@@ -35,15 +35,14 @@ const pick = (over: Partial<OpenPick> = {}): OpenPick => {
   return { symbol: core, opened: addDays(today, -21), exit: today, kind: 'Long call', legs: [{ right: 'call', strike: 100, expiry: e.expiry, qty: 1 }], entry: 1, maxLoss: 100.65, expected: 0.1, ...over }
 }
 
-it('logs forecasts for the core list and trades for every stock, once a day', () => {
-  const one = run([cheap(core), cheap(daily)])
-  expect(one.log.map(l => l.symbol)).toEqual([core])
+it('logs a forecast and trades for every listed stock, once a day', () => {
+  const one = run([cheap(core), cheap(second)])
+  expect(one.log.map(l => l.symbol).sort()).toEqual([core, second].sort())
   expect(one.log[0].forecasts['21'].r80[0]).toBeLessThan(1)
-  expect(one.open.map(p => [p.symbol, p.group]).sort()).toEqual([[core, 'volatility'], [daily, 'volatility']].sort())
+  expect(one.open.map(p => [p.symbol, p.group]).sort()).toEqual([[core, 'volatility'], [second, 'volatility']].sort())
   expect(one.open[0]).toMatchObject({ opened: today, exit: addDays(today, 21) })
-  expect(one.summary.rows.map(r => [r.symbol, r.often]).sort()).toEqual([[core, true], [daily, false]].sort())
-  const two = run([cheap(core), cheap(daily)])
-  expect([two.log.length, two.open.length]).toEqual([1, 2])
+  const two = run([cheap(core), cheap(second)])
+  expect([two.log.length, two.open.length]).toEqual([2, 2])
 })
 
 it('logs nothing without --log, or from quotes that are not from today', () => {
@@ -61,6 +60,13 @@ it('closes due trades from held quotes and reports each kind apart', () => {
   expect(closed.every(c => c.profit !== null)).toBe(true)
   expect(open.map(p => p.group)).toEqual(['volatility'])
   expect(summary.track.kinds.map(k => [k.group, k.open, k.closed])).toEqual([['directional', 0, 1], ['volatility', 1, 0], [null, 0, 1]])
+})
+
+it('closes trades in stocks that left the list without showing or trading them again', () => {
+  writeFileSync(join(hist, 'open.json'), JSON.stringify([pick({ symbol: off, group: 'volatility' })]))
+  const { summary, open, closed, log } = run([cheap(core), cheap(off)])
+  expect(closed.map(c => [c.symbol, c.profit !== null])).toEqual([[off, true]])
+  expect([summary.rows.map(r => r.symbol), open.map(p => p.symbol), log.map(l => l.symbol)]).toEqual([[core], [core], [core]])
 })
 
 it('marks a stock whose refresh failed', () => {

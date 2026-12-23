@@ -8,6 +8,11 @@ export const signedPct = (x: number, d = 1) => {
   const r = Math.round(x * 100 * 10 ** d) / 10 ** d
   return r === 0 ? pct(0, d) : (r > 0 ? '+' : '') + pct(x, d)
 }
+/** $815.8B, or EUR 28.4B for another currency. */
+export const big = (x: number, currency?: string | null) => {
+  const [size, unit] = Math.abs(x) >= 1e12 ? [1e12, 'T'] : Math.abs(x) >= 1e9 ? [1e9, 'B'] : [1e6, 'M']
+  return `${x < 0 ? '−' : ''}${currency ? `${currency} ` : '$'}${(Math.abs(x) / size).toFixed(unit === 'M' ? 0 : 1)}${unit}`
+}
 export const day = (iso: string, year = false) =>
   new Date(iso.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(year ? { year: 'numeric' } : {}) })
 export const stamp = (iso: string) =>

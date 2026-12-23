@@ -17,9 +17,9 @@ export function QuoteBoard({ rows }: { rows: SummaryRow[] }) {
     return () => ro.disconnect()
   }, [])
   const best = (r: SummaryRow) => Math.max(r.picks.directional?.returnOnRisk ?? -1, r.picks.volatility?.returnOnRisk ?? -1)
-  // Tradable stocks first, then the often-refreshed ones, up to what stays readable.
+  // Tradable stocks first, up to what stays readable.
   const room = W < 640 ? 45 : 110
-  const shown = rows.filter(r => r.hasOptions && (best(r) > 0 || r.often)).sort((a, b) => best(b) - best(a)).slice(0, room)
+  const shown = rows.filter(r => r.hasOptions).sort((a, b) => best(b) - best(a)).slice(0, room)
   if (!shown.length) return null
   // Nine in ten stocks set the scale; the few beyond it stack in the end columns.
   const gaps = shown.map(r => Math.abs(r.volGap)).sort((a, b) => a - b), reach = Math.max(0.1, gaps[Math.floor(gaps.length * 0.9)])

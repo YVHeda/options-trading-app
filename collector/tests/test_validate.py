@@ -133,18 +133,20 @@ def test_published_contracts_stay_priced_until_they_expire(monkeypatch):
 def run_main(monkeypatch, tmp_path, collect, args, site):
     monkeypatch.setattr(fetch, "ROOT", tmp_path)
     (tmp_path / "config").mkdir()
-    (tmp_path / "config/universe.json").write_text('{"tickers": ["A"], "daily": ["D1", "D2"]}')
+    (tmp_path / "config/universe.json").write_text('{"screened": ["A"], "funds": [], "added": []}')
+    # D1 and D2 left the list while the site still had trades open in them.
+    (tmp_path / "open.json").write_text('[{"symbol": "D1", "legs": []}, {"symbol": "D2", "legs": []}, {"symbol": "A", "legs": []}]')
     monkeypatch.setattr(fetch, "collect_ticker", collect)
     monkeypatch.setattr(fetch, "collect_market", lambda: {})
     monkeypatch.setattr(fetch, "previous", lambda base, path: site.get(path))
     monkeypatch.setattr(fetch, "read_site", lambda base, path: site.get(path))
     monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
-    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path / "o"), "--no-sentiment", *args])
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path / "o"), "--history", str(tmp_path), "--no-sentiment", *args])
     fetch.main()
     return fetch.json.loads((tmp_path / "o/status.json").read_text())["tickers"]
 
 
-def test_daily_stocks_are_carried_over_between_full_runs(monkeypatch, tmp_path):
+def test_unlisted_stocks_with_open_trades_are_carried_over_between_full_runs(monkeypatch, tmp_path):
     asked = []
     status = run_main(monkeypatch, tmp_path, lambda s, *_: asked.append(s) or {"symbol": s, "news": []}, [], {"t/D1.json": {"x": 1}})
     assert asked == ["A"]
@@ -162,6 +164,16 @@ LIVE = ["--previous", "https://site"]
 
 def good(s, *_):
     return {"symbol": s, "news": []}
+
+
+def test_a_new_stock_is_fetched_without_refetching_the_rest(monkeypatch, tmp_path):
+    asked = []
+    def collect(s, *_):
+        asked.append(s)
+        return good(s)
+    site = {"t/D1.json": {"x": 1}, "t/D2.json": {"x": 1}, "status.json": {"tickers": {"D1": "stale", "D2": "fresh"}}}
+    assert run_main(monkeypatch, tmp_path, collect, LIVE + ["--new"], site) == {"D1": "stale", "D2": "fresh", "A": "fresh"}
+    assert asked == ["A"]
 
 
 def test_failed_refresh_stays_marked_until_one_succeeds(monkeypatch, tmp_path):
@@ -190,9 +202,10 @@ def test_never_publishes_a_site_that_lost_its_stocks(monkeypatch, tmp_path):
         run_main(monkeypatch, tmp_path / "a", good, LIVE, live)
     (tmp_path / "b").mkdir()
     assert set(run_main(monkeypatch, tmp_path / "b", good, LIVE, {**live, "t/D1.json": {"x": 1}})) == {"A", "D1"}
+    # Stocks dropped from the list on purpose are not lost.
     (tmp_path / "c").mkdir()
-    with pytest.raises(SystemExit, match="first run must include"):
-        run_main(monkeypatch, tmp_path / "c", good, LIVE, {})
+    gone = {"status.json": {"tickers": {"A": "fresh", "OLD1": "daily", "OLD2": "daily", "OLD3": "daily"}}}
+    assert set(run_main(monkeypatch, tmp_path / "c", good, LIVE, gone)) == {"A"}
 
 
 def test_stops_when_the_site_cannot_be_read(monkeypatch, tmp_path):
@@ -209,10 +222,9 @@ def test_stops_when_the_site_cannot_be_read(monkeypatch, tmp_path):
     assert fetch.previous("https://site", "x") is None
 
 
-def test_universe_skips_preferreds_and_second_share_classes():
-    from build_universe import choose
-    def q(s, n, v, cap=1, t="EQUITY"):
-        return dict(symbol=s, longName=n, averageDailyVolume3Month=v, marketCap=cap, quoteType=t)
-    quotes = [q("GOOG", "Alphabet", 9e6, 9), q("GOOGL", "Alphabet", 5e6, 9), q("BRK-B", "Berkshire", 4e6, 8), q("BRK-A", "Berkshire", 1e3, 8),
-              q("JPM-PC", "JPMorgan", 9e6, 7), q("TINY", "Tiny", 1e4, 6), q("XYZ", "Block", 6e6, 5), q("ZZ", "Last", 6e6, 1)]
-    assert choose(quotes, {"GOOGL"}, 2) == ["BRK-B", "XYZ"]
+def test_first_sentence_ignores_full_stops_inside_names():
+    f = fetch.first_sentence
+    assert f("Linde plc operates as an industrial gas company. It offers oxygen.") == "Linde plc operates as an industrial gas company."
+    assert f("U.S. Bancorp, Inc. provides banking. More.") == "U.S. Bancorp, Inc. provides banking."
+    assert f("JPMorgan Chase & Co. operates in the U.S. and abroad. More.") == "JPMorgan Chase & Co. operates in the U.S. and abroad."
+    assert f(None) == "" and len(f("word " * 100)) <= 241

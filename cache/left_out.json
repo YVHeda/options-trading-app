@@ -1,0 +1,6422 @@
+{
+ "saved": "2026-12-22",
+ "companies": {
+  "A": {
+   "name": "Agilent Technologies, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $52B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 184.29,
+    "range80": [
+     168.60469200825855,
+     200.43342254499245
+    ],
+    "iv30": 0.28873900477819725,
+    "volGap": 0.001164390370449686,
+    "putCall": 0.476,
+    "marginOfSafety": -0.6939563246550307
+   }
+  },
+  "AAPL": {
+   "name": "Apple Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.58% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 341.54,
+    "range80": [
+     320.31194166445704,
+     364.47201309368455
+    ],
+    "iv30": 0.2166234817081102,
+    "volGap": -0.086010787189428,
+    "putCall": 1.341,
+    "marginOfSafety": -0.6100468580158047
+   }
+  },
+  "ABEV": {
+   "name": "Ambev S.A.",
+   "sector": "Consumer Defensive",
+   "why": "worth $40B, not above $75B.",
+   "last": null
+  },
+  "ABNB": {
+   "name": "Airbnb, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:48:22+00:00",
+    "price": 184.495,
+    "range80": [
+     168.6505706080849,
+     202.1991102513493
+    ],
+    "iv30": 0.2972969872945842,
+    "volGap": -0.09692261776526168,
+    "putCall": 0.916,
+    "marginOfSafety": -0.5531744429704812
+   }
+  },
+  "ACGL": {
+   "name": "Arch Capital Group Ltd.",
+   "sector": "Financial Services",
+   "why": "worth $33B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 102,
+    "range80": [
+     96.33416963413971,
+     108.32511034350178
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 4.659,
+    "marginOfSafety": 2.274046600839637
+   }
+  },
+  "ADBE": {
+   "name": "Adobe Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:53:39+00:00",
+    "price": 205.965,
+    "range80": [
+     183.69157392516206,
+     228.30730018944956
+    ],
+    "iv30": 0.35402784881577404,
+    "volGap": -0.032446263458830726,
+    "putCall": 0.997,
+    "marginOfSafety": 0.5161400061888377
+   }
+  },
+  "ADM": {
+   "name": "Archer-Daniels-Midland Company",
+   "sector": "Consumer Defensive",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:56+00:00",
+    "price": 61.64,
+    "range80": [
+     57.17025445748867,
+     66.76598699339829
+    ],
+    "iv30": 0.2700092303748571,
+    "volGap": 0.024791241103132133,
+    "putCall": 3.26,
+    "marginOfSafety": -0.5344994987738428
+   }
+  },
+  "ADSK": {
+   "name": "Autodesk, Inc.",
+   "sector": "Technology",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 220.12,
+    "range80": [
+     195.50743607274197,
+     246.81607339557323
+    ],
+    "iv30": 0.3816074984197908,
+    "volGap": -0.03419439852447248,
+    "putCall": 1.33,
+    "marginOfSafety": -0.5477726240337772
+   }
+  },
+  "AEE": {
+   "name": "Ameren Corporation",
+   "sector": "Utilities",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 107.81,
+    "range80": [
+     102.05544704252499,
+     113.90714697667505
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.141,
+    "marginOfSafety": -0.3809337838052077
+   }
+  },
+  "AEP": {
+   "name": "American Electric Power Company, Inc.",
+   "sector": "Utilities",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:11+00:00",
+    "price": 124.845,
+    "range80": [
+     117.43819877706522,
+     132.18612987822146
+    ],
+    "iv30": 0.19882040377729474,
+    "volGap": 0.06155193207224552,
+    "putCall": 0.312,
+    "marginOfSafety": -0.23244327785786978
+   }
+  },
+  "AER": {
+   "name": "AerCap Holdings N.V.",
+   "sector": "Industrials",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 172.67,
+    "range80": [
+     158.1482750149923,
+     187.0268890855563
+    ],
+    "iv30": 0.2733977623049042,
+    "volGap": 0.0979038488358539,
+    "putCall": 3.925,
+    "marginOfSafety": -0.0027693577006853154
+   }
+  },
+  "AFL": {
+   "name": "Aflac Incorporated",
+   "sector": "Financial Services",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 115.02,
+    "range80": [
+     107.42317748784319,
+     122.65822444328707
+    ],
+    "iv30": 0.2262656408019211,
+    "volGap": 0.1366820057650988,
+    "putCall": 0.78,
+    "marginOfSafety": -0.5962762023367137
+   }
+  },
+  "AIG": {
+   "name": "American International Group, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 75.87,
+    "range80": [
+     70.95705677872596,
+     80.68068433950793
+    ],
+    "iv30": 0.20476882261934767,
+    "volGap": -0.11038133954020812,
+    "putCall": 0.595,
+    "marginOfSafety": -0.6338354859594982
+   }
+  },
+  "AJG": {
+   "name": "Arthur J. Gallagher & Co.",
+   "sector": "Financial Services",
+   "why": "worth $72B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:48+00:00",
+    "price": 281.04,
+    "range80": [
+     257.8635163898545,
+     307.0479581607266
+    ],
+    "iv30": 0.29224689386706804,
+    "volGap": 0.03083808907172325,
+    "putCall": 0.409,
+    "marginOfSafety": -0.8122027264682201
+   }
+  },
+  "ALAB": {
+   "name": "Astera Labs, Inc.",
+   "sector": "Technology",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 208.36,
+    "range80": [
+     153.76337053458101,
+     266.1872173419826
+    ],
+    "iv30": 0.8263310104652131,
+    "volGap": -0.25416927610313234,
+    "putCall": 0.921,
+    "marginOfSafety": -0.9370090809710577
+   }
+  },
+  "ALC": {
+   "name": "Alcon Inc.",
+   "sector": "Healthcare",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 78.075,
+    "range80": [
+     72.33372952725354,
+     84.15769982419208
+    ],
+    "iv30": 0.24659455022743393,
+    "volGap": -0.0977431923767581,
+    "putCall": 0.408,
+    "marginOfSafety": -0.3923901459413923
+   }
+  },
+  "ALL": {
+   "name": "The Allstate Corporation",
+   "sector": "Financial Services",
+   "why": "worth $64B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:49+00:00",
+    "price": 260.02,
+    "range80": [
+     240.96235121225138,
+     277.7996883617444
+    ],
+    "iv30": 0.23911093582383758,
+    "volGap": -0.08710824806624351,
+    "putCall": 1.446,
+    "marginOfSafety": 0.17889399777560877
+   }
+  },
+  "AMAT": {
+   "name": "Applied Materials, Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.26% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:41:21+00:00",
+    "price": 299.11,
+    "range80": [
+     244.78700684335323,
+     355.4510614743928
+    ],
+    "iv30": 0.5708693911589969,
+    "volGap": -0.2171973399876581,
+    "putCall": 1.245,
+    "marginOfSafety": -0.3262676088178331
+   }
+  },
+  "AMD": {
+   "name": "Advanced Micro Devices, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:39:28+00:00",
+    "price": 470.84,
+    "range80": [
+     378.72297639778566,
+     566.3640558338577
+    ],
+    "iv30": 0.5937095396652456,
+    "volGap": -0.2949658061017375,
+    "putCall": 1.062,
+    "marginOfSafety": -0.8182432915220612
+   }
+  },
+  "AME": {
+   "name": "AMETEK, Inc.",
+   "sector": "Industrials",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:54+00:00",
+    "price": 237.37,
+    "range80": [
+     216.80447573154606,
+     258.5008156113012
+    ],
+    "iv30": 0.29151763871140995,
+    "volGap": 0.019048873851138737,
+    "putCall": 1.263,
+    "marginOfSafety": -0.6567966605873379
+   }
+  },
+  "AMP": {
+   "name": "Ameriprise Financial, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $41B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 476.125,
+    "range80": [
+     435.25651067811987,
+     511.18623346376745
+    ],
+    "iv30": 0.2664983997917068,
+    "volGap": 0.059493167877164854,
+    "putCall": 0.834,
+    "marginOfSafety": 0.04575728322103734
+   }
+  },
+  "AMZN": {
+   "name": "Amazon.com, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 272.83,
+    "range80": [
+     249.57256760347957,
+     297.5269578419643
+    ],
+    "iv30": 0.2865959222143494,
+    "volGap": -0.10148310989560383,
+    "putCall": 0.343,
+    "marginOfSafety": -0.6818079242167865
+   }
+  },
+  "ANET": {
+   "name": "Arista Networks, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:40:11+00:00",
+    "price": 225.81,
+    "range80": [
+     190.29911514152633,
+     261.78700514596
+    ],
+    "iv30": 0.4912050009102468,
+    "volGap": -0.21222650124914755,
+    "putCall": 1.461,
+    "marginOfSafety": -0.6224722443407875
+   }
+  },
+  "ANT": {
+   "name": "Anthropic, PBC",
+   "sector": "Technology",
+   "why": "none of its last 3 reported quarters made a profit; the screen needs 4.",
+   "last": null
+  },
+  "AON": {
+   "name": "Aon plc",
+   "sector": "Financial Services",
+   "why": "worth $69B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:41+00:00",
+    "price": 323.13,
+    "range80": [
+     294.905960069338,
+     348.89496392424064
+    ],
+    "iv30": 0.2691121905827042,
+    "volGap": 0.03564644365216352,
+    "putCall": 1.208,
+    "marginOfSafety": -0.2534213926287947
+   }
+  },
+  "APD": {
+   "name": "Air Products and Chemicals, Inc.",
+   "sector": "Basic Materials",
+   "why": "worth $65B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:51+00:00",
+    "price": 293.61,
+    "range80": [
+     274.09879960443664,
+     311.03669751625307
+    ],
+    "iv30": 0.21255900293024246,
+    "volGap": -0.11149588677572297,
+    "putCall": 0.448,
+    "marginOfSafety": -0.8153941302088503
+   }
+  },
+  "APH": {
+   "name": "Amphenol Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.02% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:42:34+00:00",
+    "price": 77.47,
+    "range80": [
+     66.72097525480036,
+     87.76703451898094
+    ],
+    "iv30": 0.4287545588891576,
+    "volGap": -0.1922412528730566,
+    "putCall": 1.898,
+    "marginOfSafety": -0.37789883488913745
+   }
+  },
+  "APO": {
+   "name": "Apollo Global Management, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:04+00:00",
+    "price": 115.295,
+    "range80": [
+     102.91072690910573,
+     127.45556428928741
+    ],
+    "iv30": 0.3445912532394532,
+    "volGap": -0.1280389558596824,
+    "putCall": 1.297,
+    "marginOfSafety": null
+   }
+  },
+  "APP": {
+   "name": "AppLovin Corporation",
+   "sector": "Communication Services",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:43:39+00:00",
+    "price": 495.3,
+    "range80": [
+     413.05075050615784,
+     581.7387918812632
+    ],
+    "iv30": 0.5230238372802408,
+    "volGap": -0.24887525327548443,
+    "putCall": 0.777,
+    "marginOfSafety": -0.8011187041403298
+   }
+  },
+  "ARES": {
+   "name": "Ares Management Corporation",
+   "sector": "Financial Services",
+   "why": "worth $43B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 130.175,
+    "range80": [
+     115.99730303631486,
+     144.73806506766843
+    ],
+    "iv30": 0.36890702974417366,
+    "volGap": -0.13008762229498627,
+    "putCall": 1.114,
+    "marginOfSafety": -0.6889486534594291
+   }
+  },
+  "ARM": {
+   "name": "Arm Holdings plc",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:42:25+00:00",
+    "price": 187.1,
+    "range80": [
+     147.6555727776644,
+     229.12974416578896
+    ],
+    "iv30": 0.6619879352801258,
+    "volGap": -0.25299319631132233,
+    "putCall": 1.082,
+    "marginOfSafety": -0.9208178264043791
+   }
+  },
+  "ASML": {
+   "name": "ASML Holding N.V.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.13% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:39:34+00:00",
+    "price": 1344.5474,
+    "range80": [
+     1171.042299834268,
+     1528.1402360271463
+    ],
+    "iv30": 0.4105291228887052,
+    "volGap": -0.23205067230749887,
+    "putCall": 1.136,
+    "marginOfSafety": null
+   }
+  },
+  "ASX": {
+   "name": "ASE Technology Holding Co., Ltd.",
+   "sector": "Technology",
+   "why": "worth $69B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:31+00:00",
+    "price": 31.3174,
+    "range80": [
+     25.355030563410214,
+     37.496719019668475
+    ],
+    "iv30": 0.5852595511011969,
+    "volGap": -0.289208753514555,
+    "putCall": 0.322,
+    "marginOfSafety": null
+   }
+  },
+  "ATI": {
+   "name": "ATI Inc.",
+   "sector": "Industrials",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 215.16,
+    "range80": [
+     186.0790846238893,
+     244.32207553907145
+    ],
+    "iv30": 0.4439173246840207,
+    "volGap": -0.015856184792451322,
+    "putCall": 0.474,
+    "marginOfSafety": -0.8049519339491136
+   }
+  },
+  "ATO": {
+   "name": "Atmos Energy Corporation",
+   "sector": "Utilities",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 164.705,
+    "range80": [
+     156.94546530989987,
+     172.96604745492616
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.151,
+    "marginOfSafety": -0.27940156154519913
+   }
+  },
+  "AU": {
+   "name": "AngloGold Ashanti plc",
+   "sector": "Basic Materials",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 74.55,
+    "range80": [
+     63.37407621183015,
+     85.88370533181347
+    ],
+    "iv30": 0.46698679961021405,
+    "volGap": -0.18829896364492948,
+    "putCall": 1.619,
+    "marginOfSafety": 0.8913785863111165
+   }
+  },
+  "AVGO": {
+   "name": "Broadcom Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.53% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 388.94,
+    "range80": [
+     336.27693430543684,
+     445.1397554627743
+    ],
+    "iv30": 0.42087845541791313,
+    "volGap": -0.2493355906556246,
+    "putCall": 0.725,
+    "marginOfSafety": -0.4778220811025703
+   }
+  },
+  "AWK": {
+   "name": "American Water Works Company, Inc.",
+   "sector": "Utilities",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 153.27,
+    "range80": [
+     142.8776335175232,
+     163.6579515205599
+    ],
+    "iv30": 0.2246946193354354,
+    "volGap": 0.06076700416975833,
+    "putCall": 0.491,
+    "marginOfSafety": -0.560929601531108
+   }
+  },
+  "AXON": {
+   "name": "Axon Enterprise, Inc.",
+   "sector": "Industrials",
+   "why": "worth $35B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 431.99,
+    "range80": [
+     366.55038526228935,
+     506.963794019991
+    ],
+    "iv30": 0.5345852271442255,
+    "volGap": -0.07755098829246942,
+    "putCall": 5.331,
+    "marginOfSafety": -0.9568631918051702
+   }
+  },
+  "AXP": {
+   "name": "American Express Company",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.27% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:01:26+00:00",
+    "price": 300.29,
+    "range80": [
+     277.9389807005284,
+     321.982729441475
+    ],
+    "iv30": 0.23579926218650016,
+    "volGap": -0.04227524013041817,
+    "putCall": 1.45,
+    "marginOfSafety": -0.06535910477313567
+   }
+  },
+  "B": {
+   "name": "Barrick Mining Corporation",
+   "sector": "Basic Materials",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 34.94,
+    "range80": [
+     30.855372821688444,
+     39.27255953648045
+    ],
+    "iv30": 0.3923135869213693,
+    "volGap": -0.15568532526119416,
+    "putCall": 0.828,
+    "marginOfSafety": 1.231519134083856
+   }
+  },
+  "BA": {
+   "name": "The Boeing Company",
+   "sector": "Industrials",
+   "why": "1 of its last 8 reported quarters made a profit; the screen needs 4.",
+   "last": {
+    "asOf": "2026-12-22T20:46:22+00:00",
+    "price": 161.03,
+    "range80": [
+     146.56236480927927,
+     176.73513348998222
+    ],
+    "iv30": 0.30770351152043063,
+    "volGap": -0.07360460913569711,
+    "putCall": 3.058,
+    "marginOfSafety": -0.9026314680511881
+   }
+  },
+  "BABA": {
+   "name": "Alibaba Group Holding Limited",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 1.29% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:41:59+00:00",
+    "price": 84.565,
+    "range80": [
+     75.25429834637505,
+     94.58002252159858
+    ],
+    "iv30": 0.3890457410877156,
+    "volGap": 0.02125603626198158,
+    "putCall": 1.453,
+    "marginOfSafety": null
+   }
+  },
+  "BBD": {
+   "name": "Banco Bradesco S.A.",
+   "sector": "Financial Services",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 2.47,
+    "range80": [
+     2.064796934373952,
+     2.878687931453229
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.361,
+    "marginOfSafety": null
+   }
+  },
+  "BCS": {
+   "name": "Barclays PLC",
+   "sector": "Financial Services",
+   "why": "worth $69B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:35+00:00",
+    "price": 20.795,
+    "range80": [
+     18.753143186184186,
+     22.675609060019426
+    ],
+    "iv30": 0.3222626431229813,
+    "volGap": 0.02677177959445709,
+    "putCall": 0.61,
+    "marginOfSafety": null
+   }
+  },
+  "BDX": {
+   "name": "Becton, Dickinson and Company",
+   "sector": "Healthcare",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 208.61,
+    "range80": [
+     194.78630949717066,
+     223.57625093753995
+    ],
+    "iv30": 0.23514324409959872,
+    "volGap": -0.016040044315371316,
+    "putCall": 0.975,
+    "marginOfSafety": -0.8461494142267174
+   }
+  },
+  "BE": {
+   "name": "Bloom Energy Corporation",
+   "sector": "Industrials",
+   "why": "worth $61B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:08+00:00",
+    "price": 206.96,
+    "range80": [
+     156.41843023932364,
+     258.6176380607838
+    ],
+    "iv30": 0.7427130095794853,
+    "volGap": -0.31212471291339483,
+    "putCall": 1.308,
+    "marginOfSafety": -0.9756486256320313
+   }
+  },
+  "BEP": {
+   "name": "Brookfield Renewable Partners L.P.",
+   "sector": "Utilities",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:03+00:00",
+    "price": 36.46,
+    "range80": [
+     33.20559260554436,
+     39.814296338939954
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.136,
+    "marginOfSafety": null
+   }
+  },
+  "BIIB": {
+   "name": "Biogen Inc.",
+   "sector": "Healthcare",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 298.19,
+    "range80": [
+     268.4379997687483,
+     332.9672188421149
+    ],
+    "iv30": 0.338554823951684,
+    "volGap": -0.22496353109335543,
+    "putCall": 0.903,
+    "marginOfSafety": -0.8785271742109667
+   }
+  },
+  "BIP": {
+   "name": "Brookfield Infrastructure Partners Inc.",
+   "sector": "Utilities",
+   "why": "worth $55B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 48.56,
+    "range80": [
+     44.406924402787794,
+     52.84866322049303
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.464,
+    "marginOfSafety": -0.8549131644154854
+   }
+  },
+  "BKNG": {
+   "name": "Booking Holdings Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 1.15% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:47:50+00:00",
+    "price": 152.25,
+    "range80": [
+     137.73701937496404,
+     169.07535265579443
+    ],
+    "iv30": 0.3340339346447943,
+    "volGap": -0.026493220736589773,
+    "putCall": 1.665,
+    "marginOfSafety": 0.3949604090128451
+   }
+  },
+  "BKR": {
+   "name": "Baker Hughes Company",
+   "sector": "Energy",
+   "why": "worth $47B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 47.75,
+    "range80": [
+     42.657281700558286,
+     53.0497261146569
+    ],
+    "iv30": 0.3619811091771346,
+    "volGap": 0.013685234111177058,
+    "putCall": 3.464,
+    "marginOfSafety": -0.4405439939517516
+   }
+  },
+  "BN": {
+   "name": "Brookfield Corporation Ltd.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.75% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:51:08+00:00",
+    "price": 41.715,
+    "range80": [
+     37.78903959694151,
+     45.33452014127192
+    ],
+    "iv30": 0.2836345413666051,
+    "volGap": -0.06908219847641306,
+    "putCall": 1.647,
+    "marginOfSafety": -0.8974074452274523
+   }
+  },
+  "BRK-B": {
+   "name": "Berkshire Hathaway Inc.",
+   "sector": "Financial Services",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:39:12+00:00",
+    "price": 584.21,
+    "range80": [
+     557.3407299757429,
+     611.3332614977508
+    ],
+    "iv30": 0.15530642797684321,
+    "volGap": 0.03407803205315485,
+    "putCall": 0.632,
+    "marginOfSafety": -0.3699293716243124
+   }
+  },
+  "BSBR": {
+   "name": "Banco Santander (Brasil) S.A.",
+   "sector": "Financial Services",
+   "why": "worth $36B, not above $75B.",
+   "last": null
+  },
+  "BSP": {
+   "name": "Bending Spoons S.p.A.",
+   "sector": "Technology",
+   "why": "worth $27B, not above $75B.",
+   "last": null
+  },
+  "BSX": {
+   "name": "Boston Scientific Corporation",
+   "sector": "Healthcare",
+   "why": "worth $66B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:31+00:00",
+    "price": 45.905,
+    "range80": [
+     41.45323008220996,
+     50.51010066073333
+    ],
+    "iv30": 0.33876761906635294,
+    "volGap": 0.06457279696625218,
+    "putCall": 0.836,
+    "marginOfSafety": 0.1664343142027802
+   }
+  },
+  "CAH": {
+   "name": "Cardinal Health, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $64B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:08+00:00",
+    "price": 275.82,
+    "range80": [
+     254.08779094533776,
+     295.21164434445564
+    ],
+    "iv30": 0.2494654145244711,
+    "volGap": 0.06615022571627871,
+    "putCall": 0.672,
+    "marginOfSafety": -0.31338988520320965
+   }
+  },
+  "CARR": {
+   "name": "Carrier Global Corporation",
+   "sector": "Industrials",
+   "why": "worth $41B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 49.86,
+    "range80": [
+     45.06365658314804,
+     54.64525115268559
+    ],
+    "iv30": 0.31751618819814176,
+    "volGap": -0.055061788691579405,
+    "putCall": 1.501,
+    "marginOfSafety": null
+   }
+  },
+  "CB": {
+   "name": "Chubb Limited",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.39% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:45:22+00:00",
+    "price": 359.44,
+    "range80": [
+     341.72730022895234,
+     379.2203885458
+    ],
+    "iv30": 0.18370180620619925,
+    "volGap": -0.07136564079084162,
+    "putCall": 0.828,
+    "marginOfSafety": 0.9032968842188775
+   }
+  },
+  "CBRE": {
+   "name": "CBRE Group, Inc.",
+   "sector": "Real Estate",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:53+00:00",
+    "price": 136.41,
+    "range80": [
+     123.1080978654726,
+     150.3798102907005
+    ],
+    "iv30": 0.33384905711227464,
+    "volGap": 0.031678235404990485,
+    "putCall": 0.504,
+    "marginOfSafety": null
+   }
+  },
+  "CBRS": {
+   "name": "Cerebras Systems Inc.",
+   "sector": "Technology",
+   "why": "worth $31B, not above $75B.",
+   "last": null
+  },
+  "CCEP": {
+   "name": "Coca-Cola Europacific Partners PLC",
+   "sector": "Consumer Defensive",
+   "why": "worth $50B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 115.1,
+    "range80": [
+     107.84503016727695,
+     122.78617047008042
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.094,
+    "marginOfSafety": null
+   }
+  },
+  "CCI": {
+   "name": "Crown Castle Inc.",
+   "sector": "Real Estate",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:54+00:00",
+    "price": 90.39,
+    "range80": [
+     82.95039616366327,
+     98.16367245694445
+    ],
+    "iv30": 0.2595467073345865,
+    "volGap": -0.21098424066606647,
+    "putCall": 0.278,
+    "marginOfSafety": null
+   }
+  },
+  "CCJ": {
+   "name": "Cameco Corporation",
+   "sector": "Energy",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 66.7,
+    "range80": [
+     57.733706597407654,
+     76.09094119055275
+    ],
+    "iv30": 0.4380341275852712,
+    "volGap": -0.07336471806038125,
+    "putCall": 1.457,
+    "marginOfSafety": null
+   }
+  },
+  "CCL": {
+   "name": "Carnival Corporation Ltd.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $41B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 30.545,
+    "range80": [
+     27.317930174200104,
+     34.10193882844991
+    ],
+    "iv30": 0.3500936071729662,
+    "volGap": -0.1988695119605014,
+    "putCall": 0.876,
+    "marginOfSafety": -0.4252148466067244
+   }
+  },
+  "CDNS": {
+   "name": "Cadence Design Systems, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:54:30+00:00",
+    "price": 276.995,
+    "range80": [
+     241.18910974184084,
+     321.08000582752203
+    ],
+    "iv30": 0.44962852024788824,
+    "volGap": -0.25827477923430564,
+    "putCall": 1.127,
+    "marginOfSafety": -0.7870522500693328
+   }
+  },
+  "CEG": {
+   "name": "Constellation Energy Corporation",
+   "sector": "Utilities",
+   "why": "its dividend yield peaked at 0.85% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:50:03+00:00",
+    "price": 279.19,
+    "range80": [
+     243.5281925414579,
+     316.5235851681699
+    ],
+    "iv30": 0.4099448662458985,
+    "volGap": -0.2123715451703304,
+    "putCall": 1.194,
+    "marginOfSafety": -0.6364950728576105
+   }
+  },
+  "CHD": {
+   "name": "Church & Dwight Co., Inc.",
+   "sector": "Consumer Defensive",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 109.66,
+    "range80": [
+     103.55821575477934,
+     116.31314052025272
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.734,
+    "marginOfSafety": -0.39006645338056545
+   }
+  },
+  "CHTR": {
+   "name": "Charter Communications, Inc.",
+   "sector": "Communication Services",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 175.69,
+    "range80": [
+     148.71522153634606,
+     205.01404649410995
+    ],
+    "iv30": 0.501228686121818,
+    "volGap": -0.10076654193174495,
+    "putCall": 0.61,
+    "marginOfSafety": 0.32347991353401806
+   }
+  },
+  "CI": {
+   "name": "The Cigna Group",
+   "sector": "Healthcare",
+   "why": "worth $69B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:22+00:00",
+    "price": 262.63,
+    "range80": [
+     242.19265590658978,
+     284.3750549885078
+    ],
+    "iv30": 0.26536786361162334,
+    "volGap": 0.0077714251083707,
+    "putCall": 0.741,
+    "marginOfSafety": -0.46135743919887606
+   }
+  },
+  "CIEN": {
+   "name": "Ciena Corporation",
+   "sector": "Technology",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 271.9246,
+    "range80": [
+     213.0761397140067,
+     332.5720654581504
+    ],
+    "iv30": 0.6687426752862261,
+    "volGap": -0.21755575285663586,
+    "putCall": 0.845,
+    "marginOfSafety": -0.5738759178666292
+   }
+  },
+  "CINF": {
+   "name": "Cincinnati Financial Corporation",
+   "sector": "Financial Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 178.27,
+    "range80": [
+     165.59578203715614,
+     190.06784057211544
+    ],
+    "iv30": 0.23950795309295206,
+    "volGap": 0.18721813178159885,
+    "putCall": 0.509,
+    "marginOfSafety": -0.14560632781673966
+   }
+  },
+  "CLS": {
+   "name": "Celestica Inc.",
+   "sector": "Technology",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 226.48,
+    "range80": [
+     178.54628654552656,
+     277.38757810897215
+    ],
+    "iv30": 0.6808419722031798,
+    "volGap": -0.20049522708303025,
+    "putCall": 0.959,
+    "marginOfSafety": 0.011435812474805962
+   }
+  },
+  "CMG": {
+   "name": "Chipotle Mexican Grill, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $47B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 36.8,
+    "range80": [
+     32.93519309446158,
+     40.86493195435634
+    ],
+    "iv30": 0.3359089682992544,
+    "volGap": -0.187401604694591,
+    "putCall": 0.332,
+    "marginOfSafety": -0.37434894517873973
+   }
+  },
+  "CMI": {
+   "name": "Cummins Inc.",
+   "sector": "Industrials",
+   "why": "worth $61B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:56+00:00",
+    "price": 444.32,
+    "range80": [
+     400.3864419432982,
+     489.1941020440719
+    ],
+    "iv30": 0.3266676385957068,
+    "volGap": -0.08117523990259556,
+    "putCall": 1.478,
+    "marginOfSafety": -0.3368278337645294
+   }
+  },
+  "CNC": {
+   "name": "Centene Corporation",
+   "sector": "Healthcare",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 63.79,
+    "range80": [
+     56.502556942071585,
+     71.75120151861594
+    ],
+    "iv30": 0.4031457772973345,
+    "volGap": -0.13976401707897412,
+    "putCall": 1.265,
+    "marginOfSafety": -0.8324360608779916
+   }
+  },
+  "CNI": {
+   "name": "Canadian National Railway Company",
+   "sector": "Industrials",
+   "why": "worth $72B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:40+00:00",
+    "price": 120.51,
+    "range80": [
+     112.53561147238335,
+     128.29201859854248
+    ],
+    "iv30": 0.21004270965640653,
+    "volGap": 0.026295891776701108,
+    "putCall": 1.192,
+    "marginOfSafety": null
+   }
+  },
+  "CNP": {
+   "name": "CenterPoint Energy, Inc.",
+   "sector": "Utilities",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 40.13,
+    "range80": [
+     37.75026056557812,
+     42.65115090297335
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.122,
+    "marginOfSafety": -0.7413225049058552
+   }
+  },
+  "COF": {
+   "name": "Capital One Financial Corporation",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.96% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:49:12+00:00",
+    "price": 169.58,
+    "range80": [
+     155.27068133556017,
+     183.70828735019182
+    ],
+    "iv30": 0.29206049676953294,
+    "volGap": 0.02618208817704648,
+    "putCall": 2.059,
+    "marginOfSafety": -0.5320163220831001
+   }
+  },
+  "COHR": {
+   "name": "Coherent Corp.",
+   "sector": "Technology",
+   "why": "worth $49B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 248.48,
+    "range80": [
+     188.62934098530917,
+     309.7676205302701
+    ],
+    "iv30": 0.729741157852388,
+    "volGap": -0.2576698906476259,
+    "putCall": 1.027,
+    "marginOfSafety": -0.8922913968734932
+   }
+  },
+  "COIN": {
+   "name": "Coinbase Global, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 97.08,
+    "range80": [
+     75.88582604139619,
+     118.89096794354978
+    ],
+    "iv30": 0.7127932898640681,
+    "volGap": 0.008683588034531065,
+    "putCall": 0.806,
+    "marginOfSafety": null
+   }
+  },
+  "COR": {
+   "name": "Cencora, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:50+00:00",
+    "price": 360.71,
+    "range80": [
+     332.62630633600065,
+     386.85573609417577
+    ],
+    "iv30": 0.26038047408726167,
+    "volGap": 0.08326219808687862,
+    "putCall": 1.33,
+    "marginOfSafety": 0.08190190990360002
+   }
+  },
+  "COST": {
+   "name": "Costco Wholesale Corporation",
+   "sector": "Consumer Defensive",
+   "why": "its dividend yield peaked at 0.62% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 1047.7,
+    "range80": [
+     986.6325686574063,
+     1112.8989695976823
+    ],
+    "iv30": 0.19730266951635808,
+    "volGap": 0.0021258549561231632,
+    "putCall": 1.524,
+    "marginOfSafety": -0.7298137534810885
+   }
+  },
+  "CP": {
+   "name": "Canadian Pacific Kansas City Limited",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 0.86% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:54:01+00:00",
+    "price": 90.921,
+    "range80": [
+     84.58210416241943,
+     97.30838099857378
+    ],
+    "iv30": 0.22775992035215514,
+    "volGap": 0.009598191968842151,
+    "putCall": 0.344,
+    "marginOfSafety": null
+   }
+  },
+  "CPAY": {
+   "name": "Corpay, Inc.",
+   "sector": "Technology",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 464.2,
+    "range80": [
+     424.56863677340607,
+     504.5273455885617
+    ],
+    "iv30": 0.2818432069226804,
+    "volGap": -0.12223724212941878,
+    "putCall": 0.801,
+    "marginOfSafety": -0.6168715627264698
+   }
+  },
+  "CPNG": {
+   "name": "Coupang, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $33B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 18.375,
+    "range80": [
+     16.160257820111585,
+     20.62484552847546
+    ],
+    "iv30": 0.40011108736135353,
+    "volGap": -0.05823835046039638,
+    "putCall": 0.437,
+    "marginOfSafety": null
+   }
+  },
+  "CPRT": {
+   "name": "Copart, Inc.",
+   "sector": "Industrials",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 33.58,
+    "range80": [
+     30.338596714251572,
+     37.18119278415614
+    ],
+    "iv30": 0.3524978821202783,
+    "volGap": 0.01845701591714466,
+    "putCall": 0.607,
+    "marginOfSafety": -0.5061183268061924
+   }
+  },
+  "CRH": {
+   "name": "CRH plc",
+   "sector": "Basic Materials",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:51+00:00",
+    "price": 86.33,
+    "range80": [
+     77.73026630803874,
+     95.93318460251099
+    ],
+    "iv30": 0.3374598849296531,
+    "volGap": -0.07205210520353167,
+    "putCall": 1.446,
+    "marginOfSafety": -0.5194607723734195
+   }
+  },
+  "CRM": {
+   "name": "Salesforce, Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.14% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 154.69,
+    "range80": [
+     136.8133690786958,
+     173.6757636782619
+    ],
+    "iv30": 0.3824216393571339,
+    "volGap": -0.0297843083118694,
+    "putCall": 1.821,
+    "marginOfSafety": 0.5795142052099433
+   }
+  },
+  "CRWD": {
+   "name": "CrowdStrike Holdings, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:41:05+00:00",
+    "price": 252.23,
+    "range80": [
+     210.08543834298294,
+     298.3210998344053
+    ],
+    "iv30": 0.5563235485127095,
+    "volGap": -0.06663775139203199,
+    "putCall": 0.949,
+    "marginOfSafety": -0.9983218729030213
+   }
+  },
+  "CRWV": {
+   "name": "CoreWeave, Inc.",
+   "sector": "Technology",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 52.27,
+    "range80": [
+     38.55353485795555,
+     67.04185084985602
+    ],
+    "iv30": 0.8478943372346124,
+    "volGap": -0.2046844131410207,
+    "putCall": 1.745,
+    "marginOfSafety": null
+   }
+  },
+  "CSX": {
+   "name": "CSX Corporation",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.84% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:51:46+00:00",
+    "price": 48.485,
+    "range80": [
+     45.3427029289841,
+     51.87192552344423
+    ],
+    "iv30": 0.22962515977605394,
+    "volGap": 0.0621623987868658,
+    "putCall": 1.028,
+    "marginOfSafety": -0.766659043114962
+   }
+  },
+  "CTAS": {
+   "name": "Cintas Corporation",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.07% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:51:45+00:00",
+    "price": 224.595,
+    "range80": [
+     210.82421376247532,
+     239.22963479965512
+    ],
+    "iv30": 0.2173499597766451,
+    "volGap": 0.04375839331569864,
+    "putCall": 0.534,
+    "marginOfSafety": -0.6440622844195658
+   }
+  },
+  "CTSH": {
+   "name": "Cognizant Technology Solutions Corporation",
+   "sector": "Technology",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 60.05,
+    "range80": [
+     54.38357869672228,
+     66.00896816864523
+    ],
+    "iv30": 0.4291408159316489,
+    "volGap": 0.13567915412290454,
+    "putCall": 0.711,
+    "marginOfSafety": -0.4267004217484993
+   }
+  },
+  "CVE": {
+   "name": "Cenovus Energy Inc.",
+   "sector": "Energy",
+   "why": "worth $49B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 26.41,
+    "range80": [
+     23.387380515507292,
+     29.15975127746327
+    ],
+    "iv30": 0.3306485857182775,
+    "volGap": -0.0831095983252258,
+    "putCall": 0.641,
+    "marginOfSafety": null
+   }
+  },
+  "CVNA": {
+   "name": "Carvana Co.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:51:51+00:00",
+    "price": 81.09,
+    "range80": [
+     70.17829053278189,
+     92.01302665034211
+    ],
+    "iv30": 0.4378665429734507,
+    "volGap": -0.22301243014289396,
+    "putCall": 0.881,
+    "marginOfSafety": -0.8294322044804651
+   }
+  },
+  "D": {
+   "name": "Dominion Energy, Inc.",
+   "sector": "Utilities",
+   "why": "worth $58B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:47+00:00",
+    "price": 66.18,
+    "range80": [
+     62.393008405059504,
+     69.90064718965135
+    ],
+    "iv30": 0.18309774445338092,
+    "volGap": -0.1250138280086388,
+    "putCall": 2.586,
+    "marginOfSafety": 0.21504517497780373
+   }
+  },
+  "DAL": {
+   "name": "Delta Air Lines, Inc.",
+   "sector": "Industrials",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 82.29,
+    "range80": [
+     72.0451272032598,
+     92.8966424416971
+    ],
+    "iv30": 0.400116153028765,
+    "volGap": 0.04285525850025462,
+    "putCall": 1.247,
+    "marginOfSafety": 1.0256964390980938
+   }
+  },
+  "DASH": {
+   "name": "DoorDash, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:54:41+00:00",
+    "price": 174.785,
+    "range80": [
+     153.71329503727213,
+     197.52494472394855
+    ],
+    "iv30": 0.40180524041393584,
+    "volGap": -0.12197802235928523,
+    "putCall": 0.881,
+    "marginOfSafety": -0.9224495820082725
+   }
+  },
+  "DB": {
+   "name": "Deutsche Bank Aktiengesellschaft",
+   "sector": "Financial Services",
+   "why": "worth $59B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:31+00:00",
+    "price": 32.35,
+    "range80": [
+     29.381415203340396,
+     35.43781025858484
+    ],
+    "iv30": 0.31840686949896707,
+    "volGap": -0.1646215231327086,
+    "putCall": 0.393,
+    "marginOfSafety": null
+   }
+  },
+  "DDOG": {
+   "name": "Datadog, Inc.",
+   "sector": "Technology",
+   "why": "worth $71B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:04+00:00",
+    "price": 196.235,
+    "range80": [
+     162.3278756537484,
+     231.4488292525321
+    ],
+    "iv30": 0.5558182880545759,
+    "volGap": -0.14552615878075503,
+    "putCall": 1.255,
+    "marginOfSafety": -0.9734784391532435
+   }
+  },
+  "DE": {
+   "name": "Deere & Company",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.50% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 630.77,
+    "range80": [
+     574.0505310141414,
+     687.7912472474621
+    ],
+    "iv30": 0.3060395953605169,
+    "volGap": 0.0035878922932359725,
+    "putCall": 1.367,
+    "marginOfSafety": -0.8080955349212906
+   }
+  },
+  "DEO": {
+   "name": "Diageo plc",
+   "sector": "Consumer Defensive",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:56+00:00",
+    "price": 97.385,
+    "range80": [
+     90.60897993359781,
+     104.76143835423774
+    ],
+    "iv30": 0.23924481941335898,
+    "volGap": -0.20827563380313452,
+    "putCall": 0.618,
+    "marginOfSafety": -0.7485290077670494
+   }
+  },
+  "DG": {
+   "name": "Dollar General Corporation",
+   "sector": "Consumer Defensive",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 140.44,
+    "range80": [
+     126.83214516220097,
+     153.54727132639462
+    ],
+    "iv30": 0.30126005553091945,
+    "volGap": -0.06719738208946635,
+    "putCall": 1.209,
+    "marginOfSafety": -0.6796147946303639
+   }
+  },
+  "DGX": {
+   "name": "Quest Diagnostics Incorporated",
+   "sector": "Healthcare",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:53+00:00",
+    "price": 269.53,
+    "range80": [
+     248.3156753171255,
+     289.8876606259648
+    ],
+    "iv30": 0.2604858759503983,
+    "volGap": 0.316677982469326,
+    "putCall": 0.696,
+    "marginOfSafety": -0.7147088980281656
+   }
+  },
+  "DHI": {
+   "name": "D.R. Horton, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $35B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 129.98,
+    "range80": [
+     115.97977373002644,
+     143.90201641086628
+    ],
+    "iv30": 0.4136395987759089,
+    "volGap": -0.020325294587400067,
+    "putCall": 1.281,
+    "marginOfSafety": -0.4771181967456408
+   }
+  },
+  "DHR": {
+   "name": "Danaher Corporation",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.84% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:43:34+00:00",
+    "price": 236.71,
+    "range80": [
+     217.37583351175135,
+     256.60397474159004
+    ],
+    "iv30": 0.26942648389941565,
+    "volGap": -0.029286459978791313,
+    "putCall": 1.356,
+    "marginOfSafety": -0.8473716656456858
+   }
+  },
+  "DIA": {
+   "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
+   "sector": "Fund",
+   "why": "it was replaced by VTV, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 497.14,
+    "range80": [
+     477.7954377037373,
+     518.4878224884144
+    ],
+    "iv30": 0.12891796709177972,
+    "volGap": -0.2632891858925249,
+    "putCall": 2.058,
+    "marginOfSafety": null
+   }
+  },
+  "DIS": {
+   "name": "The Walt Disney Company",
+   "sector": "Communication Services",
+   "why": "its dividend yield peaked at 1.62% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:03:04+00:00",
+    "price": 132.15,
+    "range80": [
+     123.65568726994678,
+     141.63187948960663
+    ],
+    "iv30": 0.22567516277844124,
+    "volGap": -0.029002562345615157,
+    "putCall": 0.385,
+    "marginOfSafety": 0.1405595815751166
+   }
+  },
+  "DLR": {
+   "name": "Digital Realty Trust, Inc.",
+   "sector": "Real Estate",
+   "why": "worth $66B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:46+00:00",
+    "price": 171.23,
+    "range80": [
+     156.44133811059405,
+     185.11251739096434
+    ],
+    "iv30": 0.27720393382369907,
+    "volGap": -0.09829650370748044,
+    "putCall": 0.988,
+    "marginOfSafety": null
+   }
+  },
+  "DLTR": {
+   "name": "Dollar Tree, Inc.",
+   "sector": "Consumer Defensive",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 147.02,
+    "range80": [
+     132.0607233300984,
+     162.7091218818428
+    ],
+    "iv30": 0.33334177289676037,
+    "volGap": -0.14760551344512918,
+    "putCall": 0.916,
+    "marginOfSafety": -0.9125381034270195
+   }
+  },
+  "DOV": {
+   "name": "Dover Corporation",
+   "sector": "Industrials",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 195.71,
+    "range80": [
+     180.01033462810696,
+     210.88618437681967
+    ],
+    "iv30": 0.2571222011031619,
+    "volGap": -0.052068017342211226,
+    "putCall": 0.807,
+    "marginOfSafety": -0.5925100530522345
+   }
+  },
+  "DRI": {
+   "name": "Darden Restaurants, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 243.64,
+    "range80": [
+     223.3228969058113,
+     262.9601829242181
+    ],
+    "iv30": 0.2641682778528629,
+    "volGap": 0.03254249072968074,
+    "putCall": 0.702,
+    "marginOfSafety": -0.4826898539187039
+   }
+  },
+  "DTE": {
+   "name": "DTE Energy Company",
+   "sector": "Utilities",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 134.705,
+    "range80": [
+     127.72184179093267,
+     141.97311652081925
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.2,
+    "marginOfSafety": -0.38752245679408814
+   }
+  },
+  "DVN": {
+   "name": "Devon Energy Corporation",
+   "sector": "Energy",
+   "why": "worth $49B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 42.74,
+    "range80": [
+     38.81633056820242,
+     47.066012535200215
+    ],
+    "iv30": 0.30695967580937716,
+    "volGap": -0.11362640255275736,
+    "putCall": 0.186,
+    "marginOfSafety": -0.3357843589461539
+   }
+  },
+  "DXCM": {
+   "name": "DexCom, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 80.34,
+    "range80": [
+     69.71781009247702,
+     91.31654913485758
+    ],
+    "iv30": 0.428879655795134,
+    "volGap": -0.08189781630040227,
+    "putCall": 1.452,
+    "marginOfSafety": -0.2733007216971082
+   }
+  },
+  "EBAY": {
+   "name": "eBay Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 101.13,
+    "range80": [
+     91.22623379333653,
+     111.9983666709942
+    ],
+    "iv30": 0.3364747953080043,
+    "volGap": 0.0010323186654570549,
+    "putCall": 0.856,
+    "marginOfSafety": -0.5568640326710435
+   }
+  },
+  "EC": {
+   "name": "Ecopetrol S.A.",
+   "sector": "Energy",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 12.36,
+    "range80": [
+     10.961820540465041,
+     13.803629415129887
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.05,
+    "marginOfSafety": null
+   }
+  },
+  "ECHO": {
+   "name": "EchoStar Corporation",
+   "sector": "Communication Services",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 100.48,
+    "range80": [
+     87.48082581154273,
+     114.2361783302197
+    ],
+    "iv30": 0.4318487662344327,
+    "volGap": -0.21913631287111546,
+    "putCall": 1.14,
+    "marginOfSafety": -0.5802232133869223
+   }
+  },
+  "ECL": {
+   "name": "Ecolab Inc.",
+   "sector": "Basic Materials",
+   "why": "its dividend yield peaked at 1.12% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:52:18+00:00",
+    "price": 303.18,
+    "range80": [
+     283.41681754354573,
+     324.19578488211204
+    ],
+    "iv30": 0.22938148043505532,
+    "volGap": 0.12082456983153333,
+    "putCall": 1.327,
+    "marginOfSafety": -0.4559022482566355
+   }
+  },
+  "ED": {
+   "name": "Consolidated Edison, Inc.",
+   "sector": "Utilities",
+   "why": "worth $43B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 115.81,
+    "range80": [
+     109.33271456974641,
+     122.31033443125835
+    ],
+    "iv30": 0.19337020313413575,
+    "volGap": 0.14530628727319495,
+    "putCall": 0.273,
+    "marginOfSafety": -0.4161436474686474
+   }
+  },
+  "EIX": {
+   "name": "Edison International",
+   "sector": "Utilities",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 64.06,
+    "range80": [
+     57.90620741020406,
+     69.17612374221079
+    ],
+    "iv30": 0.2809436237015583,
+    "volGap": -0.0913789368723289,
+    "putCall": 0.326,
+    "marginOfSafety": 2.3874310875477383
+   }
+  },
+  "EL": {
+   "name": "The Estée Lauder Companies Inc.",
+   "sector": "Consumer Defensive",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 103.47,
+    "range80": [
+     92.30730380313432,
+     114.66924903037935
+    ],
+    "iv30": 0.34602963419821303,
+    "volGap": -0.11597341394886707,
+    "putCall": 1.147,
+    "marginOfSafety": -0.9856683823822643
+   }
+  },
+  "EQT": {
+   "name": "EQT Corporation",
+   "sector": "Energy",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 48.4,
+    "range80": [
+     43.957715389103264,
+     53.02789344666654
+    ],
+    "iv30": 0.29701106329924515,
+    "volGap": -0.0905414865477,
+    "putCall": 0.613,
+    "marginOfSafety": -0.5577804328428184
+   }
+  },
+  "ERIC": {
+   "name": "Telefonaktiebolaget LM Ericsson (publ)",
+   "sector": "Technology",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 10.46,
+    "range80": [
+     9.42381885612593,
+     11.520856551718014
+    ],
+    "iv30": 0.3363400562823065,
+    "volGap": 0.12693960932941373,
+    "putCall": 0.446,
+    "marginOfSafety": null
+   }
+  },
+  "ES": {
+   "name": "Eversource Energy",
+   "sector": "Utilities",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 68.71,
+    "range80": [
+     64.69981799374752,
+     72.77816177561351
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.5,
+    "marginOfSafety": -0.6232641661470604
+   }
+  },
+  "ETN": {
+   "name": "Eaton Corporation plc",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.57% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:46:18+00:00",
+    "price": 328.26,
+    "range80": [
+     290.5357807203602,
+     369.4041368402805
+    ],
+    "iv30": 0.37051389867922147,
+    "volGap": -0.20519317020801775,
+    "putCall": 0.922,
+    "marginOfSafety": -0.3987208962541773
+   }
+  },
+  "ETR": {
+   "name": "Entergy Corporation",
+   "sector": "Utilities",
+   "why": "worth $50B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 104.38,
+    "range80": [
+     97.42704514144212,
+     111.17866168990979
+    ],
+    "iv30": 0.2224941506820138,
+    "volGap": 0.039483189573115585,
+    "putCall": 0.137,
+    "marginOfSafety": -0.3590579724408046
+   }
+  },
+  "EW": {
+   "name": "Edwards Lifesciences Corporation",
+   "sector": "Healthcare",
+   "why": "worth $61B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:51+00:00",
+    "price": 105.94,
+    "range80": [
+     98.90701208400331,
+     113.76208283843269
+    ],
+    "iv30": 0.244886831438037,
+    "volGap": 0.05511859888013659,
+    "putCall": 1.083,
+    "marginOfSafety": -0.8411335558209986
+   }
+  },
+  "EXC": {
+   "name": "Exelon Corporation",
+   "sector": "Utilities",
+   "why": "worth $45B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 43.62,
+    "range80": [
+     41.15649138676007,
+     46.087096328749354
+    ],
+    "iv30": 0.20015168414788928,
+    "volGap": 0.1560579484682918,
+    "putCall": 0.738,
+    "marginOfSafety": -0.32081629878457707
+   }
+  },
+  "EXPD": {
+   "name": "Expeditors International of Washington, Inc.",
+   "sector": "Industrials",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:03+00:00",
+    "price": 200.61,
+    "range80": [
+     184.21270413490282,
+     217.6974024622671
+    ],
+    "iv30": 0.2837287880593475,
+    "volGap": 0.17355615810187786,
+    "putCall": 0.407,
+    "marginOfSafety": -0.7917340300405176
+   }
+  },
+  "EXPE": {
+   "name": "Expedia Group, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 239.17,
+    "range80": [
+     210.18052844456395,
+     267.76252882848013
+    ],
+    "iv30": 0.4040663852236092,
+    "volGap": -0.10934735953327746,
+    "putCall": 0.965,
+    "marginOfSafety": 0.4777985237356921
+   }
+  },
+  "EXR": {
+   "name": "Extra Space Storage Inc.",
+   "sector": "Real Estate",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:54+00:00",
+    "price": 156.32,
+    "range80": [
+     147.36419127337214,
+     165.5118076775728
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.249,
+    "marginOfSafety": null
+   }
+  },
+  "F": {
+   "name": "Ford Motor Company",
+   "sector": "Consumer Cyclical",
+   "why": "worth $50B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 12.535,
+    "range80": [
+     11.335902252793518,
+     13.843103152075882
+    ],
+    "iv30": 0.31252756810874466,
+    "volGap": -0.16691706406930873,
+    "putCall": 0.472,
+    "marginOfSafety": null
+   }
+  },
+  "FANG": {
+   "name": "Diamondback Energy, Inc.",
+   "sector": "Energy",
+   "why": "worth $48B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 173.05,
+    "range80": [
+     158.85653553925354,
+     189.3663387050043
+    ],
+    "iv30": 0.295224881207601,
+    "volGap": -0.1357346269017906,
+    "putCall": 1.389,
+    "marginOfSafety": -0.6324251473025
+   }
+  },
+  "FAST": {
+   "name": "Fastenal Company",
+   "sector": "Industrials",
+   "why": "worth $59B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:37+00:00",
+    "price": 51.22,
+    "range80": [
+     47.18906057208658,
+     55.26071722197022
+    ],
+    "iv30": 0.276218809159929,
+    "volGap": 0.20449882236600803,
+    "putCall": 1.28,
+    "marginOfSafety": -0.783716598342485
+   }
+  },
+  "FCX": {
+   "name": "Freeport-McMoRan Inc.",
+   "sector": "Basic Materials",
+   "why": "worth $73B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:01:41+00:00",
+    "price": 50.8,
+    "range80": [
+     44.175895957484244,
+     57.63882327211978
+    ],
+    "iv30": 0.44045876865844164,
+    "volGap": -0.14148742621541932,
+    "putCall": 2.427,
+    "marginOfSafety": -0.770556254914983
+   }
+  },
+  "FDX": {
+   "name": "FedEx Corporation",
+   "sector": "Industrials",
+   "why": "worth $72B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:43+00:00",
+    "price": 305.75,
+    "range80": [
+     281.2591393733962,
+     327.797185603435
+    ],
+    "iv30": 0.24249056118460396,
+    "volGap": -0.1056452431929189,
+    "putCall": 0.814,
+    "marginOfSafety": -0.3645328957299774
+   }
+  },
+  "FE": {
+   "name": "FirstEnergy Corp.",
+   "sector": "Utilities",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 45.09,
+    "range80": [
+     43.05800027533484,
+     47.16552971767798
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.219,
+    "marginOfSafety": 0.21043457488185724
+   }
+  },
+  "FER": {
+   "name": "Ferrovial N.V.",
+   "sector": "Industrials",
+   "why": "worth $44B, not above $75B.",
+   "last": null
+  },
+  "FERG": {
+   "name": "Ferguson Enterprises Inc.",
+   "sector": "Industrials",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 237.56,
+    "range80": [
+     213.16030373417527,
+     260.92595288846604
+    ],
+    "iv30": 0.3309689392722847,
+    "volGap": 0.08652671723424987,
+    "putCall": 0.25,
+    "marginOfSafety": -0.743852328428918
+   }
+  },
+  "FFIV": {
+   "name": "F5, Inc.",
+   "sector": "Technology",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 444.89,
+    "range80": [
+     382.5134595443476,
+     511.18383486087504
+    ],
+    "iv30": 0.4869430579619623,
+    "volGap": -0.025768286255881345,
+    "putCall": 0.886,
+    "marginOfSafety": -0.2981346630879269
+   }
+  },
+  "FISV": {
+   "name": "Fiserv, Inc.",
+   "sector": null,
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 49.21,
+    "range80": [
+     42.93007578197059,
+     55.606166146173415
+    ],
+    "iv30": 0.4354376302276518,
+    "volGap": 0.11438859437500803,
+    "putCall": 0.778,
+    "marginOfSafety": null
+   }
+  },
+  "FITB": {
+   "name": "Fifth Third Bancorp",
+   "sector": "Financial Services",
+   "why": "worth $42B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 46.595,
+    "range80": [
+     43.24767204183156,
+     50.04916077493303
+    ],
+    "iv30": 0.2613923924811259,
+    "volGap": 0.05920664012936516,
+    "putCall": 1.001,
+    "marginOfSafety": -0.4941655011104069
+   }
+  },
+  "FIX": {
+   "name": "Comfort Systems USA, Inc.",
+   "sector": "Industrials",
+   "why": "worth $41B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 1172.05,
+    "range80": [
+     973.2301577593275,
+     1377.7461662760957
+    ],
+    "iv30": 0.5485537029955304,
+    "volGap": -0.15726747902510563,
+    "putCall": 1.291,
+    "marginOfSafety": -0.2333727391642878
+   }
+  },
+  "FLEX": {
+   "name": "Flex Ltd.",
+   "sector": "Technology",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 84.53,
+    "range80": [
+     65.71534190624263,
+     102.41461712363521
+    ],
+    "iv30": 0.6746483654287005,
+    "volGap": -0.10415661604018867,
+    "putCall": 0.37,
+    "marginOfSafety": -0.5796701441971217
+   }
+  },
+  "FMX": {
+   "name": "Fomento Económico Mexicano, S.A.B. de C.V.",
+   "sector": "Consumer Defensive",
+   "why": "worth $41B, not above $75B.",
+   "last": null
+  },
+  "FNV": {
+   "name": "Franco-Nevada Corporation",
+   "sector": "Basic Materials",
+   "why": "worth $49B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 251.68,
+    "range80": [
+     223.75393801807422,
+     281.3806866965945
+    ],
+    "iv30": 0.3765583391964209,
+    "volGap": -0.049132753132940854,
+    "putCall": 1.132,
+    "marginOfSafety": -0.6249849724687291
+   }
+  },
+  "FOXA": {
+   "name": "Fox Corporation",
+   "sector": "Communication Services",
+   "why": "worth $42B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 73.11,
+    "range80": [
+     66.09475245533358,
+     80.16227702433531
+    ],
+    "iv30": 0.33113598831312874,
+    "volGap": 0.005347276426656888,
+    "putCall": 0.397,
+    "marginOfSafety": 0.15407090011382896
+   }
+  },
+  "FTNT": {
+   "name": "Fortinet, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:44:35+00:00",
+    "price": 196.885,
+    "range80": [
+     167.2061383605147,
+     226.34895944475537
+    ],
+    "iv30": 0.4870507513303203,
+    "volGap": -0.09254801136148216,
+    "putCall": 1.221,
+    "marginOfSafety": -0.6345217279282311
+   }
+  },
+  "FTS": {
+   "name": "Fortis Inc.",
+   "sector": "Utilities",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:49+00:00",
+    "price": 58.8,
+    "range80": [
+     56.39024154657683,
+     61.33199155296116
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.032,
+    "marginOfSafety": null
+   }
+  },
+  "FWONK": {
+   "name": "Formula One Group",
+   "sector": "Communication Services",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 111.13,
+    "range80": [
+     101.90352596236515,
+     120.50426271189991
+    ],
+    "iv30": 0.29116304522866354,
+    "volGap": 0.32984882265921733,
+    "putCall": 4.016,
+    "marginOfSafety": null
+   }
+  },
+  "GE": {
+   "name": "GE Aerospace",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 0.89% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 347.91,
+    "range80": [
+     317.06404402525425,
+     379.64541981153025
+    ],
+    "iv30": 0.344923296068427,
+    "volGap": -0.18697402384364392,
+    "putCall": 0.947,
+    "marginOfSafety": -0.34198765636350104
+   }
+  },
+  "GEHC": {
+   "name": "GE HealthCare Technologies Inc.",
+   "sector": "Healthcare",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 78.54,
+    "range80": [
+     71.69039412077389,
+     85.81637353991982
+    ],
+    "iv30": 0.3102189097366176,
+    "volGap": 0.10522738699396839,
+    "putCall": 1.018,
+    "marginOfSafety": -0.5521850512575729
+   }
+  },
+  "GEV": {
+   "name": "GE Vernova Inc.",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 0.29% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:41:47+00:00",
+    "price": 799.75,
+    "range80": [
+     680.4124746517717,
+     917.8616037287252
+    ],
+    "iv30": 0.4558839988492229,
+    "volGap": -0.23603015736324573,
+    "putCall": 0.897,
+    "marginOfSafety": -0.7208319081995606
+   }
+  },
+  "GFI": {
+   "name": "Gold Fields Limited",
+   "sector": "Basic Materials",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 36.16,
+    "range80": [
+     30.081035500793952,
+     41.73533876413293
+    ],
+    "iv30": 0.4943868790742745,
+    "volGap": -0.132020473283609,
+    "putCall": 0.283,
+    "marginOfSafety": 1.6926896927903572
+   }
+  },
+  "GM": {
+   "name": "General Motors Company",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 1.13% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:55:05+00:00",
+    "price": 89.39,
+    "range80": [
+     80.43443107665017,
+     98.65470037876996
+    ],
+    "iv30": 0.31949552723930774,
+    "volGap": -0.14246697889123072,
+    "putCall": 1.015,
+    "marginOfSafety": -0.6410739364501894
+   }
+  },
+  "GMAB": {
+   "name": "Genmab A/S",
+   "sector": "Healthcare",
+   "why": "worth $33B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 52.56,
+    "range80": [
+     45.68107341940965,
+     60.03542149160939
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 2.524,
+    "marginOfSafety": -0.6738079062308
+   }
+  },
+  "GOOGL": {
+   "name": "Alphabet Inc.",
+   "sector": "Communication Services",
+   "why": "its dividend yield peaked at 0.55% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 289.92,
+    "range80": [
+     261.85138722095076,
+     319.90905634844796
+    ],
+    "iv30": 0.3275382178941268,
+    "volGap": -0.020985463288081152,
+    "putCall": 0.659,
+    "marginOfSafety": 0.33883655045465444
+   }
+  },
+  "GRMN": {
+   "name": "Garmin Ltd.",
+   "sector": "Technology",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 277.82,
+    "range80": [
+     252.4110865409661,
+     304.5017817796757
+    ],
+    "iv30": 0.3294348607143451,
+    "volGap": 0.2537549287359293,
+    "putCall": 0.815,
+    "marginOfSafety": -0.3393015063130739
+   }
+  },
+  "HAL": {
+   "name": "Halliburton Company",
+   "sector": "Energy",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 30.33,
+    "range80": [
+     26.896654795382233,
+     33.419075975268385
+    ],
+    "iv30": 0.32111238667758607,
+    "volGap": -0.15507323964159603,
+    "putCall": 2.555,
+    "marginOfSafety": -0.5080035065580852
+   }
+  },
+  "HBAN": {
+   "name": "Huntington Bancshares Incorporated",
+   "sector": "Financial Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 13.28,
+    "range80": [
+     12.178396455039161,
+     14.406735753652425
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 9.761,
+    "marginOfSafety": -0.4135709365493918
+   }
+  },
+  "HCA": {
+   "name": "HCA Healthcare, Inc.",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.89% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:48:48+00:00",
+    "price": 508.2599,
+    "range80": [
+     464.9428471699347,
+     550.2675921512351
+    ],
+    "iv30": 0.2757719753382422,
+    "volGap": -0.16497927650841204,
+    "putCall": 0.752,
+    "marginOfSafety": -0.1393714422158272
+   }
+  },
+  "HDB": {
+   "name": "HDFC Bank Limited",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.91% in the past two years, below 2%.",
+   "last": null
+  },
+  "HIG": {
+   "name": "The Hartford Insurance Group, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 127.89,
+    "range80": [
+     118.80126518535391,
+     136.67170933866396
+    ],
+    "iv30": 0.23611929753838953,
+    "volGap": 0.17199549208391995,
+    "putCall": 0.153,
+    "marginOfSafety": 1.808103649664237
+   }
+  },
+  "HLN": {
+   "name": "Haleon plc",
+   "sector": "Healthcare",
+   "why": "worth $41B, not above $75B.",
+   "last": null
+  },
+  "HLT": {
+   "name": "Hilton Worldwide Holdings Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 0.30% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:54:17+00:00",
+    "price": 351.13,
+    "range80": [
+     329.5401177973246,
+     374.2358305873797
+    ],
+    "iv30": 0.23262564293369395,
+    "volGap": 0.025377048627972076,
+    "putCall": 0.885,
+    "marginOfSafety": -0.7430830603515279
+   }
+  },
+  "HMC": {
+   "name": "Honda Motor Co., Ltd.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:51+00:00",
+    "price": 35.72,
+    "range80": [
+     32.75781291354399,
+     38.807883776087046
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.558,
+    "marginOfSafety": null
+   }
+  },
+  "HON": {
+   "name": "Honeywell International Inc.",
+   "sector": "Industrials",
+   "why": "worth $73B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 229.11,
+    "range80": [
+     207.77228099069788,
+     249.58144547985535
+    ],
+    "iv30": 0.28881391834599873,
+    "volGap": 0.03237772449438592,
+    "putCall": 0.572,
+    "marginOfSafety": -0.4717402424451024
+   }
+  },
+  "HONA": {
+   "name": "Honeywell Aerospace Inc.",
+   "sector": "Industrials",
+   "why": "worth $54B, not above $75B.",
+   "last": null
+  },
+  "HOOD": {
+   "name": "Robinhood Markets, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:19+00:00",
+    "price": 75.275,
+    "range80": [
+     61.182041487774995,
+     89.3301210679107
+    ],
+    "iv30": 0.5997970448652955,
+    "volGap": -0.14993233723432753,
+    "putCall": 1.468,
+    "marginOfSafety": -0.7919258067836554
+   }
+  },
+  "HPE": {
+   "name": "Hewlett Packard Enterprise Company",
+   "sector": "Technology",
+   "why": "worth $64B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:16+00:00",
+    "price": 48.61,
+    "range80": [
+     40.16541415647367,
+     56.60396147560195
+    ],
+    "iv30": 0.5311971173900301,
+    "volGap": -0.19976171999054315,
+    "putCall": 1.164,
+    "marginOfSafety": 0.22178978830919704
+   }
+  },
+  "HPQ": {
+   "name": "HP Inc.",
+   "sector": "Technology",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 31.79,
+    "range80": [
+     27.67377804140837,
+     35.96369772451879
+    ],
+    "iv30": 0.4015611358436572,
+    "volGap": -0.08964942043021829,
+    "putCall": 0.347,
+    "marginOfSafety": -0.480038230564227
+   }
+  },
+  "HSY": {
+   "name": "The Hershey Company",
+   "sector": "Consumer Defensive",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 169.97,
+    "range80": [
+     156.37125855407288,
+     183.81029592287925
+    ],
+    "iv30": 0.26339534579433205,
+    "volGap": -0.022717109260885215,
+    "putCall": 1.537,
+    "marginOfSafety": -0.6898249282811417
+   }
+  },
+  "HUM": {
+   "name": "Humana Inc.",
+   "sector": "Healthcare",
+   "why": "worth $51B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 422.46,
+    "range80": [
+     370.2063478052224,
+     481.2925516392556
+    ],
+    "iv30": 0.41935630870843155,
+    "volGap": -0.07840103421324074,
+    "putCall": 1.427,
+    "marginOfSafety": -0.8267759666174459
+   }
+  },
+  "HWM": {
+   "name": "Howmet Aerospace Inc.",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 0.28% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:50:29+00:00",
+    "price": 243.72,
+    "range80": [
+     219.22517000269306,
+     269.75783690157664
+    ],
+    "iv30": 0.33162487931867507,
+    "volGap": -0.15615194927826004,
+    "putCall": 0.788,
+    "marginOfSafety": -0.5424853840137293
+   }
+  },
+  "IBKR": {
+   "name": "Interactive Brokers Group, Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.69% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:44:55+00:00",
+    "price": 82.025,
+    "range80": [
+     72.69393095340735,
+     91.72213427364325
+    ],
+    "iv30": 0.40289430165017787,
+    "volGap": -0.1378752288495516,
+    "putCall": 1.399,
+    "marginOfSafety": -0.23554758975607604
+   }
+  },
+  "IBN": {
+   "name": "ICICI Bank Limited",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.02% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:45:37+00:00",
+    "price": 36.77,
+    "range80": [
+     34.46522944055916,
+     39.27275849320078
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.228,
+    "marginOfSafety": null
+   }
+  },
+  "ICE": {
+   "name": "Intercontinental Exchange, Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.63% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:49:38+00:00",
+    "price": 179.055,
+    "range80": [
+     167.2001890615183,
+     191.16464972595747
+    ],
+    "iv30": 0.22158703978300592,
+    "volGap": -0.04016423851463191,
+    "putCall": 0.437,
+    "marginOfSafety": -0.03571707309756622
+   }
+  },
+  "IDXX": {
+   "name": "IDEXX Laboratories, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 724.76,
+    "range80": [
+     670.5664434401566,
+     781.766630126828
+    ],
+    "iv30": 0.2649925722286892,
+    "volGap": -0.06483338531750216,
+    "putCall": 0.628,
+    "marginOfSafety": -0.6550669223165942
+   }
+  },
+  "ILMN": {
+   "name": "Illumina, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $35B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 232.47,
+    "range80": [
+     193.7112261353283,
+     273.19361921732724
+    ],
+    "iv30": 0.5758890718610572,
+    "volGap": 0.2317263582936997,
+    "putCall": 0.941,
+    "marginOfSafety": -0.9443850939685812
+   }
+  },
+  "INFY": {
+   "name": "Infosys Limited",
+   "sector": "Technology",
+   "why": "worth $49B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 12.1,
+    "range80": [
+     10.656929705022051,
+     13.535174886455597
+    ],
+    "iv30": 0.39484246023618746,
+    "volGap": 0.08737045390691844,
+    "putCall": 1.185,
+    "marginOfSafety": -0.39855236753496026
+   }
+  },
+  "INSM": {
+   "name": "Insmed Incorporated",
+   "sector": "Healthcare",
+   "why": "worth $37B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 170.07,
+    "range80": [
+     148.04387084386394,
+     192.30389590108823
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.037,
+    "marginOfSafety": null
+   }
+  },
+  "INTC": {
+   "name": "Intel Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.96% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:40:00+00:00",
+    "price": 56.46425,
+    "range80": [
+     45.484254452985994,
+     68.16956386960418
+    ],
+    "iv30": 0.6473738712802006,
+    "volGap": -0.18338418055761907,
+    "putCall": 0.891,
+    "marginOfSafety": null
+   }
+  },
+  "INTU": {
+   "name": "Intuit Inc.",
+   "sector": "Technology",
+   "why": "worth $73B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:11+00:00",
+    "price": 277.93,
+    "range80": [
+     242.83401556031956,
+     311.091881574722
+    ],
+    "iv30": 0.41059003220885487,
+    "volGap": 0.037525793131616636,
+    "putCall": 1.859,
+    "marginOfSafety": 0.37305543967613874
+   }
+  },
+  "IOT": {
+   "name": "Samsara Inc.",
+   "sector": "Technology",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 43.24,
+    "range80": [
+     36.77611298333741,
+     49.6926643017405
+    ],
+    "iv30": 0.48440781345467054,
+    "volGap": 0.004013009838140125,
+    "putCall": 0.9,
+    "marginOfSafety": null
+   }
+  },
+  "IQV": {
+   "name": "IQVIA Holdings Inc.",
+   "sector": "Healthcare",
+   "why": "worth $45B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 271.91,
+    "range80": [
+     245.45600624427325,
+     299.31859507694793
+    ],
+    "iv30": 0.3354469083159033,
+    "volGap": 0.026197402825556937,
+    "putCall": 1.455,
+    "marginOfSafety": -0.5846223154528332
+   }
+  },
+  "IR": {
+   "name": "Ingersoll Rand Inc.",
+   "sector": "Industrials",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 84.15,
+    "range80": [
+     76.10270000693495,
+     92.89828735605248
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.179,
+    "marginOfSafety": -0.8028306130119472
+   }
+  },
+  "IRM": {
+   "name": "Iron Mountain Incorporated",
+   "sector": "Real Estate",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 113.19,
+    "range80": [
+     102.6052175891708,
+     122.72577908471023
+    ],
+    "iv30": 0.29736906386299117,
+    "volGap": -0.07970115994652882,
+    "putCall": 6.475,
+    "marginOfSafety": null
+   }
+  },
+  "ISRG": {
+   "name": "Intuitive Surgical, Inc.",
+   "sector": "Healthcare",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:44:19+00:00",
+    "price": 430.51,
+    "range80": [
+     385.9763220678353,
+     478.1800466862418
+    ],
+    "iv30": 0.37157867564444014,
+    "volGap": 0.07893146616317592,
+    "putCall": 1.477,
+    "marginOfSafety": -0.5286690005547561
+   }
+  },
+  "IWM": {
+   "name": "iShares Russell 2000 ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VTWO, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 265.62,
+    "range80": [
+     253.25208465538532,
+     279.7280785650882
+    ],
+    "iv30": 0.16169886644366194,
+    "volGap": -0.238778333050512,
+    "putCall": 1.396,
+    "marginOfSafety": null
+   }
+  },
+  "JBL": {
+   "name": "Jabil Inc.",
+   "sector": "Technology",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:53+00:00",
+    "price": 298.595,
+    "range80": [
+     257.29564836955103,
+     339.6455795331483
+    ],
+    "iv30": 0.4383737757860664,
+    "volGap": -0.1707994481973668,
+    "putCall": 1.624,
+    "marginOfSafety": -0.3248669469003177
+   }
+  },
+  "JD": {
+   "name": "JD.com, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 26.85,
+    "range80": [
+     24.50597704263718,
+     29.324997483326122
+    ],
+    "iv30": 0.2965919609585895,
+    "volGap": -0.004658179773347815,
+    "putCall": 0.729,
+    "marginOfSafety": null
+   }
+  },
+  "KDP": {
+   "name": "Keurig Dr Pepper Inc.",
+   "sector": "Consumer Defensive",
+   "why": "worth $47B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 32.81,
+    "range80": [
+     30.006732166408124,
+     35.42558656548293
+    ],
+    "iv30": 0.2695152621251051,
+    "volGap": -0.025503819738664113,
+    "putCall": 0.907,
+    "marginOfSafety": -0.35235567382547095
+   }
+  },
+  "KEYS": {
+   "name": "Keysight Technologies, Inc.",
+   "sector": "Technology",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 314.9,
+    "range80": [
+     275.22510155386817,
+     355.63730694945644
+    ],
+    "iv30": 0.41044759996871977,
+    "volGap": -0.16135526379608445,
+    "putCall": 2.591,
+    "marginOfSafety": -0.618285752402541
+   }
+  },
+  "KHC": {
+   "name": "The Kraft Heinz Company",
+   "sector": "Consumer Defensive",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 23.65,
+    "range80": [
+     21.48815497270424,
+     25.42799718948292
+    ],
+    "iv30": 0.2526799985383686,
+    "volGap": -0.10123216788048073,
+    "putCall": 0.574,
+    "marginOfSafety": null
+   }
+  },
+  "KKR": {
+   "name": "KKR & Co. Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.91% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:52:17+00:00",
+    "price": 92.61,
+    "range80": [
+     82.95295656399064,
+     102.19227506434132
+    ],
+    "iv30": 0.33160045917323744,
+    "volGap": -0.12841676906686605,
+    "putCall": 1.66,
+    "marginOfSafety": -0.6453861150896179
+   }
+  },
+  "KLAC": {
+   "name": "KLA Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.09% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:43:01+00:00",
+    "price": 138.09,
+    "range80": [
+     113.31663448288121,
+     163.8817735242046
+    ],
+    "iv30": 0.5638022931978128,
+    "volGap": -0.20850616001487676,
+    "putCall": 0.944,
+    "marginOfSafety": -0.5702258507586317
+   }
+  },
+  "KMB": {
+   "name": "Kimberly-Clark Corporation",
+   "sector": "Consumer Defensive",
+   "why": "worth $62B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:34+00:00",
+    "price": 101.215,
+    "range80": [
+     94.57968224518133,
+     108.7722661791885
+    ],
+    "iv30": 0.22681931394862404,
+    "volGap": -0.049338204544085884,
+    "putCall": 0.775,
+    "marginOfSafety": -0.5616191527605054
+   }
+  },
+  "KMI": {
+   "name": "Kinder Morgan, Inc.",
+   "sector": "Energy",
+   "why": "worth $74B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:16+00:00",
+    "price": 33.345,
+    "range80": [
+     31.211840466930443,
+     35.634519317794705
+    ],
+    "iv30": 0.22349879483920024,
+    "volGap": -0.13127098371740764,
+    "putCall": 0.749,
+    "marginOfSafety": -0.5218865872900633
+   }
+  },
+  "KR": {
+   "name": "The Kroger Co.",
+   "sector": "Consumer Defensive",
+   "why": "worth $40B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 68.22,
+    "range80": [
+     62.95282456451597,
+     73.92829729034798
+    ],
+    "iv30": 0.2568414080468791,
+    "volGap": -0.07699676178705617,
+    "putCall": 0.71,
+    "marginOfSafety": -0.6509932773660355
+   }
+  },
+  "LH": {
+   "name": "Labcorp Holdings Inc.",
+   "sector": "Healthcare",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 379,
+    "range80": [
+     351.52366380114506,
+     407.4654242457964
+    ],
+    "iv30": 0.2382131411318139,
+    "volGap": 0.1779843048397014,
+    "putCall": 2.845,
+    "marginOfSafety": -0.8339998773869132
+   }
+  },
+  "LHX": {
+   "name": "L3Harris Technologies, Inc.",
+   "sector": "Industrials",
+   "why": "worth $51B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 274.875,
+    "range80": [
+     252.9971831658963,
+     295.34792871194776
+    ],
+    "iv30": 0.23649673010935404,
+    "volGap": -0.1101339747326815,
+    "putCall": 1.161,
+    "marginOfSafety": -0.40562502876111295
+   }
+  },
+  "LIN": {
+   "name": "Linde plc",
+   "sector": "Basic Materials",
+   "why": "its dividend yield peaked at 1.54% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 502.56,
+    "range80": [
+     476.7976144649081,
+     531.0540687727065
+    ],
+    "iv30": 0.19124437218037307,
+    "volGap": 0.032964662432884095,
+    "putCall": 0.739,
+    "marginOfSafety": -0.38239810359341864
+   }
+  },
+  "LITE": {
+   "name": "Lumentum Holdings Inc.",
+   "sector": "Technology",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 632.87,
+    "range80": [
+     493.2587098591598,
+     773.581642608136
+    ],
+    "iv30": 0.6612374446775204,
+    "volGap": -0.3369996412996361,
+    "putCall": 0.958,
+    "marginOfSafety": null
+   }
+  },
+  "LLY": {
+   "name": "Eli Lilly and Company",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.90% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:02:19+00:00",
+    "price": 1321.72,
+    "range80": [
+     1211.042325474433,
+     1444.241224541892
+    ],
+    "iv30": 0.2991708099559747,
+    "volGap": 0.03850013423388576,
+    "putCall": 1.114,
+    "marginOfSafety": -0.5277540225136349
+   }
+  },
+  "LNG": {
+   "name": "Cheniere Energy, Inc.",
+   "sector": "Energy",
+   "why": "worth $64B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:04+00:00",
+    "price": 311.1101,
+    "range80": [
+     286.2971888170785,
+     340.7632268021579
+    ],
+    "iv30": 0.27594966231169527,
+    "volGap": -0.0969294776162739,
+    "putCall": 0.559,
+    "marginOfSafety": 0.8402185077439215
+   }
+  },
+  "LRCX": {
+   "name": "Lam Research Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.51% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:41:45+00:00",
+    "price": 179.2,
+    "range80": [
+     145.4432276431359,
+     214.89543561744264
+    ],
+    "iv30": 0.5959080315959981,
+    "volGap": -0.21334288484113484,
+    "putCall": 1.399,
+    "marginOfSafety": -0.3572783056842699
+   }
+  },
+  "LSCC": {
+   "name": "Lattice Semiconductor Corporation",
+   "sector": "Technology",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 187.38,
+    "range80": [
+     146.6931877458764,
+     231.0103939678771
+    ],
+    "iv30": 0.7309037556500092,
+    "volGap": -0.09130986979154376,
+    "putCall": 2.178,
+    "marginOfSafety": -0.9820693761725022
+   }
+  },
+  "LYG": {
+   "name": "Lloyds Banking Group plc",
+   "sector": "Financial Services",
+   "why": "worth $67B, not above $75B.",
+   "last": null
+  },
+  "LYV": {
+   "name": "Live Nation Entertainment, Inc.",
+   "sector": "Communication Services",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 194.39,
+    "range80": [
+     179.27896070239822,
+     209.12885318414772
+    ],
+    "iv30": 0.25307803356324426,
+    "volGap": 0.03487367964697441,
+    "putCall": 0.961,
+    "marginOfSafety": null
+   }
+  },
+  "MA": {
+   "name": "Mastercard Incorporated",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.69% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 669.88,
+    "range80": [
+     628.0448842769767,
+     713.0109153508446
+    ],
+    "iv30": 0.21111816977766773,
+    "volGap": -0.025382055887810395,
+    "putCall": 0.959,
+    "marginOfSafety": -0.531064656682995
+   }
+  },
+  "MAR": {
+   "name": "Marriott International, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 1.19% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:48:43+00:00",
+    "price": 399.65,
+    "range80": [
+     372.2909071155425,
+     428.4004861002538
+    ],
+    "iv30": 0.23972616739957306,
+    "volGap": 0.05971091062118794,
+    "putCall": 0.469,
+    "marginOfSafety": -0.6845277946630282
+   }
+  },
+  "MCHP": {
+   "name": "Microchip Technology Incorporated",
+   "sector": "Technology",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 66.14,
+    "range80": [
+     55.86841574481447,
+     76.16730331125544
+    ],
+    "iv30": 0.4956516709356946,
+    "volGap": -0.17499371567110122,
+    "putCall": 0.845,
+    "marginOfSafety": -0.8795877550767852
+   }
+  },
+  "MCK": {
+   "name": "McKesson Corporation",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.47% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:47:00+00:00",
+    "price": 1079.51,
+    "range80": [
+     1005.3411362360989,
+     1153.8392687413457
+    ],
+    "iv30": 0.2505144102288356,
+    "volGap": -0.0030659367618101063,
+    "putCall": 0.648,
+    "marginOfSafety": -0.4542105769396034
+   }
+  },
+  "MCO": {
+   "name": "Moody's Corporation",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.92% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:52:43+00:00",
+    "price": 481.72,
+    "range80": [
+     446.2747580925201,
+     519.4176533602325
+    ],
+    "iv30": 0.2536184868489209,
+    "volGap": -0.12474556802928283,
+    "putCall": 0.329,
+    "marginOfSafety": -0.3449477307323098
+   }
+  },
+  "MDLN": {
+   "name": "Medline Inc.",
+   "sector": "Healthcare",
+   "why": "worth $54B, not above $75B.",
+   "last": null
+  },
+  "MELI": {
+   "name": "MercadoLibre, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:54:28+00:00",
+    "price": 1509.02,
+    "range80": [
+     1359.9160925615984,
+     1672.0553979918354
+    ],
+    "iv30": 0.3375272040992821,
+    "volGap": -0.04309340088885927,
+    "putCall": 0.846,
+    "marginOfSafety": -0.34847489046923286
+   }
+  },
+  "MET": {
+   "name": "MetLife, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $57B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 90.36,
+    "range80": [
+     83.54850651226171,
+     97.3288529707982
+    ],
+    "iv30": 0.2522541337420236,
+    "volGap": -0.16330266269862692,
+    "putCall": 2.302,
+    "marginOfSafety": -0.5901855648197183
+   }
+  },
+  "META": {
+   "name": "Meta Platforms, Inc.",
+   "sector": "Communication Services",
+   "why": "its dividend yield peaked at 0.42% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 732.04,
+    "range80": [
+     654.2852270189442,
+     814.2979809289061
+    ],
+    "iv30": 0.35347344557333815,
+    "volGap": -0.14992762066856902,
+    "putCall": 0.48,
+    "marginOfSafety": -0.03660153096551899
+   }
+  },
+  "MFC": {
+   "name": "Manulife Financial Corporation",
+   "sector": "Financial Services",
+   "why": "worth $66B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:37+00:00",
+    "price": 40.275,
+    "range80": [
+     38.009928357878216,
+     42.78836248422688
+    ],
+    "iv30": 0.21812012629635968,
+    "volGap": 0.02261322254459075,
+    "putCall": 0.494,
+    "marginOfSafety": null
+   }
+  },
+  "MLM": {
+   "name": "Martin Marietta Materials, Inc.",
+   "sector": "Basic Materials",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 549.51,
+    "range80": [
+     503.4100741809016,
+     598.8422471827374
+    ],
+    "iv30": 0.2887850212127762,
+    "volGap": -0.022810283574953183,
+    "putCall": 0.602,
+    "marginOfSafety": -0.5337203958111268
+   }
+  },
+  "MNST": {
+   "name": "Monster Beverage Corporation",
+   "sector": "Consumer Defensive",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:52:09+00:00",
+    "price": 44.53,
+    "range80": [
+     41.358115758165795,
+     47.98339779297062
+    ],
+    "iv30": 0.2511700480075363,
+    "volGap": 0.042175981582363464,
+    "putCall": 0.857,
+    "marginOfSafety": -0.5444308350711295
+   }
+  },
+  "MPLX": {
+   "name": "MPLX LP",
+   "sector": "Energy",
+   "why": "worth $59B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:25+00:00",
+    "price": 58.44,
+    "range80": [
+     54.91012152575044,
+     61.5707526772483
+    ],
+    "iv30": 0.18560874622239945,
+    "volGap": -0.003067196310400533,
+    "putCall": 0.579,
+    "marginOfSafety": -0.08436997980495198
+   }
+  },
+  "MPWR": {
+   "name": "Monolithic Power Systems, Inc.",
+   "sector": "Technology",
+   "why": "worth $69B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:37+00:00",
+    "price": 1422.41,
+    "range80": [
+     1139.645687357183,
+     1690.7909567058832
+    ],
+    "iv30": 0.5885145606056075,
+    "volGap": -0.26668691315524196,
+    "putCall": 0.681,
+    "marginOfSafety": -0.8044808203295832
+   }
+  },
+  "MRNA": {
+   "name": "Moderna, Inc.",
+   "sector": "Healthcare",
+   "why": "1 of its last 8 reported quarters made a profit; the screen needs 4.",
+   "last": {
+    "asOf": "2026-12-22T20:49:39+00:00",
+    "price": 248.075,
+    "range80": [
+     188.81115650894992,
+     313.4614292175074
+    ],
+    "iv30": 0.8234233430465818,
+    "volGap": -0.23092444103850518,
+    "putCall": 1.323,
+    "marginOfSafety": null
+   }
+  },
+  "MRVL": {
+   "name": "Marvell Technology, Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.49% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:44:43+00:00",
+    "price": 160.05,
+    "range80": [
+     127.31586040545238,
+     195.22884905200365
+    ],
+    "iv30": 0.6326066452612591,
+    "volGap": -0.29486726640884653,
+    "putCall": 1.111,
+    "marginOfSafety": -0.9409330317099064
+   }
+  },
+  "MSCI": {
+   "name": "MSCI Inc.",
+   "sector": "Financial Services",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 642.415,
+    "range80": [
+     594.7901192435182,
+     687.2645941297227
+    ],
+    "iv30": 0.24687349572721445,
+    "volGap": -0.07977601704137027,
+    "putCall": 1.929,
+    "marginOfSafety": -0.5758692827572429
+   }
+  },
+  "MSFT": {
+   "name": "Microsoft Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.01% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 458.91,
+    "range80": [
+     417.3432003539673,
+     503.3167284582356
+    ],
+    "iv30": 0.3005813315252301,
+    "volGap": -0.05239932746102127,
+    "putCall": 0.734,
+    "marginOfSafety": -0.1591668420805895
+   }
+  },
+  "MSI": {
+   "name": "Motorola Solutions, Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.23% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:51:02+00:00",
+    "price": 566.485,
+    "range80": [
+     534.2126676165823,
+     599.9648006805097
+    ],
+    "iv30": 0.21125043869904403,
+    "volGap": 0.012328312765783167,
+    "putCall": 2.596,
+    "marginOfSafety": -0.6177256557447811
+   }
+  },
+  "MSTR": {
+   "name": "Strategy Inc",
+   "sector": "Technology",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 61.51,
+    "range80": [
+     45.094664834572285,
+     79.17786937339503
+    ],
+    "iv30": 0.9407644978971947,
+    "volGap": 0.06636841858063414,
+    "putCall": 1.156,
+    "marginOfSafety": null
+   }
+  },
+  "MT": {
+   "name": "ArcelorMittal S.A.",
+   "sector": "Basic Materials",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 60.69,
+    "range80": [
+     53.92027644811969,
+     67.76864232656968
+    ],
+    "iv30": 0.3839617693470757,
+    "volGap": -0.14438992717864652,
+    "putCall": 1.117,
+    "marginOfSafety": -0.812047039189435
+   }
+  },
+  "MTB": {
+   "name": "M&T Bank Corporation",
+   "sector": "Financial Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 189.2,
+    "range80": [
+     177.9447584216143,
+     204.63104580682997
+    ],
+    "iv30": 0.2669174295071865,
+    "volGap": 0.24536387859555275,
+    "putCall": 1.162,
+    "marginOfSafety": 0.5088107635468158
+   }
+  },
+  "MU": {
+   "name": "Micron Technology, Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.71% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:39:21+00:00",
+    "price": 770.4636,
+    "range80": [
+     619.5330068822134,
+     925.6079847927299
+    ],
+    "iv30": 0.571514288703193,
+    "volGap": -0.3635662194855508,
+    "putCall": 0.458,
+    "marginOfSafety": -0.11244824750158611
+   }
+  },
+  "NBIS": {
+   "name": "Nebius Group N.V.",
+   "sector": "Communication Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 93.03,
+    "range80": [
+     67.03927417333045,
+     121.93745783634792
+    ],
+    "iv30": 0.9125268233560776,
+    "volGap": -0.2189872108063987,
+    "putCall": 0.854,
+    "marginOfSafety": null
+   }
+  },
+  "NDAQ": {
+   "name": "Nasdaq, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $63B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:27+00:00",
+    "price": 113.75,
+    "range80": [
+     105.42143466632885,
+     121.66682173736814
+    ],
+    "iv30": 0.23667713238789778,
+    "volGap": -0.08842147131029354,
+    "putCall": 1.43,
+    "marginOfSafety": -0.622070594522271
+   }
+  },
+  "NET": {
+   "name": "Cloudflare, Inc.",
+   "sector": "Technology",
+   "why": "3 of its last 8 reported quarters made a profit; the screen needs 4.",
+   "last": {
+    "asOf": "2026-12-22T20:45:15+00:00",
+    "price": 387.35,
+    "range80": [
+     317.1559080804011,
+     462.0843153647418
+    ],
+    "iv30": 0.5798339900003577,
+    "volGap": -0.21826640558871313,
+    "putCall": 0.831,
+    "marginOfSafety": null
+   }
+  },
+  "NFLX": {
+   "name": "Netflix, Inc.",
+   "sector": "Communication Services",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 63.2,
+    "range80": [
+     57.08541483594864,
+     69.73206947366594
+    ],
+    "iv30": 0.4908577363064962,
+    "volGap": 0.055064779264503594,
+    "putCall": 0.552,
+    "marginOfSafety": 0.19578855782682547
+   }
+  },
+  "NKE": {
+   "name": "NIKE, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $48B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 32.62,
+    "range80": [
+     29.313705198094222,
+     36.070686044675575
+    ],
+    "iv30": 0.3396840355309811,
+    "volGap": 0.007086548710783402,
+    "putCall": 1.29,
+    "marginOfSafety": -0.5762401398920427
+   }
+  },
+  "NMR": {
+   "name": "Nomura Holdings, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $26B, not above $75B.",
+   "last": null
+  },
+  "NOK": {
+   "name": "Nokia Oyj",
+   "sector": "Technology",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 8.155,
+    "range80": [
+     6.956376455794035,
+     9.38111026303861
+    ],
+    "iv30": 0.4767438075199013,
+    "volGap": -0.1844823391806315,
+    "putCall": 1.324,
+    "marginOfSafety": null
+   }
+  },
+  "NOW": {
+   "name": "ServiceNow, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:53:24+00:00",
+    "price": 78.65,
+    "range80": [
+     67.16276798973072,
+     89.82765009454404
+    ],
+    "iv30": 0.4826963792047505,
+    "volGap": -0.02713383699847627,
+    "putCall": 0.757,
+    "marginOfSafety": -0.4690929876423139
+   }
+  },
+  "NSC": {
+   "name": "Norfolk Southern Corporation",
+   "sector": "Industrials",
+   "why": "worth $73B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:30+00:00",
+    "price": 324.21,
+    "range80": [
+     300.41918261990605,
+     348.41562596699134
+    ],
+    "iv30": 0.27043371329640276,
+    "volGap": 0.23596738307812237,
+    "putCall": 3.175,
+    "marginOfSafety": -0.7820857621734386
+   }
+  },
+  "NTAP": {
+   "name": "NetApp, Inc.",
+   "sector": "Technology",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 200.26,
+    "range80": [
+     170.7594316049591,
+     229.78718081874035
+    ],
+    "iv30": 0.4756622252572182,
+    "volGap": -0.11383603853912283,
+    "putCall": 1.002,
+    "marginOfSafety": -0.7155113337343344
+   }
+  },
+  "NTES": {
+   "name": "NetEase, Inc.",
+   "sector": "Communication Services",
+   "why": "worth $70B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:17+00:00",
+    "price": 108.52,
+    "range80": [
+     97.4079192784249,
+     119.26752392490252
+    ],
+    "iv30": 0.3549828017054356,
+    "volGap": 0.12775639692741025,
+    "putCall": 0.869,
+    "marginOfSafety": null
+   }
+  },
+  "NTR": {
+   "name": "Nutrien Ltd.",
+   "sector": "Basic Materials",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 66.99,
+    "range80": [
+     61.014907130325966,
+     72.50460383285855
+    ],
+    "iv30": 0.26647803278376253,
+    "volGap": -0.08959061297033277,
+    "putCall": 0.481,
+    "marginOfSafety": -0.654956608013934
+   }
+  },
+  "NTRA": {
+   "name": "Natera, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 315.39,
+    "range80": [
+     262.83365001763076,
+     374.234397460079
+    ],
+    "iv30": 0.5711853640216998,
+    "volGap": 0.101061163830241,
+    "putCall": 0.815,
+    "marginOfSafety": null
+   }
+  },
+  "NTRS": {
+   "name": "Northern Trust Corporation",
+   "sector": "Financial Services",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 154.72,
+    "range80": [
+     140.4361695734227,
+     167.3457308895695
+    ],
+    "iv30": 0.2878373821029184,
+    "volGap": 0.09302906791326904,
+    "putCall": 0.634,
+    "marginOfSafety": 0.02797973066938786
+   }
+  },
+  "NU": {
+   "name": "Nu Holdings Ltd.",
+   "sector": "Financial Services",
+   "why": "worth $63B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:21+00:00",
+    "price": 13.115,
+    "range80": [
+     11.526902419371899,
+     14.645631599726588
+    ],
+    "iv30": 0.3647245056291765,
+    "volGap": -0.2592097636323417,
+    "putCall": 0.242,
+    "marginOfSafety": -0.5479123195985908
+   }
+  },
+  "NUE": {
+   "name": "Nucor Corporation",
+   "sector": "Basic Materials",
+   "why": "worth $61B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:18+00:00",
+    "price": 269.35,
+    "range80": [
+     239.79593705238014,
+     298.12243069602926
+    ],
+    "iv30": 0.36508169503420035,
+    "volGap": -0.03943878954028357,
+    "putCall": 0.238,
+    "marginOfSafety": -0.6896929191682295
+   }
+  },
+  "NVDA": {
+   "name": "NVIDIA Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.64% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 134.93,
+    "range80": [
+     113.166816022677,
+     158.49789269103178
+    ],
+    "iv30": 0.49912178953022757,
+    "volGap": -0.28654002028589554,
+    "putCall": 0.691,
+    "marginOfSafety": 0.28658614373857905
+   }
+  },
+  "NWG": {
+   "name": "NatWest Group plc",
+   "sector": "Financial Services",
+   "why": "worth $60B, not above $75B.",
+   "last": null
+  },
+  "NXPI": {
+   "name": "NXP Semiconductors N.V.",
+   "sector": "Technology",
+   "why": "worth $67B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:39+00:00",
+    "price": 265.25,
+    "range80": [
+     227.0121211477194,
+     300.0282046296767
+    ],
+    "iv30": 0.44119041510693924,
+    "volGap": -0.1863839772179139,
+    "putCall": 0.816,
+    "marginOfSafety": -0.7399809428865176
+   }
+  },
+  "O": {
+   "name": "Realty Income Corporation",
+   "sector": "Real Estate",
+   "why": "worth $56B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 58.905,
+    "range80": [
+     55.84153761285724,
+     61.82672382339885
+    ],
+    "iv30": 0.17071424034391683,
+    "volGap": 0.058951892931110805,
+    "putCall": 0.374,
+    "marginOfSafety": null
+   }
+  },
+  "ODFL": {
+   "name": "Old Dominion Freight Line, Inc.",
+   "sector": "Industrials",
+   "why": "worth $35B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 169.64,
+    "range80": [
+     152.32951313884664,
+     186.6096972389315
+    ],
+    "iv30": 0.36176325763776274,
+    "volGap": 0.07037892296893467,
+    "putCall": 0.341,
+    "marginOfSafety": -0.8003535737940057
+   }
+  },
+  "OKE": {
+   "name": "ONEOK, Inc.",
+   "sector": "Energy",
+   "why": "worth $58B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:42+00:00",
+    "price": 92.4,
+    "range80": [
+     85.14136680248983,
+     99.91855180290179
+    ],
+    "iv30": 0.25234662696914884,
+    "volGap": -0.10475406062907422,
+    "putCall": 0.094,
+    "marginOfSafety": -0.02500315282540566
+   }
+  },
+  "OKTA": {
+   "name": "Okta, Inc.",
+   "sector": "Technology",
+   "why": "worth $40B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 225.95,
+    "range80": [
+     183.41626975295068,
+     269.18809502441377
+    ],
+    "iv30": 0.6101158289559199,
+    "volGap": -0.05674728683617536,
+    "putCall": 1.544,
+    "marginOfSafety": -0.9568483081599791
+   }
+  },
+  "ON": {
+   "name": "ON Semiconductor Corporation",
+   "sector": "Technology",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 68.06,
+    "range80": [
+     56.6621859707591,
+     79.58949436983035
+    ],
+    "iv30": 0.5647079464126938,
+    "volGap": -0.19809276696625877,
+    "putCall": 0.715,
+    "marginOfSafety": -0.7898903761492934
+   }
+  },
+  "ORLY": {
+   "name": "O'Reilly Automotive, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $71B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:56+00:00",
+    "price": 88.2399,
+    "range80": [
+     81.72076545959875,
+     94.76527836033277
+    ],
+    "iv30": 0.25272805040495505,
+    "volGap": 0.0057423186609451005,
+    "putCall": 0.704,
+    "marginOfSafety": -0.538104645543141
+   }
+  },
+  "OTIS": {
+   "name": "Otis Worldwide Corporation",
+   "sector": "Industrials",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:03+00:00",
+    "price": 70.71,
+    "range80": [
+     65.14861804142991,
+     76.06102288487298
+    ],
+    "iv30": 0.26673616268032807,
+    "volGap": 0.09257713823814706,
+    "putCall": 0.23,
+    "marginOfSafety": -0.43423804861861104
+   }
+  },
+  "OXY": {
+   "name": "Occidental Petroleum Corporation",
+   "sector": "Energy",
+   "why": "worth $52B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 52.38,
+    "range80": [
+     47.981175156423035,
+     57.241661540307966
+    ],
+    "iv30": 0.27686149894751577,
+    "volGap": -0.1658160437889411,
+    "putCall": 0.339,
+    "marginOfSafety": -0.5711883438336831
+   }
+  },
+  "P": {
+   "name": "Everpure, Inc.",
+   "sector": "Technology",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 136.5,
+    "range80": [
+     108.38462254964476,
+     163.6168114223455
+    ],
+    "iv30": 0.6923660459841414,
+    "volGap": -0.133301819449006,
+    "putCall": 0.638,
+    "marginOfSafety": -0.869930767951064
+   }
+  },
+  "PANW": {
+   "name": "Palo Alto Networks, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:39:53+00:00",
+    "price": 492.19,
+    "range80": [
+     416.6250129263275,
+     572.3811414545416
+    ],
+    "iv30": 0.5194070941082124,
+    "volGap": -0.07616122734048747,
+    "putCall": 0.841,
+    "marginOfSafety": -0.9845143950029995
+   }
+  },
+  "PAYX": {
+   "name": "Paychex, Inc.",
+   "sector": "Technology",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 109.5,
+    "range80": [
+     99.63498475801019,
+     119.5454320675639
+    ],
+    "iv30": 0.29390518769445934,
+    "volGap": -0.1629112681341387,
+    "putCall": 0.999,
+    "marginOfSafety": -0.5801445765519786
+   }
+  },
+  "PBA": {
+   "name": "Pembina Pipeline Corporation",
+   "sector": "Energy",
+   "why": "worth $30B, not above $75B.",
+   "last": null
+  },
+  "PCAR": {
+   "name": "PACCAR Inc",
+   "sector": "Industrials",
+   "why": "worth $55B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 105.13,
+    "range80": [
+     71.88137368602422,
+     140.60381437643304
+    ],
+    "iv30": 1.3115294508432085,
+    "volGap": 4.445326108605585,
+    "putCall": 0.659,
+    "marginOfSafety": -0.6361221544599562
+   }
+  },
+  "PCG": {
+   "name": "PG&E Corporation",
+   "sector": "Utilities",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 14.725,
+    "range80": [
+     13.365543976583517,
+     16.14240370531848
+    ],
+    "iv30": 0.31220963555894404,
+    "volGap": -0.022752060047673273,
+    "putCall": 0.503,
+    "marginOfSafety": 0.26167806221748147
+   }
+  },
+  "PDD": {
+   "name": "PDD Holdings Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:46:40+00:00",
+    "price": 89.15,
+    "range80": [
+     81.43149511927518,
+     97.56709699892075
+    ],
+    "iv30": 0.2985827457711667,
+    "volGap": -0.15837250996432384,
+    "putCall": 0.739,
+    "marginOfSafety": null
+   }
+  },
+  "PEG": {
+   "name": "Public Service Enterprise Group Incorporated",
+   "sector": "Utilities",
+   "why": "worth $37B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 74.26,
+    "range80": [
+     70.31613908529343,
+     78.34877486911897
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.089,
+    "marginOfSafety": 0.3782641247686398
+   }
+  },
+  "PH": {
+   "name": "Parker-Hannifin Corporation",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.26% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:46:38+00:00",
+    "price": 941.355,
+    "range80": [
+     866.1611200557346,
+     1018.3105728505944
+    ],
+    "iv30": 0.27299303273474923,
+    "volGap": -0.0934738354814868,
+    "putCall": 0.839,
+    "marginOfSafety": -0.3681134945989395
+   }
+  },
+  "PHG": {
+   "name": "Koninklijke Philips N.V.",
+   "sector": "Healthcare",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 28.78,
+    "range80": [
+     26.879094088204408,
+     30.696166244642523
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.782,
+    "marginOfSafety": null
+   }
+  },
+  "PLTR": {
+   "name": "Palantir Technologies Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:39:46+00:00",
+    "price": 205.31,
+    "range80": [
+     175.73028371498174,
+     233.51935586213085
+    ],
+    "iv30": 0.44221934129903767,
+    "volGap": -0.20362400996114338,
+    "putCall": 0.639,
+    "marginOfSafety": -0.9561200938571203
+   }
+  },
+  "PPG": {
+   "name": "PPG Industries, Inc.",
+   "sector": "Basic Materials",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 115.62,
+    "range80": [
+     106.87781135772593,
+     126.43077161883848
+    ],
+    "iv30": 0.2828024807475568,
+    "volGap": -0.02569923489268766,
+    "putCall": 0.425,
+    "marginOfSafety": 0.038019387518569925
+   }
+  },
+  "PPL": {
+   "name": "PPL Corporation",
+   "sector": "Utilities",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 33.03,
+    "range80": [
+     31.30003019859856,
+     34.831004210729965
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.982,
+    "marginOfSafety": -0.18637256855020445
+   }
+  },
+  "PRU": {
+   "name": "Prudential Financial, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $37B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 109.235,
+    "range80": [
+     100.33774313602038,
+     117.76490635110197
+    ],
+    "iv30": 0.2648501364779061,
+    "volGap": -0.01821699840172919,
+    "putCall": 0.363,
+    "marginOfSafety": -0.13802465120989293
+   }
+  },
+  "PSA": {
+   "name": "Public Storage",
+   "sector": "Real Estate",
+   "why": "worth $60B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:13+00:00",
+    "price": 322.95,
+    "range80": [
+     300.44876258366156,
+     342.3845863270033
+    ],
+    "iv30": 0.22041278357404562,
+    "volGap": 0.06500161765930645,
+    "putCall": 1.41,
+    "marginOfSafety": null
+   }
+  },
+  "PUK": {
+   "name": "Prudential plc",
+   "sector": "Financial Services",
+   "why": "worth $29B, not above $75B.",
+   "last": null
+  },
+  "PWR": {
+   "name": "Quanta Services, Inc.",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 0.16% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:50:00+00:00",
+    "price": 656.64,
+    "range80": [
+     566.305958284819,
+     747.2265184189514
+    ],
+    "iv30": 0.43718060977559536,
+    "volGap": -0.23454346196399656,
+    "putCall": 0.894,
+    "marginOfSafety": -0.663792460765979
+   }
+  },
+  "PYPL": {
+   "name": "PayPal Holdings, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 55.615,
+    "range80": [
+     50.78577723777479,
+     60.2339373876182
+    ],
+    "iv30": 0.2764445243227086,
+    "volGap": -0.18762006096408168,
+    "putCall": 0.879,
+    "marginOfSafety": 1.4458062114429255
+   }
+  },
+  "QQQ": {
+   "name": "Invesco QQQ Trust",
+   "sector": "Fund",
+   "why": "it was replaced by VUG, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 669.19,
+    "range80": [
+     626.5008890176886,
+     714.4352392094775
+    ],
+    "iv30": 0.20014312886900076,
+    "volGap": -0.3158658753335266,
+    "putCall": 1.608,
+    "marginOfSafety": null
+   }
+  },
+  "QSR": {
+   "name": "Restaurant Brands International Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 78.4139,
+    "range80": [
+     72.76523714228152,
+     84.5009174207527
+    ],
+    "iv30": 0.2509284015775463,
+    "volGap": 0.11348963694710235,
+    "putCall": 0.316,
+    "marginOfSafety": -0.6966290560322181
+   }
+  },
+  "RBLX": {
+   "name": "Roblox Corporation",
+   "sector": "Communication Services",
+   "why": "worth $54B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 75.41,
+    "range80": [
+     63.025838397966375,
+     88.69416072943206
+    ],
+    "iv30": 0.543023333893099,
+    "volGap": -0.1228877079589159,
+    "putCall": 0.684,
+    "marginOfSafety": null
+   }
+  },
+  "RBRK": {
+   "name": "Rubrik, Inc.",
+   "sector": "Technology",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 140.335,
+    "range80": [
+     112.72486982561051,
+     169.98631523395946
+    ],
+    "iv30": 0.6401061695314789,
+    "volGap": -0.173894087881594,
+    "putCall": 1.544,
+    "marginOfSafety": null
+   }
+  },
+  "REGN": {
+   "name": "Regeneron Pharmaceuticals, Inc.",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.61% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:48:38+00:00",
+    "price": 1031.11,
+    "range80": [
+     939.3839695047258,
+     1133.0281219225142
+    ],
+    "iv30": 0.30669409904449235,
+    "volGap": 0.1427726241572076,
+    "putCall": 1.754,
+    "marginOfSafety": -0.6663456773346192
+   }
+  },
+  "RELX": {
+   "name": "RELX PLC",
+   "sector": "Industrials",
+   "why": "worth $74B, not above $75B.",
+   "last": null
+  },
+  "RJF": {
+   "name": "Raymond James Financial, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 153.14,
+    "range80": [
+     141.5448488877709,
+     164.54684596984336
+    ],
+    "iv30": 0.26274202516617,
+    "volGap": 0.07806813170631588,
+    "putCall": 1.116,
+    "marginOfSafety": 0.2300710814610678
+   }
+  },
+  "RKLB": {
+   "name": "Rocket Lab Corporation",
+   "sector": "Industrials",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 56.24,
+    "range80": [
+     44.20768325518922,
+     69.85152425854538
+    ],
+    "iv30": 0.709622305099938,
+    "volGap": -0.17644673104034125,
+    "putCall": 0.943,
+    "marginOfSafety": null
+   }
+  },
+  "RKT": {
+   "name": "Rocket Companies, Inc.",
+   "sector": "Financial Services",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 15.6701,
+    "range80": [
+     13.62481191064971,
+     17.858945743637086
+    ],
+    "iv30": 0.4300227890111425,
+    "volGap": -0.19954119870892917,
+    "putCall": 0.664,
+    "marginOfSafety": null
+   }
+  },
+  "RMD": {
+   "name": "ResMed Inc.",
+   "sector": "Healthcare",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 238.99,
+    "range80": [
+     216.89404675885655,
+     262.0985838381725
+    ],
+    "iv30": 0.32446488381710786,
+    "volGap": 0.24146263784074318,
+    "putCall": 0.931,
+    "marginOfSafety": -0.1408800235975134
+   }
+  },
+  "ROIV": {
+   "name": "Roivant Sciences Ltd.",
+   "sector": "Healthcare",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 42.29,
+    "range80": [
+     37.63940263351842,
+     47.36877514698724
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.905,
+    "marginOfSafety": null
+   }
+  },
+  "ROK": {
+   "name": "Rockwell Automation, Inc.",
+   "sector": "Industrials",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 397.38,
+    "range80": [
+     361.4400120319983,
+     432.4875071147667
+    ],
+    "iv30": 0.29563990761327774,
+    "volGap": -0.11066265438260692,
+    "putCall": 0.847,
+    "marginOfSafety": -0.7946144982019303
+   }
+  },
+  "ROP": {
+   "name": "Roper Technologies, Inc.",
+   "sector": "Technology",
+   "why": "worth $45B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 452.82,
+    "range80": [
+     422.6969670893226,
+     488.42964170821125
+    ],
+    "iv30": 0.26070732780914474,
+    "volGap": -0.03941643534968997,
+    "putCall": 0.644,
+    "marginOfSafety": -0.7314897463342245
+   }
+  },
+  "ROST": {
+   "name": "Ross Stores, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $62B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:39+00:00",
+    "price": 194.57,
+    "range80": [
+     178.61490938361598,
+     211.67159548489104
+    ],
+    "iv30": 0.2772061336879278,
+    "volGap": 0.0015997596865113817,
+    "putCall": 0.962,
+    "marginOfSafety": -0.3599971686925597
+   }
+  },
+  "RPRX": {
+   "name": "Royalty Pharma plc",
+   "sector": "Healthcare",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 66.99,
+    "range80": [
+     62.96540886935749,
+     71.3167695512926
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.692,
+    "marginOfSafety": -0.24206642866111983
+   }
+  },
+  "RSG": {
+   "name": "Republic Services, Inc.",
+   "sector": "Industrials",
+   "why": "worth $75B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:13+00:00",
+    "price": 245.16,
+    "range80": [
+     231.17906752616716,
+     260.67940758316894
+    ],
+    "iv30": 0.20270819073808455,
+    "volGap": 0.1418410583298777,
+    "putCall": 0.199,
+    "marginOfSafety": -0.5577657705832756
+   }
+  },
+  "RVMD": {
+   "name": "Revolution Medicines, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 175.41,
+    "range80": [
+     148.63338059872171,
+     202.48809101119232
+    ],
+    "iv30": 0.4957516505157491,
+    "volGap": -0.09198043687887958,
+    "putCall": 0.654,
+    "marginOfSafety": null
+   }
+  },
+  "RYAAY": {
+   "name": "Ryanair Holdings plc",
+   "sector": "Industrials",
+   "why": "worth $30B, not above $75B.",
+   "last": null
+  },
+  "SCHW": {
+   "name": "The Charles Schwab Corporation",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.48% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:43:46+00:00",
+    "price": 94.67,
+    "range80": [
+     87.92975955956436,
+     101.63924137639917
+    ],
+    "iv30": 0.30110836500230864,
+    "volGap": -0.02785735832450198,
+    "putCall": 0.605,
+    "marginOfSafety": -0.34129714736012096
+   }
+  },
+  "SE": {
+   "name": "Sea Limited",
+   "sector": "Consumer Cyclical",
+   "why": "worth $47B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 76.17,
+    "range80": [
+     66.39951023593139,
+     86.2933519635273
+    ],
+    "iv30": 0.43918782107163107,
+    "volGap": -0.023604694797008996,
+    "putCall": 1.488,
+    "marginOfSafety": -0.7359901228737206
+   }
+  },
+  "SHOP": {
+   "name": "Shopify Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:41:39+00:00",
+    "price": 174.51,
+    "range80": [
+     148.15815490555966,
+     202.24753677699405
+    ],
+    "iv30": 0.49962523121327657,
+    "volGap": -0.11175326317637901,
+    "putCall": 2.806,
+    "marginOfSafety": -0.9294056821562051
+   }
+  },
+  "SHW": {
+   "name": "The Sherwin-Williams Company",
+   "sector": "Basic Materials",
+   "why": "its dividend yield peaked at 1.08% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 341.12,
+    "range80": [
+     312.95863571784054,
+     369.23080243612765
+    ],
+    "iv30": 0.26371614549466355,
+    "volGap": -0.08244327758223546,
+    "putCall": 0.593,
+    "marginOfSafety": -0.5865785163056364
+   }
+  },
+  "SKHY": {
+   "name": "SK hynix Inc.",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.18% in the past two years, below 2%.",
+   "last": null
+  },
+  "SKYD": {
+   "name": "Skydance Corporation",
+   "sector": "Communication Services",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 8.64,
+    "range80": [
+     7.22614886532203,
+     10.062850118139444
+    ],
+    "iv30": 0.5328985435434307,
+    "volGap": -0.13330861018051177,
+    "putCall": 0.666,
+    "marginOfSafety": null
+   }
+  },
+  "SLB": {
+   "name": "SLB N.V.",
+   "sector": "Energy",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:51+00:00",
+    "price": 46.29,
+    "range80": [
+     41.81218282683067,
+     50.93374660495733
+    ],
+    "iv30": 0.3281154180288188,
+    "volGap": -0.13414382443201922,
+    "putCall": 0.609,
+    "marginOfSafety": -0.6693467463463236
+   }
+  },
+  "SLF": {
+   "name": "Sun Life Financial Inc.",
+   "sector": "Financial Services",
+   "why": "worth $38B, not above $75B.",
+   "last": null
+  },
+  "SN": {
+   "name": "SharkNinja, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $33B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 235.79,
+    "range80": [
+     203.91353974412561,
+     268.0955199419449
+    ],
+    "iv30": 0.47686964462263387,
+    "volGap": 0.07840174685897039,
+    "putCall": 4.014,
+    "marginOfSafety": -0.45956951511303357
+   }
+  },
+  "SNDK": {
+   "name": "Sandisk Corporation",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:50:19+00:00",
+    "price": 86.355,
+    "range80": [
+     63.72881367614641,
+     110.3623919515784
+    ],
+    "iv30": 0.8331253527250269,
+    "volGap": -0.26140552682152574,
+    "putCall": 0.685,
+    "marginOfSafety": 0.032683783048777615
+   }
+  },
+  "SNOW": {
+   "name": "Snowflake Inc.",
+   "sector": "Technology",
+   "why": "3 of its last 8 reported quarters made a profit; the screen needs 4.",
+   "last": {
+    "asOf": "2026-12-22T20:48:54+00:00",
+    "price": 293.58,
+    "range80": [
+     250.79084151465486,
+     337.99322182125
+    ],
+    "iv30": 0.47886661366283034,
+    "volGap": -0.08994915568989947,
+    "putCall": 0.788,
+    "marginOfSafety": null
+   }
+  },
+  "SNPS": {
+   "name": "Synopsys, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:53:39+00:00",
+    "price": 421.18,
+    "range80": [
+     366.58373500449807,
+     484.1936993931073
+    ],
+    "iv30": 0.4342736442629208,
+    "volGap": -0.21900714625519646,
+    "putCall": 1.188,
+    "marginOfSafety": -0.9040026777969647
+   }
+  },
+  "SONY": {
+   "name": "Sony Group Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.81% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:44:04+00:00",
+    "price": 26.35,
+    "range80": [
+     24.160152129228578,
+     28.53463084129005
+    ],
+    "iv30": 0.23809512525320592,
+    "volGap": -0.12044178933668814,
+    "putCall": 0.982,
+    "marginOfSafety": null
+   }
+  },
+  "SPCX": {
+   "name": "Space Exploration Technologies Corp.",
+   "sector": "Industrials",
+   "why": "1 of its last 5 reported quarters made a profit; the screen needs 4.",
+   "last": null
+  },
+  "SPGI": {
+   "name": "S&P Global Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.98% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:45:29+00:00",
+    "price": 465.71,
+    "range80": [
+     431.8082994686976,
+     500.23591175040815
+    ],
+    "iv30": 0.22882009451506383,
+    "volGap": -0.1865707745320646,
+    "putCall": 0.899,
+    "marginOfSafety": -0.5219743660534748
+   }
+  },
+  "SPOT": {
+   "name": "Spotify Technology S.A.",
+   "sector": "Communication Services",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:46:25+00:00",
+    "price": 618.72,
+    "range80": [
+     559.5570086767021,
+     683.9954888152481
+    ],
+    "iv30": 0.3251940581045646,
+    "volGap": -0.15482279548174716,
+    "putCall": 1.034,
+    "marginOfSafety": null
+   }
+  },
+  "SPY": {
+   "name": "State Street SPDR S&P 500 ETF Trust",
+   "sector": "Fund",
+   "why": "it was replaced by VOO, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 728.566,
+    "range80": [
+     698.5037059203029,
+     762.3501572864636
+    ],
+    "iv30": 0.13654268603513237,
+    "volGap": -0.3157584406181989,
+    "putCall": 0.821,
+    "marginOfSafety": null
+   }
+  },
+  "SRE": {
+   "name": "Sempra",
+   "sector": "Utilities",
+   "why": "worth $51B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 78.725,
+    "range80": [
+     73.85226324787023,
+     83.7882016296857
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.403,
+    "marginOfSafety": -0.6579158878424028
+   }
+  },
+  "STLD": {
+   "name": "Steel Dynamics, Inc.",
+   "sector": "Basic Materials",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 218.85,
+    "range80": [
+     192.93258103899186,
+     245.73298845763486
+    ],
+    "iv30": 0.4060988537524607,
+    "volGap": 0.039911364216965506,
+    "putCall": 0.307,
+    "marginOfSafety": -0.6536740495343235
+   }
+  },
+  "STM": {
+   "name": "STMicroelectronics N.V.",
+   "sector": "Technology",
+   "why": "worth $40B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 45.3,
+    "range80": [
+     37.74132029324177,
+     52.25555338473144
+    ],
+    "iv30": 0.48551060594086465,
+    "volGap": -0.2756892046187004,
+    "putCall": 2.029,
+    "marginOfSafety": -0.8166385908395315
+   }
+  },
+  "STT": {
+   "name": "State Street Corporation",
+   "sector": "Financial Services",
+   "why": "worth $43B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 156.32,
+    "range80": [
+     142.33556382940316,
+     168.64103926334448
+    ],
+    "iv30": 0.32584981709096456,
+    "volGap": 0.17171535869311305,
+    "putCall": 0.523,
+    "marginOfSafety": -0.16562656389172625
+   }
+  },
+  "SUNB": {
+   "name": "Sunbelt Rentals Holdings, Inc.",
+   "sector": "Industrials",
+   "why": "worth $33B, not above $75B.",
+   "last": null
+  },
+  "SYK": {
+   "name": "Stryker Corporation",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 1.29% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:48:15+00:00",
+    "price": 292.11,
+    "range80": [
+     266.5436103240739,
+     317.4911640346305
+    ],
+    "iv30": 0.29265603078538244,
+    "volGap": -0.027414166209707047,
+    "putCall": 0.735,
+    "marginOfSafety": -0.5749908438458855
+   }
+  },
+  "SYY": {
+   "name": "Sysco Holdings Corporation",
+   "sector": "Consumer Defensive",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 77.27,
+    "range80": [
+     71.43262411528065,
+     82.81280119928024
+    ],
+    "iv30": 0.25217010000236956,
+    "volGap": -0.04897510706818409,
+    "putCall": 0.61,
+    "marginOfSafety": -0.6333785854111922
+   }
+  },
+  "TAK": {
+   "name": "Takeda Pharmaceutical Company Limited",
+   "sector": "Healthcare",
+   "why": "worth $69B, not above $75B.",
+   "last": null
+  },
+  "TCOM": {
+   "name": "Trip.com Group Limited",
+   "sector": "Consumer Cyclical",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 42.98,
+    "range80": [
+     38.09564152891282,
+     47.726977812466515
+    ],
+    "iv30": 0.37358858548969864,
+    "volGap": 0.13996396196619032,
+    "putCall": 2.403,
+    "marginOfSafety": null
+   }
+  },
+  "TEAM": {
+   "name": "Atlassian Corporation",
+   "sector": "Technology",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 127.43,
+    "range80": [
+     109.65349861019048,
+     145.9422588540531
+    ],
+    "iv30": 0.506175031969546,
+    "volGap": -0.14485990846905739,
+    "putCall": 1.423,
+    "marginOfSafety": null
+   }
+  },
+  "TEL": {
+   "name": "TE Connectivity plc",
+   "sector": "Technology",
+   "why": "worth $62B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:45+00:00",
+    "price": 216.285,
+    "range80": [
+     194.23463255196143,
+     238.94593877318488
+    ],
+    "iv30": 0.4242844190034926,
+    "volGap": -0.08105037408152826,
+    "putCall": 0.598,
+    "marginOfSafety": 0.0567070014116855
+   }
+  },
+  "TER": {
+   "name": "Teradyne, Inc.",
+   "sector": "Technology",
+   "why": "worth $35B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 223.92,
+    "range80": [
+     177.1407487106403,
+     273.304375362088
+    ],
+    "iv30": 0.6678247410058685,
+    "volGap": -0.22563021399725258,
+    "putCall": 1.256,
+    "marginOfSafety": -0.835041517212093
+   }
+  },
+  "TEVA": {
+   "name": "Teva Pharmaceutical Industries Limited",
+   "sector": "Healthcare",
+   "why": "worth $48B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 40.85,
+    "range80": [
+     36.79366432695492,
+     44.795667535449645
+    ],
+    "iv30": 0.3291504290486052,
+    "volGap": 0.005808203761835218,
+    "putCall": 0.571,
+    "marginOfSafety": -0.976615698636547
+   }
+  },
+  "TFC": {
+   "name": "Truist Financial Corporation",
+   "sector": "Financial Services",
+   "why": "worth $51B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 42.18,
+    "range80": [
+     38.63159224962304,
+     45.38867158135485
+    ],
+    "iv30": 0.27923729737325825,
+    "volGap": 0.10695301780632893,
+    "putCall": 2.033,
+    "marginOfSafety": -0.5626360365566558
+   }
+  },
+  "TGT": {
+   "name": "Target Corporation",
+   "sector": "Consumer Defensive",
+   "why": "worth $73B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:55:38+00:00",
+    "price": 160.32,
+    "range80": [
+     145.72800119606921,
+     175.65253664456895
+    ],
+    "iv30": 0.3000975936633302,
+    "volGap": -0.07197447954831049,
+    "putCall": 0.691,
+    "marginOfSafety": -0.14595307407548985
+   }
+  },
+  "THC": {
+   "name": "Tenet Healthcare Corporation",
+   "sector": "Healthcare",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 309.05,
+    "range80": [
+     273.3332553678338,
+     346.84391721356064
+    ],
+    "iv30": 0.40568216665568596,
+    "volGap": 0.20519520987330475,
+    "putCall": 0.564,
+    "marginOfSafety": 1.3939902804340276
+   }
+  },
+  "TJX": {
+   "name": "The TJX Companies, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "its dividend yield peaked at 1.47% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:43:54+00:00",
+    "price": 137.3,
+    "range80": [
+     127.31904765130241,
+     147.5218553278652
+    ],
+    "iv30": 0.2359652851650566,
+    "volGap": -0.04759637740538514,
+    "putCall": 0.816,
+    "marginOfSafety": -0.3069758736318048
+   }
+  },
+  "TKO": {
+   "name": "TKO Group Holdings, Inc.",
+   "sector": "Communication Services",
+   "why": "worth $42B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 224.04,
+    "range80": [
+     202.69611378023507,
+     245.1024175595625
+    ],
+    "iv30": 0.31357882243298646,
+    "volGap": -0.06893888558207728,
+    "putCall": 0.516,
+    "marginOfSafety": -0.9034777074025241
+   }
+  },
+  "TLT": {
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VGLT, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 79.88,
+    "range80": [
+     77.69128762660006,
+     82.59192781320661
+    ],
+    "iv30": 0.10385195330161007,
+    "volGap": -0.0516643346818616,
+    "putCall": 0.759,
+    "marginOfSafety": null
+   }
+  },
+  "TMO": {
+   "name": "Thermo Fisher Scientific Inc.",
+   "sector": "Healthcare",
+   "why": "its dividend yield peaked at 0.42% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:40:34+00:00",
+    "price": 717.92,
+    "range80": [
+     657.9791785928087,
+     782.6221856895806
+    ],
+    "iv30": 0.28494513556583606,
+    "volGap": -0.03472844670203257,
+    "putCall": 1.28,
+    "marginOfSafety": -0.842263675784364
+   }
+  },
+  "TRGP": {
+   "name": "Targa Resources Corp.",
+   "sector": "Energy",
+   "why": "worth $67B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:23+00:00",
+    "price": 312.895,
+    "range80": [
+     284.1430475242083,
+     342.32770590223794
+    ],
+    "iv30": 0.3046026923039916,
+    "volGap": -0.0871617977973671,
+    "putCall": 0.311,
+    "marginOfSafety": -0.22609928899812137
+   }
+  },
+  "TRI": {
+   "name": "Thomson Reuters Corporation",
+   "sector": "Industrials",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 100.67,
+    "range80": [
+     88.90760231611813,
+     113.9284365515042
+    ],
+    "iv30": 0.41565289883973894,
+    "volGap": -0.0580493575366281,
+    "putCall": 1.859,
+    "marginOfSafety": -0.5987892329840055
+   }
+  },
+  "TRV": {
+   "name": "The Travelers Companies, Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 1.80% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:54:03+00:00",
+    "price": 383.87,
+    "range80": [
+     360.53320173609956,
+     406.40482821359416
+    ],
+    "iv30": 0.2254739322806792,
+    "volGap": -0.029926612440952072,
+    "putCall": 0.753,
+    "marginOfSafety": 1.1423607233411373
+   }
+  },
+  "TS": {
+   "name": "Tenaris S.A.",
+   "sector": "Energy",
+   "why": "worth $31B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 61.47,
+    "range80": [
+     55.95186124458502,
+     67.1940315313483
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.099,
+    "marginOfSafety": -0.5637464929609419
+   }
+  },
+  "TSLA": {
+   "name": "Tesla, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:39:08+00:00",
+    "price": 391.84,
+    "range80": [
+     342.2550105348484,
+     443.24894053936697
+    ],
+    "iv30": 0.40018197757884416,
+    "volGap": -0.24375396537715155,
+    "putCall": 1.069,
+    "marginOfSafety": -0.9732178542867861
+   }
+  },
+  "TSM": {
+   "name": "Taiwan Semiconductor Manufacturing Company Limited",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 1.75% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:39:01+00:00",
+    "price": 345.365,
+    "range80": [
+     303.5457268937396,
+     389.9479027493574
+    ],
+    "iv30": 0.400032363082962,
+    "volGap": -0.3232589319046323,
+    "putCall": 0.779,
+    "marginOfSafety": null
+   }
+  },
+  "TT": {
+   "name": "Trane Technologies plc",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.10% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:52:07+00:00",
+    "price": 392.27,
+    "range80": [
+     356.09919892674645,
+     429.10778619840454
+    ],
+    "iv30": 0.313032787157344,
+    "volGap": 0.012240672777174666,
+    "putCall": 3.768,
+    "marginOfSafety": -0.3145282072534966
+   }
+  },
+  "TTWO": {
+   "name": "Take-Two Interactive Software, Inc.",
+   "sector": "Communication Services",
+   "why": "worth $40B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 212.19,
+    "range80": [
+     185.90038746619643,
+     239.20438061882325
+    ],
+    "iv30": 0.4064797522637516,
+    "volGap": -0.0649171976958518,
+    "putCall": 1.396,
+    "marginOfSafety": null
+   }
+  },
+  "TW": {
+   "name": "Tradeweb Markets Inc.",
+   "sector": "Financial Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 125.18,
+    "range80": [
+     116.8436776733047,
+     134.27074484363968
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.54,
+    "marginOfSafety": -0.22705658645539217
+   }
+  },
+  "TWLO": {
+   "name": "Twilio Inc.",
+   "sector": "Technology",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 175.13,
+    "range80": [
+     148.47267830063277,
+     202.577655395533
+    ],
+    "iv30": 0.5027896737633526,
+    "volGap": -0.08222431779934491,
+    "putCall": 0.667,
+    "marginOfSafety": -0.8238568752733846
+   }
+  },
+  "UAL": {
+   "name": "United Airlines Holdings, Inc.",
+   "sector": "Industrials",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 105.01,
+    "range80": [
+     91.27233797713376,
+     119.6403373547164
+    ],
+    "iv30": 0.4648894742732809,
+    "volGap": -0.1897809533465683,
+    "putCall": 0.962,
+    "marginOfSafety": 1.6971312521336825
+   }
+  },
+  "UBER": {
+   "name": "Uber Technologies, Inc.",
+   "sector": "Technology",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:47:02+00:00",
+    "price": 60.8299,
+    "range80": [
+     55.39106206955088,
+     67.24997981717523
+    ],
+    "iv30": 0.3284763456840232,
+    "volGap": 0.06565828800531448,
+    "putCall": 2.079,
+    "marginOfSafety": -0.590081763897943
+   }
+  },
+  "ULTA": {
+   "name": "Ulta Beauty, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 610.84,
+    "range80": [
+     547.2920860953648,
+     667.087728446203
+    ],
+    "iv30": 0.3072404569011971,
+    "volGap": -0.054963394347001815,
+    "putCall": 1.841,
+    "marginOfSafety": -0.6540674070590817
+   }
+  },
+  "UMC": {
+   "name": "United Microelectronics Corporation",
+   "sector": "Technology",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 12.76,
+    "range80": [
+     10.165230620602001,
+     14.990451331669163
+    ],
+    "iv30": 0.5634568804138447,
+    "volGap": -0.22938090663164257,
+    "putCall": 1.864,
+    "marginOfSafety": null
+   }
+  },
+  "URI": {
+   "name": "United Rentals, Inc.",
+   "sector": "Industrials",
+   "why": "worth $68B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:57:01+00:00",
+    "price": 1100.46,
+    "range80": [
+     972.6359882547621,
+     1223.8604754498494
+    ],
+    "iv30": 0.3721255959249396,
+    "volGap": -0.2071496661418245,
+    "putCall": 0.929,
+    "marginOfSafety": -0.513522753612415
+   }
+  },
+  "V": {
+   "name": "Visa Inc.",
+   "sector": "Financial Services",
+   "why": "its dividend yield peaked at 0.85% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:03+00:00",
+    "price": 438.72,
+    "range80": [
+     413.36000078099386,
+     466.2367302343317
+    ],
+    "iv30": 0.1989807667365565,
+    "volGap": -0.07327014287200173,
+    "putCall": 1.024,
+    "marginOfSafety": -0.5638251161599258
+   }
+  },
+  "VALE": {
+   "name": "Vale S.A.",
+   "sector": "Basic Materials",
+   "why": "worth $41B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 9.685,
+    "range80": [
+     8.713144261096348,
+     10.736895058712705
+    ],
+    "iv30": 0.34191210111821546,
+    "volGap": -0.046106742457973526,
+    "putCall": 0.829,
+    "marginOfSafety": null
+   }
+  },
+  "VEEV": {
+   "name": "Veeva Systems Inc.",
+   "sector": "Healthcare",
+   "why": "worth $45B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 273.069,
+    "range80": [
+     245.5912906891873,
+     299.7142068597631
+    ],
+    "iv30": 0.32688693308667444,
+    "volGap": -0.04927280459364081,
+    "putCall": 0.77,
+    "marginOfSafety": -0.5590471755705588
+   }
+  },
+  "VG": {
+   "name": "Venture Global, Inc.",
+   "sector": "Energy",
+   "why": "worth $29B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 11.55,
+    "range80": [
+     9.800626800967292,
+     13.506823405103637
+    ],
+    "iv30": 0.5354293807798386,
+    "volGap": -0.17101381740040378,
+    "putCall": 0.361,
+    "marginOfSafety": 0.06386983671678514
+   }
+  },
+  "VICI": {
+   "name": "VICI Properties Inc.",
+   "sector": "Real Estate",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:02+00:00",
+    "price": 23.75,
+    "range80": [
+     22.136500916079267,
+     25.25299827550223
+    ],
+    "iv30": 0.22902133044286363,
+    "volGap": 0.2502626903205951,
+    "putCall": 0.76,
+    "marginOfSafety": null
+   }
+  },
+  "VIK": {
+   "name": "Viking Holdings Ltd",
+   "sector": "Consumer Cyclical",
+   "why": "worth $43B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:54+00:00",
+    "price": 96.58,
+    "range80": [
+     86.4608391878131,
+     106.5283423553195
+    ],
+    "iv30": 0.3342465344230907,
+    "volGap": -0.1671259490073893,
+    "putCall": 0.41,
+    "marginOfSafety": -0.8348244619109461
+   }
+  },
+  "VLTO": {
+   "name": "Veralto Corporation",
+   "sector": "Industrials",
+   "why": "worth $28B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 115.91,
+    "range80": [
+     109.51976193132529,
+     122.90996658898409
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.329,
+    "marginOfSafety": -0.5804648108671393
+   }
+  },
+  "VMC": {
+   "name": "Vulcan Materials Company",
+   "sector": "Basic Materials",
+   "why": "worth $36B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 278.425,
+    "range80": [
+     255.78966040440463,
+     301.6492784263085
+    ],
+    "iv30": 0.2879275718305043,
+    "volGap": -0.013964250524323374,
+    "putCall": 2.074,
+    "marginOfSafety": -0.33781828574945894
+   }
+  },
+  "VMRK": {
+   "name": "AvalonBay Communities, Inc.",
+   "sector": "Real Estate",
+   "why": "worth $52B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 66.705,
+    "range80": [
+     63.08942408264164,
+     70.39334575203588
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 1.967,
+    "marginOfSafety": null
+   }
+  },
+  "VOD": {
+   "name": "Vodafone Group Public Limited Company",
+   "sector": "Communication Services",
+   "why": "worth $37B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 16.125,
+    "range80": [
+     14.727039459128987,
+     17.56982783817216
+    ],
+    "iv30": 0.28831276594576294,
+    "volGap": -0.03737116155929043,
+    "putCall": 0.379,
+    "marginOfSafety": null
+   }
+  },
+  "VRSK": {
+   "name": "Verisk Analytics, Inc.",
+   "sector": "Industrials",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 210.645,
+    "range80": [
+     189.20260627423332,
+     232.53776077542847
+    ],
+    "iv30": 0.34366431921322416,
+    "volGap": 0.09198668011237299,
+    "putCall": 1.822,
+    "marginOfSafety": -0.7611387187181318
+   }
+  },
+  "VRSN": {
+   "name": "VeriSign, Inc.",
+   "sector": "Technology",
+   "why": "worth $30B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 337.92,
+    "range80": [
+     307.88856307028885,
+     368.3597860924499
+    ],
+    "iv30": 0.30371232069542237,
+    "volGap": 0.21429382629701954,
+    "putCall": 0.332,
+    "marginOfSafety": -0.6042247890377004
+   }
+  },
+  "VRT": {
+   "name": "Vertiv Holdings Co",
+   "sector": "Industrials",
+   "why": "worth $70B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:56:11+00:00",
+    "price": 181.14,
+    "range80": [
+     148.27276076101268,
+     215.91006383362284
+    ],
+    "iv30": 0.5807284952284193,
+    "volGap": -0.23165401384087148,
+    "putCall": 3.38,
+    "marginOfSafety": -0.8025150864796895
+   }
+  },
+  "VRTX": {
+   "name": "Vertex Pharmaceuticals Incorporated",
+   "sector": "Healthcare",
+   "why": "it paid no regular dividend in the past two years.",
+   "last": {
+    "asOf": "2026-12-22T20:45:43+00:00",
+    "price": 515.615,
+    "range80": [
+     470.72933537856443,
+     564.6144000264663
+    ],
+    "iv30": 0.3193865137290197,
+    "volGap": 0.008612105161564187,
+    "putCall": 1.557,
+    "marginOfSafety": -0.7466773106386544
+   }
+  },
+  "VST": {
+   "name": "Vistra Corp.",
+   "sector": "Utilities",
+   "why": "worth $50B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 148.255,
+    "range80": [
+     128.54993439466034,
+     168.2944875704761
+    ],
+    "iv30": 0.4115691860568273,
+    "volGap": -0.28050249575912234,
+    "putCall": 2.342,
+    "marginOfSafety": -0.6116256481903959
+   }
+  },
+  "VTR": {
+   "name": "Ventas, Inc.",
+   "sector": "Real Estate",
+   "why": "worth $48B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 90.68,
+    "range80": [
+     83.37357240587788,
+     97.26952955241458
+    ],
+    "iv30": 0.2618289050251847,
+    "volGap": 0.338826207488482,
+    "putCall": 4.467,
+    "marginOfSafety": null
+   }
+  },
+  "VYLR": {
+   "name": "Vylor Inc.",
+   "sector": "Financial Services",
+   "why": "worth $45B, not above $75B.",
+   "last": null
+  },
+  "WAB": {
+   "name": "Westinghouse Air Brake Technologies Corporation",
+   "sector": "Industrials",
+   "why": "worth $48B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 284.95,
+    "range80": [
+     261.40020932162855,
+     306.96122054441025
+    ],
+    "iv30": 0.2566500344680338,
+    "volGap": -0.07159449089738945,
+    "putCall": 0.857,
+    "marginOfSafety": -0.3961711903510523
+   }
+  },
+  "WAT": {
+   "name": "Waters Corporation",
+   "sector": "Healthcare",
+   "why": "worth $47B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 481.57,
+    "range80": [
+     429.3905232640197,
+     534.5997537573445
+    ],
+    "iv30": 0.34296446850655166,
+    "volGap": 0.1450569599996574,
+    "putCall": 1.006,
+    "marginOfSafety": -0.9149858251959785
+   }
+  },
+  "WCN": {
+   "name": "Waste Connections, Inc.",
+   "sector": "Industrials",
+   "why": "worth $43B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:56+00:00",
+    "price": 171.715,
+    "range80": [
+     158.3605137632356,
+     185.71977238747016
+    ],
+    "iv30": 0.23529674175538198,
+    "volGap": 0.03278066850087602,
+    "putCall": 2.52,
+    "marginOfSafety": -0.7190569952126756
+   }
+  },
+  "WDAY": {
+   "name": "Workday, Inc.",
+   "sector": "Technology",
+   "why": "worth $39B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 165.3,
+    "range80": [
+     144.73995792444163,
+     185.01451914701806
+    ],
+    "iv30": 0.3976397520123492,
+    "volGap": -0.09770094901923898,
+    "putCall": 2.22,
+    "marginOfSafety": -0.755194726184089
+   }
+  },
+  "WDC": {
+   "name": "Western Digital Corporation",
+   "sector": "Technology",
+   "why": "its dividend yield peaked at 0.22% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:46:10+00:00",
+    "price": 348.33,
+    "range80": [
+     277.83338050820765,
+     424.0778582382893
+    ],
+    "iv30": 0.653692668484804,
+    "volGap": -0.26889931762766917,
+    "putCall": 1.096,
+    "marginOfSafety": -0.45757871256069005
+   }
+  },
+  "WEC": {
+   "name": "WEC Energy Group, Inc.",
+   "sector": "Utilities",
+   "why": "worth $38B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:58+00:00",
+    "price": 115.85,
+    "range80": [
+     110.31056916300768,
+     121.60393654857992
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.787,
+    "marginOfSafety": -0.6442548238653059
+   }
+  },
+  "WM": {
+   "name": "Waste Management, Inc.",
+   "sector": "Industrials",
+   "why": "its dividend yield peaked at 1.81% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T20:50:58+00:00",
+    "price": 237.9,
+    "range80": [
+     223.40225101897298,
+     252.8527053911097
+    ],
+    "iv30": 0.21019269769683768,
+    "volGap": 0.1692772055939049,
+    "putCall": 0.495,
+    "marginOfSafety": -0.6546789674895022
+   }
+  },
+  "WMT": {
+   "name": "Walmart Inc.",
+   "sector": "Consumer Defensive",
+   "why": "its dividend yield peaked at 1.05% in the past two years, below 2%.",
+   "last": {
+    "asOf": "2026-12-22T21:00:01+00:00",
+    "price": 122.94,
+    "range80": [
+     114.61964465559821,
+     131.68998658446338
+    ],
+    "iv30": 0.22518733926985032,
+    "volGap": 0.08312329911767224,
+    "putCall": 0.959,
+    "marginOfSafety": -0.513068490576025
+   }
+  },
+  "WPM": {
+   "name": "Wheaton Precious Metals Corp.",
+   "sector": "Basic Materials",
+   "why": "worth $61B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:58:52+00:00",
+    "price": 133.625,
+    "range80": [
+     115.58310751776267,
+     152.44182690902
+    ],
+    "iv30": 0.43498897789128765,
+    "volGap": -0.15658723575136557,
+    "putCall": 2.333,
+    "marginOfSafety": -0.2878306986551503
+   }
+  },
+  "WRB": {
+   "name": "W. R. Berkley Corporation",
+   "sector": "Financial Services",
+   "why": "worth $27B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 73.84,
+    "range80": [
+     68.33995305815819,
+     78.68003552583906
+    ],
+    "iv30": 0.24368557747161143,
+    "volGap": 0.21020631936190282,
+    "putCall": 0.188,
+    "marginOfSafety": -0.1682151530877316
+   }
+  },
+  "WST": {
+   "name": "West Pharmaceutical Services, Inc.",
+   "sector": "Healthcare",
+   "why": "worth $26B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:55+00:00",
+    "price": 378.55,
+    "range80": [
+     339.2431493796298,
+     417.5592797563866
+    ],
+    "iv30": 0.3570975235576169,
+    "volGap": 0.30473651264652335,
+    "putCall": 0.606,
+    "marginOfSafety": -0.8678528891722108
+   }
+  },
+  "WTW": {
+   "name": "Willis Towers Watson Public Limited Company",
+   "sector": "Financial Services",
+   "why": "worth $32B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 349.7,
+    "range80": [
+     324.01615788960646,
+     377.4529398850286
+    ],
+    "iv30": null,
+    "volGap": 0,
+    "putCall": 0.307,
+    "marginOfSafety": -0.21463941325210878
+   }
+  },
+  "XEL": {
+   "name": "Xcel Energy Inc.",
+   "sector": "Utilities",
+   "why": "worth $51B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 78.93,
+    "range80": [
+     72.32552370273305,
+     83.53512448980776
+    ],
+    "iv30": 0.21563319811041787,
+    "volGap": 0.15800387921101655,
+    "putCall": 4.977,
+    "marginOfSafety": -0.6077503783786533
+   }
+  },
+  "XLE": {
+   "name": "State Street Energy Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VDE, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 61.45,
+    "range80": [
+     57.456460491003476,
+     65.84101286264084
+    ],
+    "iv30": 0.22318032398721002,
+    "volGap": -0.15866785059578858,
+    "putCall": 0.303,
+    "marginOfSafety": null
+   }
+  },
+  "XLF": {
+   "name": "State Street Financial Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VFH, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 55.25,
+    "range80": [
+     52.81001529565427,
+     57.94270874607976
+    ],
+    "iv30": 0.1544042952665422,
+    "volGap": -0.0867783726461272,
+    "putCall": 1.799,
+    "marginOfSafety": null
+   }
+  },
+  "XLI": {
+   "name": "State Street Industrial Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VIS, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 166.44,
+    "range80": [
+     157.7771025886653,
+     175.46519316354116
+    ],
+    "iv30": 0.1763621501981865,
+    "volGap": -0.2217775209463484,
+    "putCall": 2.128,
+    "marginOfSafety": null
+   }
+  },
+  "XLK": {
+   "name": "State Street Technology Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VGT, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 164.74,
+    "range80": [
+     150.42628319235519,
+     179.15632539542682
+    ],
+    "iv30": 0.2641277598071372,
+    "volGap": -0.31282026024491427,
+    "putCall": 1.451,
+    "marginOfSafety": null
+   }
+  },
+  "XLP": {
+   "name": "State Street Consumer Staples Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VDC, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 87.96,
+    "range80": [
+     84.11374097270769,
+     92.28636481109534
+    ],
+    "iv30": 0.1546092451583787,
+    "volGap": -0.04975661375421503,
+    "putCall": 3.817,
+    "marginOfSafety": null
+   }
+  },
+  "XLU": {
+   "name": "State Street Utilities Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VPU, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 43.09,
+    "range80": [
+     40.96271847962216,
+     45.269221627530236
+    ],
+    "iv30": 0.1596312958167875,
+    "volGap": -0.003058394540030984,
+    "putCall": 2.466,
+    "marginOfSafety": null
+   }
+  },
+  "XLV": {
+   "name": "State Street Health Care Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VHT, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 178.54,
+    "range80": [
+     169.95942289627934,
+     188.3208310620693
+    ],
+    "iv30": 0.16837428462818116,
+    "volGap": -0.05061373468568586,
+    "putCall": 0.334,
+    "marginOfSafety": null
+   }
+  },
+  "XLY": {
+   "name": "State Street Consumer Discretionary Select Sector SPDR ETF",
+   "sector": "Fund",
+   "why": "it was replaced by VCR, the closest Vanguard fund.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 118.08,
+    "range80": [
+     109.83784045851249,
+     125.1977761017439
+    ],
+    "iv30": 0.206027947854947,
+    "volGap": -0.04807784247346325,
+    "putCall": 1.532,
+    "marginOfSafety": null
+   }
+  },
+  "XYZ": {
+   "name": "Block, Inc.",
+   "sector": "Technology",
+   "why": "worth $45B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:59+00:00",
+    "price": 74.27,
+    "range80": [
+     65.61212234393108,
+     82.10650829666434
+    ],
+    "iv30": 0.3730918439458588,
+    "volGap": -0.09293455837274212,
+    "putCall": 1.568,
+    "marginOfSafety": -0.8013067779758474
+   }
+  },
+  "YUM": {
+   "name": "Yum! Brands, Inc.",
+   "sector": "Consumer Cyclical",
+   "why": "worth $44B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:54+00:00",
+    "price": 164.25,
+    "range80": [
+     153.29318392793158,
+     175.20882824500603
+    ],
+    "iv30": 0.22647950544166104,
+    "volGap": 0.03779127359806589,
+    "putCall": 0.876,
+    "marginOfSafety": -0.3953500104145552
+   }
+  },
+  "ZM": {
+   "name": "Zoom Communications, Inc.",
+   "sector": "Technology",
+   "why": "worth $25B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 87.83,
+    "range80": [
+     78.03698895011995,
+     98.13422646550154
+    ],
+    "iv30": 0.365139444042181,
+    "volGap": -0.17425148346216446,
+    "putCall": 1.362,
+    "marginOfSafety": 1.1818892772260687
+   }
+  },
+  "ZS": {
+   "name": "Zscaler, Inc.",
+   "sector": "Technology",
+   "why": "worth $46B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T21:00:00+00:00",
+    "price": 282.74,
+    "range80": [
+     236.23607921939734,
+     331.0045559206215
+    ],
+    "iv30": 0.5482168098310242,
+    "volGap": -0.1456848202315938,
+    "putCall": 1.212,
+    "marginOfSafety": null
+   }
+  },
+  "ZTS": {
+   "name": "Zoetis Inc.",
+   "sector": "Healthcare",
+   "why": "worth $34B, not above $75B.",
+   "last": {
+    "asOf": "2026-12-22T20:59:57+00:00",
+    "price": 82.75,
+    "range80": [
+     74.98450571026777,
+     90.99323854308243
+    ],
+    "iv30": 0.32170984076056125,
+    "volGap": 0.009892263451276806,
+    "putCall": 1.521,
+    "marginOfSafety": -0.05368866381747883
+   }
+  }
+ }
+}

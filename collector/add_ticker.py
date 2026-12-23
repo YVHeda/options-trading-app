@@ -1,21 +1,27 @@
-"""Adds one stock or fund to the often-refreshed list after checking that Yahoo has usable data for it."""
+"""Adds one stock or fund to the list after checking that Yahoo has usable data for it.
+
+Usage: python add_ticker.py ROKU. Also accepts the title of a request made on the site, "Add ticker: ROKU".
+"""
 import json
 import re
 import sys
 
 import yfinance as yf
 
-from build_universe import FILE, dump
+from universe import FILE, dump, symbols
 
 
 def add(text, symbol):
-    """Returns the updated file text, or the same text if the symbol is already refreshed often."""
+    """Returns the updated file text, or the same text if the symbol is already on the list."""
     config = json.loads(text)
-    if symbol in config["tickers"]:
+    if symbol in symbols(config):
         return text
-    config["tickers"].append(symbol)
-    config["daily"] = [s for s in config["daily"] if s != symbol]
+    config["added"].append(symbol)
     return dump(config)
+
+
+def parse(text):
+    return re.sub(r"^add ticker:", "", text.strip(), flags=re.I).strip().upper().replace(".", "-")
 
 
 def problem(symbol, info, days):
@@ -30,7 +36,7 @@ def problem(symbol, info, days):
 
 
 def main():
-    symbol = sys.argv[1].strip().upper().replace(".", "-")
+    symbol = parse(sys.argv[1])
     if not re.fullmatch(r"[A-Z]{1,5}(-[A-Z]{1,2})?", symbol):
         sys.exit("That does not look like a US stock symbol.")
     t = yf.Ticker(symbol)
@@ -45,7 +51,7 @@ def main():
         print(f"Note: {symbol} has no listed options, so the site will show a price forecast only.")
     text = FILE.read_text(encoding="utf-8")
     new = add(text, symbol)
-    print(f"{symbol} is already refreshed four times a day." if new == text else f"Added {symbol}.")
+    print(f"{symbol} is already on the list." if new == text else f"Added {symbol}.")
     FILE.write_text(new, encoding="utf-8", newline="\n")
 
 

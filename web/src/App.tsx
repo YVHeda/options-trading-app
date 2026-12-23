@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import about from '../../config/about.json'
 import type { Summary } from './engine/summary.ts'
 import { Market } from './pages/Market.tsx'
 import { Mine as MinePage } from './pages/Mine.tsx'
@@ -6,11 +7,11 @@ import { Method } from './pages/Method.tsx'
 import { Scenarios } from './pages/Scenarios.tsx'
 import { Stock } from './pages/Stock.tsx'
 import { Strategy } from './pages/Strategy.tsx'
+import { AddStock } from './ui/AddStock.tsx'
 import { Board, Sheet } from './ui/Board.tsx'
 import { hoursSince, signedPct, stamp, usd } from './ui/format.ts'
 import { baseConfig, getJson, useAnalysis, useMine, useStored, type Mine } from './ui/state.ts'
 
-const ADD = 'https://github.com/YVHeda/options-trading-app/actions/workflows/add-ticker.yml'
 const TABS = [['forecast', 'Forecast'], ['strategy', 'Strategy'], ['scenarios', 'Scenarios']] as const
 const HORIZONS = baseConfig.horizons.map(h => h.id)
 
@@ -57,7 +58,7 @@ export function App() {
         {summary && page === 'mine' && <MinePage mine={mine} />}
         {summary && page === 'stock' && (row
           ? <StockShell key={row.symbol} s={summary} symbol={row.symbol} tab={tab} mine={mine} />
-          : <Unknown symbol={decodeURIComponent(first).toUpperCase()} />)}
+          : <Unknown s={summary} symbol={decodeURIComponent(first).toUpperCase()} />)}
       </main>
       <footer>Model output for research, not financial advice. Quotes come from Yahoo Finance snapshots and may be hours old. Check live prices with your broker before trading.</footer>
     </>
@@ -85,18 +86,11 @@ function Search({ s, tab }: { s: Summary; tab: string }) {
   )
 }
 
-function Unknown({ symbol }: { symbol: string }) {
+function Unknown({ s, symbol }: { s: Summary; symbol: string }) {
   return (
     <>
-    <Board><h1>{symbol} is not loaded yet</h1></Board>
-    <Sheet><div className="stack prose">
-      <p>You can add any US-listed stock or fund priced in dollars. It takes about 10 minutes and you only do it once.</p>
-      <ol className="steps">
-        <li><a href={ADD} target="_blank" rel="noopener noreferrer">Open the Add ticker form</a> on GitHub and sign in.</li>
-        <li>Select “Run workflow”, enter <strong>{symbol}</strong>, and select the green button.</li>
-        <li>Come back to this page and reload it.</li>
-      </ol>
-    </div></Sheet>
+      <Board><h1>{symbol} is not on your list</h1></Board>
+      <Sheet><AddStock key={symbol} s={s} start={symbol} /></Sheet>
     </>
   )
 }
@@ -113,6 +107,7 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
   const [mom, setMom] = useStored<'on' | 'off'>('momentum', 'off', ['on', 'off'])
   const { loaded, error, busy, askExits } = useAnalysis(symbol, s.regime, mom === 'on', mine.settings)
   const row = s.rows.find(r => r.symbol === symbol)!, h = loaded?.result.horizons.find(x => x.id === horizon)
+  const who = (about as Record<string, string>)[symbol] ?? loaded?.data.about
   const quoteLag = loaded ? hoursSince(loaded.data.chainAsOf) - hoursSince(loaded.data.asOf) : 0
   return (
     <>
@@ -121,6 +116,7 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
         <div>
           <h1>{row.name}</h1>
           <p className="num"><strong>{symbol} {usd(row.price)}</strong>{row.change !== null && <span className={row.change >= 0 ? 'gain' : 'loss'}> {signedPct(row.change)} today</span>} <span className="quiet">as of {stamp(row.asOf)}</span> <span className="tag">{row.tag}</span></p>
+          {who && <p className="who">{who}</p>}
         </div>
         <nav className="tabs" aria-label={`${symbol} views`}>
           {TABS.map(([id, label]) => <a key={id} href={`#/${symbol}/${id}`} aria-current={tab === id ? 'page' : undefined}>{label}</a>)}
@@ -133,7 +129,6 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
         <label className="check"><input type="checkbox" checked={mom === 'on'} onChange={e => setMom(e.target.checked ? 'on' : 'off')} />Use momentum in the forecast</label>
         <span className="quiet small">Off by default because it did not predict returns in <a href="#/method">our backtest</a>.</span>
       </div>
-      {!row.often && <p className="quiet small" style={{ marginBottom: 16 }}>{symbol} is updated once each afternoon. <a href={ADD}>Run the Add ticker form</a> with its symbol to refresh it four times a day.</p>}
       {!row.hasOptions && <p className="banner">Yahoo has no usable option quotes for {symbol} right now, so this page shows a price forecast from its own history only.</p>}
       {row.hasOptions && row.liquid < baseConfig.thinBelow && <p className="banner">{symbol} options trade thinly: only {row.liquid} contracts are liquid enough to use. Expect worse prices than shown, and trouble closing early.</p>}
       {row.status === 'stale' && <p className="banner">{symbol} missed its latest refresh, so everything here is based on prices from {stamp(row.asOf)}. Treat its trades as out of date.</p>}

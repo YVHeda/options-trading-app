@@ -8,13 +8,11 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "collector"))
-from build_universe import FUNDS  # noqa: E402
 
 OUT = ROOT / "research/data"
 OUT.mkdir(exist_ok=True)
-u = json.loads((ROOT / "config/universe.json").read_text(encoding="utf-8"))
-for s in u["tickers"] + u["daily"]:
-    if s in FUNDS or (OUT / f"{s}.json").exists():
+for s in json.loads((ROOT / "research/screen.json").read_text(encoding="utf-8"))["companies"]:
+    if (OUT / f"{s}.json").exists():
         continue
     try:
         t = yf.Ticker(s)

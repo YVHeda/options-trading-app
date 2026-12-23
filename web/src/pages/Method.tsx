@@ -16,6 +16,28 @@ const num = (x: number, d: number) => x.toFixed(d).replace('-', '−')
 interface Period { mean: number; t: number; dates: number; stocks: number }
 const tests = research as unknown as { stocks: number; winner: string | null; momentum: { id: string; label: string; first: Period; second: Period | null; passed: boolean }[]; value: Period & { passed: boolean } }
 
+function Screening({ s }: { s: Summary }) {
+  const { rules: r, dropped: d, screened, selected, asOf } = s.screen
+  const steps: [string, number][] = [
+    [`Worth more than $${r.minMarketCap / 1e9} billion`, d.size ?? 0],
+    [`Made a profit in at least ${r.minProfitableQuarters} of the last ${r.quartersWindow} quarters`, d.profit ?? 0],
+    [`Dividend yield reached ${pct(r.minYield)} at some point in the last two years`, d.dividend ?? 0],
+    ['Has US-listed options', d.options ?? 0], [`No sector above ${pct(r.maxSectorShare)} of the list, dropping its smallest companies first`, d.sector ?? 0],
+  ]
+  let left = screened
+  return (
+    <section className="panel w12 stack">
+      <h2>How the list was chosen</h2>
+      <p className="prose">{screened} large US-listed companies were screened on {day(asOf, true)}, and {selected} passed. Funds are kept apart from the screen, and so is any stock you add yourself.</p>
+      <div className="scroll"><table>
+        <thead><tr><th>Rule, in order</th><th className="r">Removed</th><th className="r">Left</th></tr></thead>
+        <tbody>{steps.map(([rule, n]) => { left -= n; return <tr key={rule}><td>{rule}</td><td className="r">{n}</td><td className="r">{left}</td></tr> })}</tbody>
+      </table></div>
+      <p className="prose small quiet">A company can pass the dividend rule on a past yield and pay less today. One-off special dividends do not count. Search for a company that was left out to see why, and what the site last knew about it.</p>
+    </section>
+  )
+}
+
 export function Method({ s }: { s: Summary }) {
   const [short, long] = backtest.results, t = s.track, scored = t.forecasts.filter(f => f.count), done = t.kinds.some(k => k.closed)
   const build = useCallback((k: Colors) => ({
@@ -49,6 +71,7 @@ export function Method({ s }: { s: Summary }) {
         <p>So momentum is off by default. You can switch it on for any stock.</p>
         <p>Extreme moves without earnings behind them tended to partly reverse ({short.overreaction.count} cases), which fits Graham’s view. The sample is too small and clustered to trade on alone.</p>
       </section>
+      <Screening s={s} />
       <section className="panel w12 stack">
         <h2>Could another kind of momentum work?</h2>
         <p className="prose">Four other definitions were tested on {tests.stocks} companies. The rules and the pass mark were <a href="https://github.com/YVHeda/options-trading-app/blob/main/research/PROTOCOL.md">written down before the test data was downloaded</a>: t above 2.5 in 2017-2022, then the same direction in 2023-2026. {tests.winner ? '' : 'None passed, so momentum stays off.'}</p>

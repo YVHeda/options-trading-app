@@ -9,3 +9,4 @@ web/public/data/
 *.log
 research/data/
 graphify-out/
+cache/full/

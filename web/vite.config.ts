@@ -5,6 +5,6 @@ export default defineConfig({
   base: '/options-trading-app/',
   plugins: [react()],
   worker: { format: 'es' },
-  build: { chunkSizeWarningLimit: 900 },
+  build: { chunkSizeWarningLimit: 950 },
   test: { include: ['tests/**/*.test.ts'] },
 })

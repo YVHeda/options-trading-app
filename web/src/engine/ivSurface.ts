@@ -6,7 +6,8 @@ export interface Smile {
   expiry: string; days: number; t: number
   /** Carry implied by put-call parity, so calls and puts agree on the forward. */
   q: number
-  atm: number; skew: number; curve: number; xMin: number; xMax: number
+  /** iv = atm + skew x + curve (sqrt(x^2 + bend^2) - bend): curved near the money, straight in the wings. */
+  atm: number; skew: number; curve: number; bend: number; xMin: number; xMax: number
   points: { strike: number; iv: number; right: Right }[]
   /** 25-delta put IV minus 25-delta call IV (0.05 = 5 volatility points). */
   skew25: number | null
@@ -33,11 +34,13 @@ function parityCarry(e: ChainExpiry, s: number, t: number, r: number, qBase: num
   return r - Math.log(clamp(fwd, theory * 0.985, theory * 1.015) / s) / t
 }
 
-/** Weighted least squares for iv = a + b x + c x^2. */
-function fitQuadratic(pts: { x: number; y: number; w: number }[]): [number, number, number] {
+const wing = (x: number, bend: number) => Math.hypot(x, bend) - bend
+
+/** Weighted least squares for iv = a + b x + c wing(x), for one bend. */
+function fitBend(pts: { x: number; y: number; w: number }[], bend: number): [number, number, number] {
   const m = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
   for (const { x, y, w } of pts) {
-    const b = [1, x, x * x]
+    const b = [1, x, wing(x, bend)]
     for (let i = 0; i < 3; i++) {
       for (let j = 0; j < 3; j++) m[i][j] += w * b[i] * b[j]
       m[i][3] += w * b[i] * y
@@ -59,6 +62,18 @@ function fitQuadratic(pts: { x: number; y: number; w: number }[]): [number, numb
   return [m[0][3] / m[0][0], m[1][3] / m[1][1], m[2][3] / m[2][2]]
 }
 
+/** Tries a range of bends and keeps the one closest to the quotes. */
+function fitSmile(pts: { x: number; y: number; w: number }[]) {
+  const reach = Math.max(...pts.map(p => Math.abs(p.x)))
+  let best = { atm: 0, skew: 0, curve: 0, bend: 1 }, least = Infinity
+  for (const share of [0.1, 0.2, 0.35, 0.6, 1, 2]) {
+    const bend = share * reach, [atm, skew, curve] = fitBend(pts, bend)
+    const miss = pts.reduce((a, p) => a + p.w * (p.y - atm - skew * p.x - curve * wing(p.x, bend)) ** 2, 0)
+    if (miss < least) { least = miss; best = { atm, skew, curve, bend } }
+  }
+  return best
+}
+
 const xOf = (k: number, fwd: number, t: number) => Math.log(k / fwd) / Math.sqrt(t)
 
 function smileIv(m: Smile, x: number): number {
@@ -66,7 +81,7 @@ function smileIv(m: Smile, x: number): number {
   // the smile, which shows up as a hole in the implied price distribution.
   const w = 0.35 * (m.xMax - m.xMin) || 1
   const c = x > m.xMax ? m.xMax + w * Math.tanh((x - m.xMax) / w) : x < m.xMin ? m.xMin - w * Math.tanh((m.xMin - x) / w) : x
-  return Math.max(0.03, m.atm + m.skew * c + m.curve * c * c)
+  return Math.max(0.03, m.atm + m.skew * c + m.curve * wing(c, m.bend))
 }
 
 /** Drops quotes whose volatility is far from the strikes around them: those are stale, not informative. */
@@ -101,10 +116,7 @@ export function buildSurface(
     }
     pts = dropStale(pts)
     if (pts.length < 5) continue
-    // Trim far wings, where a quadratic fits poorly.
-    const rough = median(pts.map(p => p.y)), near = pts.filter(p => Math.abs(p.x) < 2 * rough)
-    const used = near.length >= 5 ? near : pts
-    const [atm, skew, curve] = fitQuadratic(used)
+    const { atm, skew, curve, bend } = fitSmile(pts)
     if (!(atm > 0.03 && atm < 2.5)) continue
     const near25 = (right: Right) => {
       const best = pts.filter(p => p.right === right)
@@ -114,8 +126,8 @@ export function buildSurface(
     }
     const p25 = near25('put'), c25 = near25('call')
     smiles.push({
-      expiry: e.expiry, days, t, q, atm, skew, curve,
-      xMin: Math.min(...used.map(p => p.x)), xMax: Math.max(...used.map(p => p.x)),
+      expiry: e.expiry, days, t, q, atm, skew, curve, bend,
+      xMin: Math.min(...pts.map(p => p.x)), xMax: Math.max(...pts.map(p => p.x)),
       points: pts.sort((a, b) => a.strike - b.strike).map(p => ({ strike: p.strike, iv: p.y, right: p.right })),
       skew25: p25 !== null && c25 !== null ? p25 - c25 : null,
     })
@@ -179,19 +191,21 @@ export const MARKET_NODES = 401
  * Returns log(price / spot) at evenly spaced probabilities.
  */
 export function marketQuantiles(sf: Surface, day: number): Float64Array {
-  const t = day / 365, c = carryTo(sf, day), sd = Math.sqrt(totalVariance(sf, day)), n = 600
+  const t = day / 365, c = carryTo(sf, day), sd = Math.sqrt(totalVariance(sf, day)), n = 1000
   const q = forwardYield(sf, 0, day), out = new Float64Array(MARKET_NODES)
   const vol = (k: number) => volAt(sf, sf.spot, sf.spot * Math.exp(k), 0, day, q) * Math.sqrt(t)
   const ks: number[] = [], ps: number[] = []
-  let top = 0
   for (let i = 0; i <= n; i++) {
-    const k = c + sd * (-6 + 12 * i / n), h = sd * 0.01, v = vol(k), slope = (vol(k + h) - vol(k - h)) / (2 * h)
+    const k = c + sd * (-10 + 20 * i / n), h = sd * 0.01, v = vol(k), slope = (vol(k + h) - vol(k - h)) / (2 * h)
     const d2 = (c - k) / v - v / 2
     // P(S < K) from the slope of the call price in strike, including the smile's own slope.
-    top = Math.max(top, clamp(cdf(-d2) + pdf(d2) * slope, 0, 1))
     ks.push(k)
-    ps.push(top)
+    ps.push(clamp(cdf(-d2) + pdf(d2) * slope, 0, 1))
   }
+  // Probabilities must rise with price. Work outward from the middle, where quotes are best, so a
+  // poor fit far out cannot set a floor under everything nearer.
+  for (let i = n / 2 - 1; i >= 0; i--) ps[i] = Math.min(ps[i], ps[i + 1])
+  for (let i = n / 2 + 1; i <= n; i++) ps[i] = Math.max(ps[i], ps[i - 1])
   let i = 1
   for (let j = 0; j < MARKET_NODES; j++) {
     const p = (j + 0.5) / MARKET_NODES

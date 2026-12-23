@@ -14,8 +14,8 @@ export const statusOf = (reported: string | undefined, asOf: string, tradingDays
 
 export interface SummaryRow {
   symbol: string; name: string; sector: string; price: number; asOf: string; status: Status
-  /** On the list that is refreshed four times a day. */
-  often: boolean
+  /** Puts traded per call today. */
+  putCall: number | null
   tag: Tag
   /** Liquid contracts available for a 2-3 week trade. */
   liquid: number; hasOptions: boolean
@@ -26,7 +26,18 @@ export interface SummaryRow {
   range80: [number, number]; median: number; nextEarnings: string | null
   picks: Record<Group, PickLine | null>
 }
+/** A company the screen left out, with what the site last knew about it. */
+export interface LeftOut {
+  name: string; sector: string; why: string
+  last: Pick<SummaryRow, 'asOf' | 'price' | 'range80' | 'iv30' | 'volGap' | 'putCall' | 'marginOfSafety'> | null
+}
+/** How the company list was chosen: how many each rule removed, in order. */
+export interface Screen {
+  asOf: string; screened: number; selected: number; dropped: Partial<Record<'size' | 'profit' | 'dividend' | 'sector' | 'options' | 'unknown', number>>
+  rules: { minMarketCap: number; minProfitableQuarters: number; quartersWindow: number; minYield: number; maxSectorShare: number }
+}
 export interface Summary {
+  screen: Screen
   generated: string; marketAsOf: string; marketStale: boolean; regime: Regime; rows: SummaryRow[]; sentiment: boolean
   track: { since: string | null; forecasts: ForecastScore[]; kinds: KindSummary[]; recent: ClosedPick[] }
 }
