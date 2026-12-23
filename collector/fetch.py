@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -17,7 +18,8 @@ from pathlib import Path
 import yfinance as yf
 
 import sentiment
-from validate import (chain_ok, clean_side, is_relevant, num, pick_expiries, prices_ok, put_call)
+from validate import (chain_ok, clean_side, contracts_to_keep, in_range, is_relevant, num, pick_expiries,
+                      prices_ok, put_call)
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEXES = {"vix9d": "^VIX9D", "vix": "^VIX", "vix3m": "^VIX3M", "vix6m": "^VIX6M",
@@ -25,6 +27,7 @@ INDEXES = {"vix9d": "^VIX9D", "vix": "^VIX", "vix3m": "^VIX3M", "vix6m": "^VIX6M
 ETFS = ["SPY", "RSP", "HYG", "LQD", "IEF", "MTUM"]
 PAUSE = 0.25
 GIVE_UP = 12  # failures in a row that mean Yahoo is refusing us, not that one stock is odd
+MAX_LOST = 5  # published stocks that may drop out of one refresh before we refuse to publish it
 
 
 def now():
@@ -59,22 +62,29 @@ def history(ticker, period):
     return [d.strftime("%Y-%m-%d") for d in h.index], [round(float(c), 4) for c in h[col]]
 
 
-def option_data(ticker, spot, keep_legs=()):
-    today = dt.date.today()
-    expiries = pick_expiries(retry(lambda: ticker.options), today, {l["expiry"] for l in keep_legs})
-    chain, tot = [], dict(cv=0, pv=0, co=0, po=0)
-    for e in expiries:
+def option_data(ticker, spot, keep=None):
+    """Returns the quotes the model uses, extra quotes held only to price open trades, and put/call ratios."""
+    keep, listed = keep or {}, retry(lambda: ticker.options)
+    chosen = pick_expiries(listed, dt.date.today())
+    chain, held, tot = [], [], dict(cv=0, pv=0, co=0, po=0)
+    for e in sorted({*chosen, *(e for e, _ in keep if e in listed)}):
         time.sleep(PAUSE)
         oc = retry(lambda: ticker.option_chain(e))
-        entry = {"expiry": e}
+        entry, extra, used = {"expiry": e}, {"expiry": e}, e in chosen
         for side, frame, right in (("c", oc.calls, "call"), ("p", oc.puts, "put")):
-            tot[side + "v"] += int(frame.volume.fillna(0).sum())
-            tot[side + "o"] += int(frame.openInterest.fillna(0).sum())
-            keep = {l["strike"] for l in keep_legs if l["expiry"] == e and l["right"] == right}
-            entry[side] = clean_side(frame.to_dict("records"), spot, keep)
-        if entry["c"] and entry["p"]:
+            if used:
+                tot[side + "v"] += int(frame.volume.fillna(0).sum())
+                tot[side + "o"] += int(frame.openInterest.fillna(0).sum())
+            rows = clean_side(frame.to_dict("records"), spot, keep.get((e, right), ()))
+            entry[side] = [r for r in rows if in_range(r[0], spot)]
+            extra[side] = [r for r in rows if not in_range(r[0], spot)]
+        if used and entry["c"] and entry["p"]:
             chain.append(entry)
-    return chain, put_call(tot)
+        else:
+            extra = {"expiry": e, "c": sorted(entry["c"] + extra["c"]), "p": sorted(entry["p"] + extra["p"])}
+        if extra["c"] or extra["p"]:
+            held.append(extra)
+    return chain, held, put_call(tot)
 
 
 def fundamentals(ticker, info):
@@ -126,12 +136,22 @@ def headlines(ticker, symbol, name):
     return sorted(out, key=lambda n: n["time"], reverse=True)[:12]
 
 
+def read_site(base, path):
+    """A file from the published site, or None if it is not there. Raises if the site cannot be read."""
+    def get():
+        try:
+            with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=20) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            raise
+    return retry(get)
+
+
 def previous(base, path):
-    if not base:
-        return None
     try:
-        with urllib.request.urlopen(f"{base.rstrip('/')}/{path}", timeout=20) as r:
-            return json.load(r)
+        return read_site(base, path) if base else None
     except Exception:
         return None
 
@@ -147,7 +167,8 @@ def collect_ticker(symbol, keep_legs, base):
         raise ValueError("unusable price history")
     asof = dt.datetime.fromtimestamp(info["regularMarketTime"], dt.timezone.utc).isoformat()
     name = info.get("longName") or symbol
-    chain, pc = option_data(t, price, keep_legs)
+    old = previous(base, f"t/{symbol}.json")
+    chain, held, pc = option_data(t, price, contracts_to_keep(old, keep_legs))
     has_options = bool(chain) or bool(optional(lambda: t.options, ()))
     data = {
         "symbol": symbol, "name": name, "sector": info.get("sector") or ("Fund" if info.get("quoteType") == "ETF" else "Other"),
@@ -155,12 +176,12 @@ def collect_ticker(symbol, keep_legs, base):
         "prevClose": num(info.get("regularMarketPreviousClose")),
         "dates": dates, "closes": closes, "fundamentals": fundamentals(t, info),
         "catalysts": catalysts(t), "news": headlines(t, symbol, name),
-        "chain": chain, "putCall": pc, "chainAsOf": now().isoformat(), "chainSpot": price,
+        "chain": chain, "held": held, "putCall": pc, "chainAsOf": now().isoformat(), "chainSpot": price,
     }
     # With no listed options there is still a price forecast, just no trades.
     if has_options and not chain_ok(chain, price):
         # Yahoo blanks quotes after hours. Keep the last live chain with the spot it was quoted at.
-        old = previous(base, f"t/{symbol}.json")
+        data["held"] = (old or {}).get("held", [])
         if old and chain_ok(old["chain"], old["chainSpot"]):
             for k in ("chain", "putCall", "chainAsOf", "chainSpot"):
                 data[k] = old[k]
@@ -177,7 +198,7 @@ def collect_market():
         d, c = history(yf.Ticker(symbol), "2y")
         out["series"][key] = {"dates": d, "closes": c}
     spy = yf.Ticker("SPY")
-    _, out["putCall"] = option_data(spy, out["series"]["spy"]["closes"][-1])
+    _, _, out["putCall"] = option_data(spy, out["series"]["spy"]["closes"][-1])
     return out
 
 
@@ -189,13 +210,18 @@ def write(path, obj):
 def carry_over(symbols, base, out):
     """Copies today's published files for stocks this run does not fetch. Returns the ones found."""
     def one(s):
-        old = previous(base, f"t/{s}.json") or previous(base, f"t/{s}.json")
+        old = previous(base, f"t/{s}.json")
         if old:
             write(out / "t" / f"{s}.json", old)
         return s if old else None
 
     with ThreadPoolExecutor(12) as pool:
         return {s for s in pool.map(one, symbols) if s}
+
+
+def lost_stocks(published, wanted, out):
+    """Stocks on the live site that this run has no data for at all."""
+    return sorted(s for s, state in published.items() if state != "missing" and s in wanted and not (out / "t" / f"{s}.json").exists())
 
 
 def main():
@@ -215,11 +241,22 @@ def main():
     open_file = Path(a.history) / "open.json" if a.history else None
     open_picks = json.loads(open_file.read_text(encoding="utf-8")) if open_file and open_file.exists() else []
 
+    published = {}
+    if a.previous:
+        try:
+            site = read_site(a.previous, "status.json")
+        except Exception as exc:
+            sys.exit(f"cannot read the published site ({type(exc).__name__}); leaving it as it is")
+        if site is None and daily and not a.all:
+            sys.exit("nothing is published yet, so the first run must include the once-a-day list (--all)")
+        published = site["tickers"] if site else {}
+
     good, status, in_a_row = {}, {}, 0
     if a.all:
         tickers = tickers + daily
     else:
-        status = {s: "daily" for s in carry_over(daily, a.previous, out)}
+        # A stock whose last refresh failed stays marked until one succeeds.
+        status = {s: "stale" if published.get(s) == "stale" else "daily" for s in carry_over(daily, a.previous, out)}
         print(f"carried over {len(status)} of {len(daily)} once-a-day stocks")
     for s in tickers:
         if in_a_row >= GIVE_UP:
@@ -273,6 +310,11 @@ def main():
     print(f"RESULT fresh={fresh}/{len(tickers)} sentiment={source}")
     if fresh < len(tickers) / 2:
         sys.exit("over half the tickers failed; not publishing")
+    lost = lost_stocks(published, {*tickers, *daily}, out)
+    if lost:
+        print(f"LOST {len(lost)}: {', '.join(lost[:20])}")
+    if len(lost) > MAX_LOST:
+        sys.exit(f"{len(lost)} published stocks would disappear; not publishing")
 
 
 if __name__ == "__main__":

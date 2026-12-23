@@ -21,6 +21,8 @@ export interface TickerData {
   catalysts: { nextEarnings: string | null; beforeOpen: boolean; earningsEstimated: boolean; pastEarnings: string[]; exDividend: string | null }
   news: NewsItem[]; sentimentSource: string
   chain: ChainExpiry[]; chainAsOf: string; chainSpot: number
+  /** Quotes the model ignores, kept only so open trades can still be priced. */
+  held?: ChainExpiry[]
   putCall: { volume: number | null; openInterest: number | null }
 }
 export interface Series { dates: string[]; closes: number[] }

@@ -34,7 +34,9 @@ The Method page on the site gives the formulas, backtest results and live track 
 - **Volatility trades lost in a history test** (`research/volatility.py`): when options looked cheap to the model, they were usually still too expensive.
 - **Volatility trades are listed apart from directional ones.** With momentum off, nearly all short trades are volatility trades.
 - **Your limits and tracked trades stay in your browser.** They are never sent to GitHub.
-- **Strategy profits are not backtested**, because Yahoo has no historical option prices. The live record builds up from daily logs on the `data` branch.
+- **Strategy profits are not backtested**, because Yahoo has no historical option prices. The live record builds up from daily logs on the `data` branch, with directional and volatility trades scored apart.
+- **Published options stay priced until they expire**, so trades tracked in a browser can be valued to the end. Those extra quotes sit under `held` and never affect a forecast.
+- **A refresh that would drop more than five published stocks is not published.** The site keeps its last good version and the run fails.
 
 ## Running it locally
 

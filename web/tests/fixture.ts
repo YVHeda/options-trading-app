@@ -1,7 +1,7 @@
 import { price } from '../src/engine/blackScholes.ts'
 import { addDays, normals, rng } from '../src/engine/math.ts'
 import type { Regime } from '../src/engine/regime.ts'
-import type { ChainExpiry, ModelConfig, Quote, TickerData } from '../src/engine/types.ts'
+import type { ChainExpiry, MarketData, ModelConfig, Quote, TickerData } from '../src/engine/types.ts'
 import config from '../../config/model.json'
 
 /** Momentum is off by default; tests switch it on so its math stays covered. */
@@ -39,5 +39,18 @@ export function ticker(over: Partial<TickerData> = {}, dailyDrift = 0, vol = 0.2
     catalysts: { nextEarnings: null, beforeOpen: false, earningsEstimated: true, pastEarnings: [], exDividend: null },
     news: [], sentimentSource: 'finbert', chain: chain(100, () => vol), chainAsOf: ASOF, chainSpot: 100,
     putCall: { volume: 1, openInterest: 1 }, ...over,
+  }
+}
+/** Two years of quiet markets ending at the given VIX levels. */
+export function market({ vix = 16, vix3m = 18 } = {}): MarketData {
+  const n = 500, z = normals(rng(3)), dates = Array.from({ length: n }, (_, i) => addDays(ASOF, i - n + 1))
+  const flat = (level: number, wobble = 0.005) => ({ dates, closes: dates.map(() => level * Math.exp(wobble * z())) })
+  const ending = (last: number) => { const s = flat(16, 0.1); s.closes[n - 1] = last; return s }
+  return {
+    asOf: ASOF, stale: false, putCall: { volume: 1, openInterest: 1 },
+    series: {
+      vix9d: ending(vix), vix: ending(vix), vix3m: ending(vix3m), vix6m: ending(vix3m), irx: flat(4), tnx: flat(4.4),
+      ...Object.fromEntries(['spy', 'rsp', 'hyg', 'lqd', 'ief', 'mtum'].map(k => [k, flat(100)])),
+    },
   }
 }

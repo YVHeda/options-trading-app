@@ -15,16 +15,33 @@ def num(value, digits=6):
     return round(f, digits) if math.isfinite(f) else None
 
 
-def pick_expiries(expiries, today, keep=()):
-    """Nearest listed expiry to each target age, plus any we must keep."""
+def pick_expiries(expiries, today):
+    """Nearest listed expiry to each target age."""
     dated = [(e, (dt.date.fromisoformat(e) - today).days) for e in expiries]
     dated = [(e, d) for e, d in dated if d >= 7]
     if not dated:
         return []
     longest = max(d for _, d in dated)
-    chosen = {min(dated, key=lambda x: abs(x[1] - t))[0] for t in TARGET_DTE if t <= longest + 30}
-    chosen |= {e for e in keep if e in expiries}
-    return sorted(chosen)
+    return sorted({min(dated, key=lambda x: abs(x[1] - t))[0] for t in TARGET_DTE if t <= longest + 30})
+
+
+def contracts_to_keep(old, legs):
+    """{(expiry, right): strikes} that a trade may still need a price for.
+
+    Anything the site has published may have been tracked in someone's browser, which we cannot see,
+    so every published contract stays priced until it expires. `legs` are the site's own logged trades.
+    """
+    keep = {}
+    for e in (old or {}).get("chain", []) + (old or {}).get("held", []):
+        for side, right in (("c", "call"), ("p", "put")):
+            keep.setdefault((e["expiry"], right), set()).update(r[0] for r in e[side])
+    for l in legs:
+        keep.setdefault((l["expiry"], l["right"]), set()).add(l["strike"])
+    return keep
+
+
+def in_range(strike, spot):
+    return 0.55 * spot <= strike <= 1.6 * spot
 
 
 def clean_side(rows, spot, keep_strikes=()):
@@ -34,7 +51,7 @@ def clean_side(rows, spot, keep_strikes=()):
         k, bid, ask = num(r.get("strike")), num(r.get("bid")), num(r.get("ask"))
         if not k or not ask or ask <= 0 or bid is None or bid < 0 or bid > ask:
             continue
-        if not (0.55 * spot <= k <= 1.6 * spot) and k not in keep_strikes:
+        if not in_range(k, spot) and k not in keep_strikes:
             continue
         out.append([k, bid, ask, int(num(r.get("volume")) or 0), int(num(r.get("openInterest")) or 0)])
     return sorted(out)

@@ -35,7 +35,7 @@ export function Market({ s, mine }: { s: Summary; mine: Mine }) {
   const trades = s.rows.filter(r => r.picks.directional || r.picks.volatility).length, directional = s.rows.filter(r => r.picks.directional).length
   const rows = useMemo(() => {
     const col = cols.find(c => c.key === sort.key)!, t = q.trim().toLowerCase()
-    const keep = (r: SummaryRow) => show === 'all' || (show === 'trades' ? allowed(r.picks.directional, mine.settings) || allowed(r.picks.volatility, mine.settings) : show === 'often' ? r.status !== 'daily' : r.tag === show)
+    const keep = (r: SummaryRow) => show === 'all' || (show === 'trades' ? allowed(r.picks.directional, mine.settings) || allowed(r.picks.volatility, mine.settings) : show === 'often' ? r.often : r.tag === show)
     return s.rows.filter(keep).filter(r => !t || `${r.symbol} ${r.name} ${r.sector}`.toLowerCase().includes(t)).sort((a, b) => {
       const x = col.value(a), y = col.value(b)
       if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1

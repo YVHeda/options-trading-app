@@ -133,10 +133,10 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
         <label className="check"><input type="checkbox" checked={mom === 'on'} onChange={e => setMom(e.target.checked ? 'on' : 'off')} />Use momentum in the forecast</label>
         <span className="quiet small">Off by default because it did not predict returns in <a href="#/method">our backtest</a>.</span>
       </div>
-      {row.status === 'daily' && <p className="quiet small" style={{ marginBottom: 16 }}>{symbol} is updated once each afternoon. <a href={ADD}>Run the Add ticker form</a> with its symbol to refresh it four times a day.</p>}
+      {!row.often && <p className="quiet small" style={{ marginBottom: 16 }}>{symbol} is updated once each afternoon. <a href={ADD}>Run the Add ticker form</a> with its symbol to refresh it four times a day.</p>}
       {!row.hasOptions && <p className="banner">Yahoo has no usable option quotes for {symbol} right now, so this page shows a price forecast from its own history only.</p>}
       {row.hasOptions && row.liquid < baseConfig.thinBelow && <p className="banner">{symbol} options trade thinly: only {row.liquid} contracts are liquid enough to use. Expect worse prices than shown, and trouble closing early.</p>}
-      {(row.status === 'stale' || row.status === 'missing') && <p className="banner">Yahoo did not return {symbol} in the last refresh, so this page shows older data.</p>}
+      {row.status === 'stale' && <p className="banner">{symbol} missed its latest refresh, so everything here is based on prices from {stamp(row.asOf)}. Treat its trades as out of date.</p>}
       {loaded && quoteLag > 4 && <p className="banner">Option quotes are from {stamp(loaded.data.chainAsOf)}, when the market was last open. The stock price is newer.</p>}
       {error && <p className="banner">{symbol} could not be analyzed: {error}. Try reloading.</p>}
       {!loaded && busy && <p className="quiet" role="status">Running {baseConfig.paths.toLocaleString()} price paths for each holding period…</p>}

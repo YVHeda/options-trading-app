@@ -10,13 +10,14 @@ import { day, pct, signedPct, signedUsd, stamp } from '../ui/format.ts'
 import { baseConfig as c } from '../ui/state.ts'
 
 const LEVELS = ['50', '80', '95'] as const
+const KIND = { directional: 'Directional', volatility: 'Volatility', none: 'Logged before kinds were recorded' }
 const num = (x: number, d: number) => x.toFixed(d).replace('-', '−')
 
 interface Period { mean: number; t: number; dates: number; stocks: number }
 const tests = research as unknown as { stocks: number; winner: string | null; momentum: { id: string; label: string; first: Period; second: Period | null; passed: boolean }[]; value: Period & { passed: boolean } }
 
 export function Method({ s }: { s: Summary }) {
-  const [short, long] = backtest.results, t = s.track, scored = t.forecasts.filter(f => f.count)
+  const [short, long] = backtest.results, t = s.track, scored = t.forecasts.filter(f => f.count), done = t.kinds.some(k => k.closed)
   const build = useCallback((k: Colors) => ({
     grid: { left: 8, right: 8, top: 24, bottom: 4, containLabel: true },
     tooltip: { ...tip(k), trigger: 'axis' as const, valueFormatter: (v: unknown) => pct(Number(v), 1) },
@@ -70,17 +71,20 @@ export function Method({ s }: { s: Summary }) {
         <h2>Live record</h2>
         {!t.since ? <p className="quiet">The first forecasts will be logged at the next mid-afternoon refresh. Results appear here as they come due, starting about three weeks later.</p> : (
           <>
-            <p>Logging since {day(t.since, true)}. {t.picks.open} paper trades open, {t.picks.closed} closed{t.picks.unresolved > 0 && `, ${t.picks.unresolved} could not be priced at exit`}.</p>
+            <p className="prose">Logging since {day(t.since, true)}. Each stock’s best directional trade and best volatility trade are logged as separate paper trades, because they rest on different ideas and one could hide the other.</p>
+            <div className="scroll"><table>
+              <thead><tr><th>Paper trades</th><th className="r">Open</th><th className="r">Closed</th><th className="r">No price at exit</th><th className="r">Won</th><th className="r">Average return on risk</th><th className="r">Predicted</th></tr></thead>
+              <tbody>{t.kinds.map(k => <tr key={k.group ?? 'none'}><td>{KIND[k.group ?? 'none']}</td><td className="r">{k.open}</td><td className="r">{k.closed}</td><td className="r">{k.unresolved}</td><td className="r">{k.closed ? pct(k.winRate!) : 'n/a'}</td><td className="r">{k.closed ? signedPct(k.average!) : 'n/a'}</td><td className="r">{k.closed ? signedPct(k.expected!) : 'n/a'}</td></tr>)}</tbody>
+            </table></div>
             {scored.length > 0 && (
               <table><thead><tr><th>Forecast length</th><th className="r">Scored</th><th className="r">Inside 50% range</th><th className="r">Inside 80% range</th></tr></thead>
                 <tbody>{scored.map(f => <tr key={f.days}><td>{f.days} days</td><td className="r">{f.count}</td><td className="r">{pct(f.in50)}</td><td className="r">{pct(f.in80)}</td></tr>)}</tbody></table>
             )}
-            {t.picks.closed > 0 && <p>Paper trades won {pct(t.picks.winRate!)} of the time and returned {signedPct(t.picks.average!)} of risk on average, against {signedPct(t.picks.expected!)} predicted.</p>}
             {t.recent.length > 0 && (
-              <div className="scroll"><table><thead><tr><th>Stock</th><th>Trade</th><th>Opened</th><th>Closed</th><th className="r">Result</th></tr></thead>
-                <tbody>{t.recent.map((p, i) => <tr key={i}><td>{p.symbol}</td><td>{p.kind}</td><td>{day(p.opened, true)}</td><td>{day(p.closed, true)}</td><td className="r">{p.profit === null ? 'No quote' : `${signedUsd(p.profit)} (${signedPct(p.returnOnRisk!)})`}</td></tr>)}</tbody></table></div>
+              <div className="scroll"><table><thead><tr><th>Stock</th><th>Trade</th><th>Kind</th><th>Opened</th><th>Closed</th><th className="r">Result</th></tr></thead>
+                <tbody>{t.recent.map((p, i) => <tr key={i}><td>{p.symbol}</td><td>{p.kind}</td><td>{KIND[p.group ?? 'none']}</td><td>{day(p.opened, true)}</td><td>{day(p.closed, true)}</td><td className="r">{p.profit === null ? 'No quote' : `${signedUsd(p.profit)} (${signedPct(p.returnOnRisk!)})`}</td></tr>)}</tbody></table></div>
             )}
-            {!scored.length && !t.picks.closed && <p className="quiet">Nothing has come due yet.</p>}
+            {!scored.length && !done && <p className="quiet">Nothing has come due yet.</p>}
           </>
         )}
       </section>
