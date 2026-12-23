@@ -2127,5 +2127,113 @@
   "maxLoss": 376.925,
   "expected": 0.02568097954665007,
   "group": "volatility"
+ },
+ {
+  "symbol": "BX",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 120,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.28125,
+  "maxLoss": 128.775,
+  "expected": 0.05793712981819155,
+  "group": "volatility"
+ },
+ {
+  "symbol": "COP",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 140,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.8450000000000002,
+  "maxLoss": 185.15000000000003,
+  "expected": 0.030679605142420845,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NVS",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long put",
+  "legs": [
+   {
+    "right": "put",
+    "strike": 150,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 2.26875,
+  "maxLoss": 227.52499999999998,
+  "expected": 0.05060527169866194,
+  "group": "directional"
+ },
+ {
+  "symbol": "SHEL",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 100,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.23125,
+  "maxLoss": 123.775,
+  "expected": 0.0246425720455916,
+  "group": "directional"
+ },
+ {
+  "symbol": "UPS",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 115,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 2.1,
+  "maxLoss": 210.65,
+  "expected": 0.033800552391078716,
+  "group": "directional"
+ },
+ {
+  "symbol": "VZ",
+  "opened": "2026-12-23",
+  "exit": "2027-01-13",
+  "kind": "Long put",
+  "legs": [
+   {
+    "right": "put",
+    "strike": 50,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 0.8875000000000001,
+  "maxLoss": 89.4,
+  "expected": 0.061693875041086255,
+  "group": "volatility"
  }
 ]
