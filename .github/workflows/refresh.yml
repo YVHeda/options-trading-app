@@ -30,25 +30,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    permissions:
-      contents: write # commits history to the data branch
+    # Runs code from PyPI, npm and Hugging Face, so it gets no write access. The save job commits the history.
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: { python-version: "3.13", cache: pip }
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: "26", cache: npm, cache-dependency-path: web/package-lock.json }
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/huggingface
-          key: finbert-v1
+          key: finbert-0bc2ac10 # change with REVISION in collector/sentiment.py
       - run: pip install -q -r collector/requirements.txt
       - name: Install headline scoring
         # Optional: without it, news counts as neutral and the site says so.
         continue-on-error: true
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers
+          pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==5.27.1
       - run: npm ci
         working-directory: web
       - run: npm test
@@ -75,11 +75,34 @@ jobs:
           node scripts/prepare.ts --history ../../history $LOG
       - run: npm run build
         working-directory: web
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with: { path: web/dist }
-      - name: Save history
-        working-directory: ../history
+      - name: Pack history
         run: |
+          mkdir "$RUNNER_TEMP/history"
+          touch "$RUNNER_TEMP/history/packed" # never empty, so a lost file is an error and not a first run
+          for f in log.jsonl open.json closed.json; do [ ! -f "../history/$f" ] || cp "../history/$f" "$RUNNER_TEMP/history/"; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: history, path: "${{ runner.temp }}/history", if-no-files-found: error, retention-days: 1 }
+  save:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commits history to the data branch; installs nothing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with: { name: history, path: "${{ runner.temp }}/history" }
+      - name: Save history
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch -q --depth 1 origin data
+            git worktree add -q -B data ../history origin/data
+          else
+            git worktree add -q --orphan -b data ../history
+          fi
+          cd ../history
+          for f in log.jsonl open.json closed.json; do [ ! -f "$RUNNER_TEMP/history/$f" ] || cp "$RUNNER_TEMP/history/$f" .; done
           git add -A
           if ! git diff --cached --quiet; then
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
@@ -87,7 +110,7 @@ jobs:
             git push -q origin data
           fi
   deploy:
-    needs: build
+    needs: [build, save]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -97,4 +120,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

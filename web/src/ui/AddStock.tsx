@@ -26,7 +26,7 @@ export function AddStock({ s, start = '' }: { s: Summary; start?: string }) {
       {q.trim() && !ok && <p className="loss">That does not look like a US ticker. Use one to five letters, such as KO or BRK-B.</p>}
       {row && <p><a href={`#/${symbol}/forecast`}>{row.name}</a> is already on your list.</p>}
       {ok && !row && known && <Known symbol={symbol} c={known} />}
-      {ok && !row && <p className="quiet small">This opens GitHub with the request filled in. Select “Create” there. The stock appears here about 10 minutes later, and stays on the list even if it fails the screen.</p>}
+      {ok && !row && <p className="quiet small">This opens GitHub with the request filled in. Select “Create” there. The stock appears here about 10 minutes later, and stays on the list even if it fails the screen. Requests are public, under your GitHub name.</p>}
     </div>
   )
 }

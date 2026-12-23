@@ -1,2 +1,2 @@
 yfinance==1.9.0
-pytest
+pytest==9.2.0

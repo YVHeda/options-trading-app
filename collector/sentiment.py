@@ -1,5 +1,8 @@
 """Scores headlines with FinBERT. Any failure leaves scores as None (neutral)."""
 
+# One exact copy of the model, so a changed upload cannot reach the site.
+REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+
 
 def score_all(news_by_symbol):
     """Sets item['score'] in [-1, 1] in place. Returns 'finbert' or 'unavailable'."""
@@ -11,7 +14,8 @@ def score_all(news_by_symbol):
     try:
         from transformers import pipeline
 
-        clf = pipeline("text-classification", model="ProsusAI/finbert", top_k=None, device=-1)
+        clf = pipeline("text-classification", model="ProsusAI/finbert", revision=REVISION,
+                       model_kwargs={"use_safetensors": True}, top_k=None, device=-1)
         results = clf([n["title"] for n in items], batch_size=16, truncation=True)
         for n, res in zip(items, results):
             p = {r["label"].lower(): r["score"] for r in res}

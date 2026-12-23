@@ -66,6 +66,13 @@ npm run dev
 
 Tests: `python -m pytest collector`, and `npm test` in `web`. Backtest: `npm run backtest` in `web`.
 
+## Security and privacy
+
+- The site has no accounts, cookies, analytics or server. Limits and tracked trades are kept in the browser and never sent. Browsers share that storage between all sites under the same `github.io` name.
+- Everything in this repository is public, including the list and requests to add a stock.
+- The published page may load only its own files (see `CSP` in `web/vite.config.ts`).
+- Workflow jobs that run outside packages have read-only access. Jobs that can write install nothing. Actions, PyTorch, Transformers and the headline model are pinned to exact versions, so update them by hand.
+
 ## Data
 
 Yahoo data comes through the unofficial `yfinance` library. Yahoo intends it for personal use.

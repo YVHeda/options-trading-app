@@ -1,12 +1,11 @@
-"""Adds one stock or fund to the list after checking that Yahoo has usable data for it.
+"""Checks that Yahoo has usable data for a stock or fund, and adds it to the list.
 
-Usage: python add_ticker.py ROKU. Also accepts the title of a request made on the site, "Add ticker: ROKU".
+Usage: python add_ticker.py ROKU to check, then the same with --write to add it. They are apart so that the step
+with permission to change the repository needs no outside packages. Also accepts the title of a request made on the site, "Add ticker: ROKU".
 """
 import json
 import re
 import sys
-
-import yfinance as yf
 
 from universe import FILE, dump, symbols
 
@@ -35,10 +34,13 @@ def problem(symbol, info, days):
     return None
 
 
-def main():
-    symbol = parse(sys.argv[1])
-    if not re.fullmatch(r"[A-Z]{1,5}(-[A-Z]{1,2})?", symbol):
-        sys.exit("That does not look like a US stock symbol.")
+def valid(symbol):
+    return re.fullmatch(r"[A-Z]{1,5}(-[A-Z]{1,2})?", symbol) is not None
+
+
+def check(symbol):
+    import yfinance as yf
+
     t = yf.Ticker(symbol)
     try:
         info, days = t.info, len(t.history(period="2y"))
@@ -49,10 +51,21 @@ def main():
         sys.exit(why)
     if not t.options:
         print(f"Note: {symbol} has no listed options, so the site will show a price forecast only.")
+
+
+def write(symbol):
     text = FILE.read_text(encoding="utf-8")
     new = add(text, symbol)
     print(f"{symbol} is already on the list." if new == text else f"Added {symbol}.")
     FILE.write_text(new, encoding="utf-8", newline="\n")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--write"]
+    symbol = parse(args[0])
+    if not valid(symbol):
+        sys.exit("That does not look like a US stock symbol.")
+    (write if "--write" in sys.argv else check)(symbol)
 
 
 if __name__ == "__main__":
