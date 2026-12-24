@@ -44,7 +44,7 @@ body { min-height: 100dvh; display: flex; flex-direction: column; margin: 0; bac
 #root { flex: 1; display: flex; flex-direction: column; } main { flex: 1; } footer { width: 100%; }
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
-h1, h2, .brand, .result { font-family: var(--display); }
+h1, h2, .result { font-family: var(--display); }
 h1 { font-size: 2.75rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 strong { font-weight: 600; }
 h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; }
@@ -67,8 +67,8 @@ p { text-wrap: pretty; }
 .board h1 + p { margin-top: 12px; } .board:has(+ div > .ticket), .board:has(+ .sheet .ticket) > .in { padding-bottom: 104px; }
 .sheet { padding-top: 48px; padding-bottom: 80px; }
 .top-in { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; } .board.top > .in { padding-top: 16px; padding-bottom: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.5rem; line-height: 1.25; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.logo { flex: none; height: 28px; fill: currentColor; } .logo-top { fill: var(--orange); }
+/* The name stands on the profit shape of an iron condor, which is also a desk: yellow where the trade makes money, chalk where the loss is capped. */
+.brand img { display: block; width: auto; height: 44px; }
 .top nav, .tabs { display: flex; gap: 4px 24px; }
 .top nav a, .tabs a { padding: 8px 0 4px; text-decoration: none; color: var(--ink-2); border-bottom: 3px solid transparent; }
 .top nav a:hover, .tabs a:hover { color: var(--ink); }
