@@ -10,6 +10,7 @@ import { Strategy } from './pages/Strategy.tsx'
 import { AddStock } from './ui/AddStock.tsx'
 import { Banner } from './ui/Banner.tsx'
 import { Board, Sheet } from './ui/Board.tsx'
+import { Logo } from './ui/Logo.tsx'
 import { hoursSince, signedPct, stamp, usd } from './ui/format.ts'
 import { baseConfig, getJson, useAnalysis, useMine, useStored, type Mine } from './ui/state.ts'
 
@@ -38,7 +39,7 @@ export function App() {
   return (
     <>
       <header className="top board"><div className="in top-in">
-        <a className="brand" href="#/market">Options Desk</a>
+        <a className="brand" href="#/market"><Logo />Options Desk</a>
         <nav aria-label="Main">
           <a href="#/market" aria-current={page === 'market' ? 'page' : undefined}>Market</a>
           <a href="#/method" aria-current={page === 'method' ? 'page' : undefined}>Method and record</a>
