@@ -2235,5 +2235,95 @@
   "maxLoss": 89.4,
   "expected": 0.061693875041086255,
   "group": "volatility"
+ },
+ {
+  "symbol": "DELL",
+  "opened": "2026-12-24",
+  "exit": "2027-01-14",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 365,
+    "expiry": "2027-01-22",
+    "qty": 1
+   }
+  ],
+  "entry": 27.00625,
+  "maxLoss": 2701.275,
+  "expected": 0.02249907699473937,
+  "group": "directional"
+ },
+ {
+  "symbol": "HD",
+  "opened": "2026-12-24",
+  "exit": "2027-01-14",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 340,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 4.3374999999999995,
+  "maxLoss": 434.3999999999999,
+  "expected": 0.022794908293809906,
+  "group": "volatility"
+ },
+ {
+  "symbol": "NEE",
+  "opened": "2026-12-24",
+  "exit": "2027-01-14",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 85,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.05,
+  "maxLoss": 105.65,
+  "expected": 0.02650540710662309,
+  "group": "volatility"
+ },
+ {
+  "symbol": "RCL",
+  "opened": "2026-12-24",
+  "exit": "2027-01-14",
+  "kind": "Long put",
+  "legs": [
+   {
+    "right": "put",
+    "strike": 300,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 6.4125000000000005,
+  "maxLoss": 641.9,
+  "expected": 0.02473836584239308,
+  "group": "volatility"
+ },
+ {
+  "symbol": "SHEL",
+  "opened": "2026-12-24",
+  "exit": "2027-01-14",
+  "kind": "Long call",
+  "legs": [
+   {
+    "right": "call",
+    "strike": 100,
+    "expiry": "2027-01-15",
+    "qty": 1
+   }
+  ],
+  "entry": 1.3875,
+  "maxLoss": 139.4,
+  "expected": 0.04016161303287446,
+  "group": "volatility"
  }
 ]
