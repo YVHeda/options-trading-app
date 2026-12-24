@@ -55,7 +55,7 @@ export function Method({ s }: { s: Summary }) {
   }), [])
   return (
     <>
-      <Board><h1>Method and track record</h1><p className="quiet" style={{ marginTop: 6 }}>Data refreshed {stamp(s.generated)}. Backtest run {day(backtest.run, true)}.</p></Board>
+      <Board><h1>Method and track record</h1><p className="quiet">Data refreshed {stamp(s.generated)}. Backtest run {day(backtest.run, true)}.</p></Board>
       <Sheet><div className="grid">
       <section className="panel w7">
         <h2>Are the price ranges honest?</h2>
@@ -63,11 +63,11 @@ export function Method({ s }: { s: Summary }) {
         <Chart build={build} height={280} label="Promised versus actual coverage of forecast ranges"
           legend={k => [{ color: k.neutral, name: 'Promised' }, { color: k.blue, name: '3 weeks, actual' }, { color: k.orange, name: '3 months, actual' }]}
           table={{ head: ['Range', '3 weeks', '3 months'], rows: LEVELS.map(l => [`${l}%`, ...backtest.results.map(r => pct(r.coverage[l], 1))]) }} />
-        <p className="small" style={{ marginTop: 10 }}>This tests the historical half of the model. Yahoo has no past option prices, so the option-implied half is untested. Today’s large companies also flatter the past, because failures are not in the list.</p>
+        <p className="small" style={{ marginTop: 12 }}>This tests the historical half of the model. Yahoo has no past option prices, so the option-implied half is untested. Today’s large companies also flatter the past, because failures are not in the list.</p>
       </section>
       <section className="panel w5 stack">
         <h2>Momentum did not help in this test</h2>
-        <p>Stocks with stronger momentum did not go on to do better. The link between score and later return was {num(short.momentum.rankCorrelation, 3)} at 3 weeks (t = {num(short.momentum.rankCorrelationT, 1)}) and {num(long.momentum.rankCorrelation, 3)} at 3 months (t = {num(long.momentum.rankCorrelationT, 1)}). A t beyond ±2 would suggest a real effect.</p>
+        <p>Stocks with stronger momentum did not go on to do better. The link between score and later return was {num(short.momentum.rankCorrelation, 3)} at 3 weeks (t = {num(short.momentum.rankCorrelationT, 1)}) and {num(long.momentum.rankCorrelation, 3)} at 3 months (t = {num(long.momentum.rankCorrelationT, 1)}). A t beyond ±2 would suggest a real effect.</p>
         <p>So momentum is off by default. You can switch it on for any stock.</p>
         <p>Extreme moves without earnings behind them tended to partly reverse ({short.overreaction.count} cases), which fits Graham’s view. The sample is too small and clustered to trade on alone.</p>
       </section>
@@ -79,7 +79,7 @@ export function Method({ s }: { s: Summary }) {
           <thead><tr><th>Definition</th><th className="r">Link to later return, 2017-2022</th><th className="r">t</th><th className="r">2023-2026</th><th>Result</th></tr></thead>
           <tbody>{tests.momentum.map(m => <tr key={m.id}><td>{m.label}</td><td className="r">{num(m.first.mean, 3)}</td><td className="r">{num(m.first.t, 1)}</td><td className="r">{m.second ? num(m.second.mean, 3) : 'Not opened'}</td><td>{m.passed ? 'Passed' : 'Did not pass'}</td></tr>)}</tbody>
         </table></div>
-        <p className="prose">Comparing each stock’s earnings yield with its own past gave {num(tests.value.mean, 3)} (t = {num(tests.value.t, 1)}) on only {tests.value.dates} dates, because Yahoo has about four years of earnings. {tests.value.passed ? 'It passed.' : 'It did not pass, so Graham value is unchanged.'}</p>
+        <p className="prose">Comparing each stock’s earnings yield with its own past gave {num(tests.value.mean, 3)} (t = {num(tests.value.t, 1)}) on only {tests.value.dates} dates, because Yahoo has about four years of earnings. {tests.value.passed ? 'It passed.' : 'It did not pass, so Graham value is unchanged.'}</p>
       </section>
       <section className="panel w12 stack">
         <h2>Volatility trades lost in this test</h2>

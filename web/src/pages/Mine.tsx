@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LEVELS, type Level } from '../engine/strategies.ts'
 import { closePick } from '../engine/track.ts'
 import type { TickerData } from '../engine/types.ts'
+import { Banner } from '../ui/Banner.tsx'
 import { Board, Sheet } from '../ui/Board.tsx'
 import { day, legText, pct, signedPct, signedUsd, stamp, usd } from '../ui/format.ts'
 import { baseConfig, getJson, type Mine as MineState, type MyTrade } from '../ui/state.ts'
@@ -29,7 +30,7 @@ export function Mine({ mine }: { mine: MineState }) {
   const known = trades.map(t => marks[t.id]).filter((m): m is Mark => !!m && m !== 'failed' && m.profit !== null)
   return (
     <>
-      <Board><h1>My limits and trades</h1><p className="quiet" style={{ marginTop: 6 }}>Everything on this page is stored in this browser only. Clearing your browser data erases it, and other devices will not see it.</p></Board>
+      <Board><h1>My limits and trades</h1><p className="quiet">Everything on this page is stored in this browser only. Clearing your browser data erases it, and other devices will not see it.</p></Board>
       <Sheet><div className="grid">
       <section className="panel w5">
         <h2>Limits</h2>
@@ -51,16 +52,16 @@ export function Mine({ mine }: { mine: MineState }) {
       </section>
       <section className="panel w7">
         <h2>Money at risk</h2>
-        <p className="result num" style={{ margin: '10px 0 4px' }}>{usd(atRisk, 0)}</p>
+        <p className="result num" style={{ margin: '8px 0 4px' }}>{usd(atRisk, 0)}</p>
         <p className="quiet">{s.maxTotal === null ? 'If every open trade below loses the most it can. Set a total limit to be warned before you go over it.'
           : atRisk > s.maxTotal ? `${usd(atRisk - s.maxTotal, 0)} over your ${usd(s.maxTotal, 0)} limit.` : `${pct(atRisk / s.maxTotal)} of your ${usd(s.maxTotal, 0)} limit.`}</p>
-        {s.maxTotal !== null && atRisk > s.maxTotal && <p className="banner" style={{ margin: '14px 0 0' }}>Open trades can lose more than your total limit.</p>}
-        {known.length > 0 && <p style={{ marginTop: 14 }}>Closing {known.length === trades.length ? 'everything' : `the ${known.length} that could be priced`} at the latest quotes: <strong className={known.reduce((a, m) => a + m.profit!, 0) >= 0 ? 'gain' : 'loss'}>{signedUsd(known.reduce((a, m) => a + m.profit!, 0))}</strong></p>}
+        {s.maxTotal !== null && atRisk > s.maxTotal && <Banner>Open trades can lose more than your total limit.</Banner>}
+        {known.length > 0 && <p style={{ marginTop: 16 }}>Closing {known.length === trades.length ? 'everything' : `the ${known.length} that could be priced`} at the latest quotes: <strong className={known.reduce((a, m) => a + m.profit!, 0) >= 0 ? 'gain' : 'loss'}>{signedUsd(known.reduce((a, m) => a + m.profit!, 0))}</strong></p>}
       </section>
       <section className="panel w12">
         <h2>Open trades</h2>
         {!trades.length ? <p className="quiet">None yet. On any stock’s Strategy page, select “Track this trade” to paper trade it here.</p> : (
-          <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
+          <div className="scroll"><table className="dense" style={{ marginTop: 12 }}>
             <thead><tr><th>Stock</th><th>Trade</th><th>Opened</th><th>Close by</th><th className="r">Max loss</th><th className="r">If closed now</th><th><span className="sr">Remove</span></th></tr></thead>
             <tbody>{trades.map(t => {
               const m = marks[t.id]

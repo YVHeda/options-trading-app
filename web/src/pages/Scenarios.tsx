@@ -3,6 +3,7 @@ import { addDays } from '../engine/math.ts'
 import { toLegs } from '../engine/pricing.ts'
 import type { Goal } from '../engine/ranking.ts'
 import { heatmap, presets, scenarioProfit } from '../engine/scenarios.ts'
+import { Banner } from '../ui/Banner.tsx'
 import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, blend, Chart, readable, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
@@ -65,7 +66,7 @@ export function Scenarios({ l, h }: { l: Loaded; h: HorizonResult }) {
             </select>
           )}
         </div>
-        {!h.ranking.qualified.length && <p className="banner">This trade did not clear costs. It is shown only so you can see how it would behave.</p>}
+        {!h.ranking.qualified.length && <Banner>This trade did not clear costs. It is shown only so you can see how it would behave.</Banner>}
         <div className="grid" style={{ marginTop: 16 }}>
           <div className="w8 sliders">
             {slider('Stock price', `${usd(price)} (${signedPct(move / 100)})`, move, setMove, -Math.round(span * 100), Math.round(span * 100), 0.5)}

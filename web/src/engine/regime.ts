@@ -44,14 +44,14 @@ export function assessRegime(m: MarketData, universe: { closes: number[] }[]): R
   const crowding = 0.5 * clamp(corr / 0.6, 0, 1) + 0.5 * clamp((mtum + 0.5) / 2.5, 0, 1)
 
   const pct = (x: number) => `${Math.round(x * 100)}%`
-  const sd = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1)} sd`
+  const sd = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1).replace('-', '−')} sd`
   const parts: (RegimePart & { w: number })[] = [
     { id: 'vix', w: 0.25, label: 'VIX level', value: vix.toFixed(1), score: 1 - 2 * rank, note: `Higher than ${pct(rank)} of the last two years` },
-    { id: 'term', w: 0.25, label: 'VIX term structure', value: `${slope >= 0 ? '+' : ''}${(slope * 100).toFixed(0)}%`, score: clamp(slope / 0.15, -1, 1), note: slope >= 0 ? '3-month VIX above spot VIX: calm' : 'Inverted: near-term stress' },
+    { id: 'term', w: 0.25, label: 'VIX term structure', value: `${slope >= 0 ? '+' : ''}${(slope * 100).toFixed(0).replace('-', '−')}%`, score: clamp(slope / 0.15, -1, 1), note: slope >= 0 ? '3-month VIX above spot VIX: calm' : 'Inverted: near-term stress' },
     { id: 'breadth', w: 0.2, label: 'Market breadth', value: `${pct(b50)} / ${pct(b200)}`, score: clamp(((b50 + b200) / 2 - 0.5) * 2.5 + 0.2 * equal, -1, 1), note: 'Tracked stocks above their 50 / 200-day average' },
     { id: 'credit', w: 0.2, label: 'Credit spreads (ETF proxy)', value: sd(high), score: clamp((0.7 * high + 0.3 * grade) / 2, -1, 1), note: 'High-yield bonds vs Treasuries over one month' },
     { id: 'pc', w: 0.1, label: 'SPY put/call volume', value: pc === null ? 'n/a' : pc.toFixed(2), score: pc === null ? 0 : clamp((1.3 - pc) / 0.6, -1, 1), note: 'Above about 1.3 means heavy hedging' },
-    { id: 'crowding', w: 0, label: 'Momentum crowding (proxy)', value: pct(crowding), score: 0, note: `Leader correlation ${corr.toFixed(2)}; momentum ETF vs SPY ${sd(mtum)}. Only weakens the momentum input` },
+    { id: 'crowding', w: 0, label: 'Momentum crowding (proxy)', value: pct(crowding), score: 0, note: `Leader correlation ${corr.toFixed(2).replace('-', '−')}; momentum ETF vs SPY ${sd(mtum)}. Only weakens the momentum input` },
   ]
   const score = parts.reduce((a, p) => a + p.score * p.w, 0)
   const curve: [string, number, string][] = [['9 day', 9, 'vix9d'], ['30 day', 30, 'vix'], ['3 month', 91, 'vix3m'], ['6 month', 182, 'vix6m']]

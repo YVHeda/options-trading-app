@@ -1,4 +1,4 @@
-const PATHS = { up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7', right: 'M9 5l7 7-7 7', plus: 'M12 4v16M4 12h16', check: 'M4 13l5 5L20 6' } as const
+const PATHS = { up: 'M5 15l7-7 7 7', down: 'M5 9l7 7 7-7', right: 'M9 5l7 7-7 7', plus: 'M12 4v16M4 12h16', check: 'M4 13l5 5L20 6', alert: 'M12 4L2.5 20.5h19zM12 10v5M12 16.5v2' } as const
 export type IconName = keyof typeof PATHS
 
 /** Sized in em, with strokes as thick as the letters beside it (--stem in styles.css follows the text weight). */

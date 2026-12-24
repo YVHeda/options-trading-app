@@ -8,6 +8,7 @@ import { Scenarios } from './pages/Scenarios.tsx'
 import { Stock } from './pages/Stock.tsx'
 import { Strategy } from './pages/Strategy.tsx'
 import { AddStock } from './ui/AddStock.tsx'
+import { Banner } from './ui/Banner.tsx'
 import { Board, Sheet } from './ui/Board.tsx'
 import { hoursSince, signedPct, stamp, usd } from './ui/format.ts'
 import { baseConfig, getJson, useAnalysis, useMine, useStored, type Mine } from './ui/state.ts'
@@ -49,7 +50,7 @@ export function App() {
       </div></header>
       <main>
         {(error || !summary) && <Sheet>
-        {error && <p className="banner">Market data did not load ({error}). Reload the page. If it keeps failing, check the latest “Refresh data” run on GitHub.</p>}
+        {error && <Banner>Market data did not load ({error}). Reload the page. If it keeps failing, check the latest “Refresh data” run on GitHub.</Banner>}
         {!summary && !error && <p className="quiet">Loading market data…</p>}
         </Sheet>}
         {summary && <Freshness s={summary} />}
@@ -99,7 +100,7 @@ function Freshness({ s }: { s: Summary }) {
   // Weekends and the Monday before the first refresh legitimately show Friday's data.
   const weekday = new Date().getUTCDay(), limit = weekday === 0 || weekday === 1 || weekday === 6 ? 90 : 30
   if (hoursSince(s.generated) < limit && !s.marketStale) return null
-  return <Board><p className="banner">This data is from {stamp(s.generated)}. The scheduled refresh may have stopped or Yahoo may be unavailable. Treat every price here as out of date.</p></Board>
+  return <Board><Banner>This data is from {stamp(s.generated)}. The scheduled refresh may have stopped or Yahoo may be unavailable. Treat every price here as out of date.</Banner></Board>
 }
 
 function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab: string; mine: Mine }) {
@@ -129,11 +130,11 @@ function StockShell({ s, symbol, tab, mine }: { s: Summary; symbol: string; tab:
         <label className="check"><input type="checkbox" checked={mom === 'on'} onChange={e => setMom(e.target.checked ? 'on' : 'off')} />Use momentum in the forecast</label>
         <span className="quiet small">Off by default because it did not predict returns in <a href="#/method">our backtest</a>.</span>
       </div>
-      {!row.hasOptions && <p className="banner">Yahoo has no usable option quotes for {symbol} right now, so this page shows a price forecast from its own history only.</p>}
-      {row.hasOptions && row.liquid < baseConfig.thinBelow && <p className="banner">{symbol} options trade thinly: only {row.liquid} contracts are liquid enough to use. Expect worse prices than shown, and trouble closing early.</p>}
-      {row.status === 'stale' && <p className="banner">{symbol} missed its latest refresh, so everything here is based on prices from {stamp(row.asOf)}. Treat its trades as out of date.</p>}
-      {loaded && quoteLag > 4 && <p className="banner">Option quotes are from {stamp(loaded.data.chainAsOf)}, when the market was last open. The stock price is newer.</p>}
-      {error && <p className="banner">{symbol} could not be analyzed: {error}. Try reloading.</p>}
+      {!row.hasOptions && <Banner>Yahoo has no usable option quotes for {symbol} right now, so this page shows a price forecast from its own history only.</Banner>}
+      {row.hasOptions && row.liquid < baseConfig.thinBelow && <Banner>{symbol} options trade thinly: only {row.liquid} contracts are liquid enough to use. Expect worse prices than shown, and trouble closing early.</Banner>}
+      {row.status === 'stale' && <Banner>{symbol} missed its latest refresh, so everything here is based on prices from {stamp(row.asOf)}. Treat its trades as out of date.</Banner>}
+      {loaded && quoteLag > 4 && <Banner>Option quotes are from {stamp(loaded.data.chainAsOf)}, when the market was last open. The stock price is newer.</Banner>}
+      {error && <Banner>{symbol} could not be analyzed: {error}. Try reloading.</Banner>}
       {!loaded && busy && <p className="quiet" role="status">Running {baseConfig.paths.toLocaleString()} price paths for each holding period…</p>}
       </Board>
       {loaded && h && (

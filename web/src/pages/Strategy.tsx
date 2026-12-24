@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import vol from '../../../config/volatility_test.json'
 import type { ExitTest } from '../engine/exits.ts'
 import { toLegs } from '../engine/pricing.ts'
 import { profitCurve, type Evaluated, type Goal, type Group } from '../engine/ranking.ts'
+import { Banner } from '../ui/Banner.tsx'
 import { Board, Sheet } from '../ui/Board.tsx'
 import { axis, Chart, tip, type Colors } from '../ui/Chart.tsx'
 import { day, legText, pct, shortLegs, signedPct, signedUsd, usd } from '../ui/format.ts'
@@ -42,17 +43,19 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
   const list = useMemo(() => sorted(h, goal, group), [h, goal, group])
   useEffect(() => setI(0), [list])
   const e = list[Math.min(i, list.length - 1)] as Evaluated | undefined
+  const rank = (
+    <div className="rank">
+      <label className="quiet" htmlFor="goal">Rank by</label>
+      <select id="goal" value={goal} onChange={x => setGoal(x.target.value as Goal)}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+    </div>
+  )
   return (
     <>
       <Board>
-      <div className="controls">
-        {h.ranking.qualified.length > 0 && <div className="seg" role="group" aria-label="Kind of trade">
+        {h.ranking.qualified.length > 0 && <div className="controls"><div className="seg" role="group" aria-label="Kind of trade">
           {(Object.keys(GROUPS) as Group[]).map(g => <button key={g} disabled={!count(g)} aria-pressed={group === g} onClick={() => setPicked(g)}>{GROUPS[g][0]} ({count(g)})</button>)}
-        </div>}
-        <label className="quiet" htmlFor="goal">Rank by</label>
-        <select id="goal" value={goal} onChange={x => setGoal(x.target.value as Goal)}>{Object.entries(GOALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-      </div>
-      {e ? <Called e={e} l={l} h={h} top={i === 0} note={GROUPS[group][1] + (count('directional') ? '' : ' No trade that relies on direction clears costs here.')} /> : <NoTrade l={l} h={h} />}
+        </div></div>}
+      {e ? <Called rank={rank} e={e} l={l} h={h} top={i === 0} note={GROUPS[group][1] + (count('directional') ? '' : ' No trade that relies on direction clears costs here.')} /> : <NoTrade rank={rank} l={l} h={h} />}
       </Board>
       <Sheet><div className="grid">
         {e && <Ticket e={e} l={l} mine={mine} />}
@@ -63,7 +66,7 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
           <section className="panel w12">
             <h2>All {GROUPS[group][0].toLowerCase()} trades that clear costs</h2>
             <p className="quiet small">{h.ranking.considered} combinations tested, {list.length} qualified{list.length > 15 && ', top 15 shown'}. Select one to see its ticket.</p>
-            <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
+            <div className="scroll"><table className="dense" style={{ marginTop: 12 }}>
               <thead><tr><th>Strategy</th><th>Legs</th><th>Expiry</th><th className="r">Cost</th><th className="r">Max loss</th><th className="r">Expected return on risk</th><th className="r">Chance of profit</th><th>Depends on forecast</th></tr></thead>
               <tbody>{list.slice(0, 15).map((x, j) => (
                 <tr key={j} className={x === e ? 'on' : ''}>
@@ -83,12 +86,12 @@ export function Strategy({ l, h, onHorizon, mine, askExits }: Props & { onHorizo
 }
 
 /** The chosen trade, chalked up: what it is and where it makes money. */
-function Called({ e, l, h, top, note }: Props & { e: Evaluated; top: boolean; note: string }) {
+function Called({ e, l, h, top, note, rank }: Props & { rank: ReactNode; e: Evaluated; top: boolean; note: string }) {
   const c = useCurves(e, { l, h })
   return (
     <section>
-      {e.group === 'volatility' && <p className="banner"><strong>This kind of trade lost in our history test.</strong> When options looked this cheap in the past, they still turned out too expensive {pct(1 - vol.cheap.all.won)} of the time. Treat the expected profit below as unproven. <a href="#/method">See the test</a>.</p>}
-      <h2 className="call">{e.kind}</h2>
+      {e.group === 'volatility' && <Banner><strong>This kind of trade lost in our history test.</strong> When options looked this cheap in the past, they still turned out too expensive {pct(1 - vol.cheap.all.won)} of the time. Treat the expected profit below as unproven. <a href="#/method">See the test</a>.</Banner>}
+      <div className="head call-row"><h2 className="call">{e.kind}</h2>{rank}</div>
       <p>{top ? 'Top-ranked trade' : 'Selected trade'} for a {e.outlook} outlook. Close it by {day(e.exitDate, true)}.</p>
       <p className="quiet prose">{note}</p>
       <Ruler spot={l.result.analysis.surface.spot} range={h.forecast.range80} breakevens={e.breakevens} prices={c.prices} profit={c.exit}
@@ -138,8 +141,8 @@ function Track({ e, symbol, opened, mine }: { e: Evaluated; symbol: string; open
   const legs = toLegs(e.legs), same = (x: unknown) => JSON.stringify(x) === JSON.stringify(legs), on = mine.trades.some(t => t.symbol === symbol && same(t.legs))
   const total = mine.atRisk + e.maxLoss, max = mine.settings.maxTotal
   return (
-    <div className="stack" style={{ marginTop: 18 }}>
-      {!on && max !== null && total > max && <p className="banner" style={{ margin: 0 }}>Adding this would put {usd(total, 0)} at risk, over your {usd(max, 0)} total limit.</p>}
+    <div className="stack" style={{ marginTop: 16 }}>
+      {!on && max !== null && total > max && <Banner>Adding this would put {usd(total, 0)} at risk, over your {usd(max, 0)} total limit.</Banner>}
       <p className="num"><button className="btn" disabled={on} onClick={() => mine.setTrades([...mine.trades, { id: `${Date.now()}`, symbol, opened, exit: e.exitDate, kind: e.kind, legs, entry: e.entry, maxLoss: e.maxLoss, expected: e.returnOnRisk, group: e.group }])}><Swap on={on} a="plus" b="check" />{on ? 'Tracking' : 'Track this trade'}</button> <span className="quiet small">{on ? <>See it in <a href="#/mine">My limits and trades</a>.</> : 'Saves it in this browser as a paper trade. No order is placed.'}</span></p>
     </div>
   )
@@ -155,7 +158,7 @@ function Exits({ h, index, ask }: { h: HorizonResult; index: number; ask: Ask })
       {!t ? <p className="quiet" role="status">Testing exit rules…</p> : (
         <>
           <p className="quiet small">{best ? `“${best.label}” raised the average result in the simulation.` : 'No rule clearly beat holding to the planned exit. Targets and stops change how results are spread out more than how much you make on average.'} {t.checkEvery < 1.5 ? 'Checked once a day.' : `Checked about every ${Math.round(t.checkEvery)} days.`}</p>
-          <div className="scroll"><table className="dense" style={{ marginTop: 10 }}>
+          <div className="scroll"><table className="dense" style={{ marginTop: 12 }}>
             <thead><tr><th>Rule</th><th className="r">Expected profit</th><th className="r">Chance of profit</th><th className="r">Average of worst 5%</th><th className="r">Average days held</th><th>Compared with holding</th></tr></thead>
             <tbody>{t.results.map(r => (
               <tr key={r.label}><td>{r.label}</td><td className="r">{signedUsd(r.ev)}</td><td className="r">{pct(r.probProfit)}</td><td className="r">{usd(-r.tailLoss, 0)}</td><td className="r">{r.averageDays.toFixed(0)}</td>
@@ -168,12 +171,12 @@ function Exits({ h, index, ask }: { h: HorizonResult; index: number; ask: Ask })
   )
 }
 
-function NoTrade({ l, h }: Props) {
+function NoTrade({ l, h, rank }: Props & { rank: ReactNode }) {
   const c = h.ranking.closest, sym = l.data.symbol
   return (
     <section>
-      <h2 className="call">No trade</h2>
-      <p className="prose" style={{ marginTop: 8 }}>
+      <div className="head call-row"><h2 className="call">No trade</h2>{rank}</div>
+      <p className="prose">
         {h.ranking.considered === 0 && h.ranking.blocked > 0
           ? <>All {h.ranking.blocked} possible {sym} trades are outside <a href="#/mine">your limits</a>.</>
           : h.ranking.considered === 0
@@ -181,7 +184,7 @@ function NoTrade({ l, h }: Props) {
           : `None of ${h.ranking.considered} combinations is expected to return at least ${pct(l.cfg.ranking.minReturnOnRisk)} of the money at risk after costs. ${sym} options look fairly priced for this forecast.`}
         {h.ranking.considered > 0 && h.ranking.blocked > 0 && ` Another ${h.ranking.blocked} were skipped because of your limits.`}
       </p>
-      {c && <p className="quiet prose" style={{ marginTop: 10 }}>The closest was a {c.kind.toLowerCase().replace('leaps', 'LEAPS')} ({toLegs(c.legs).map(legText).join('; ')}) with an expected return on risk of {signedPct(c.returnOnRisk)}.</p>}
+      {c && <p className="quiet prose" style={{ marginTop: 12 }}>The closest was a {c.kind.toLowerCase().replace('leaps', 'LEAPS')} ({toLegs(c.legs).map(legText).join('; ')}) with an expected return on risk of {signedPct(c.returnOnRisk)}.</p>}
     </section>
   )
 }
@@ -244,10 +247,10 @@ function Compare({ l, goal, now, onHorizon }: { l: Loaded; goal: Goal; now: stri
     <section className="panel w12">
       <h2>Short-dated or LEAPS?</h2>
       <p className="quiet small">Best trade for each holding period. Longer holds tie up money longer, so weigh the return against the time.</p>
-      <div className="scroll"><table className="dense" style={{ margin: '10px 0 24px' }}>{head('Holding period')}
+      <div className="scroll"><table className="dense" style={{ margin: '12px 0 24px' }}>{head('Holding period')}
         <tbody>{l.result.horizons.map(h => <tr key={h.id} className={h.id === now ? 'on' : ''}><td><button className="btn" onClick={() => onHorizon(h.id)}>{h.label}</button></td>{cells(sorted(h, goal)[0])}</tr>)}</tbody></table></div>
       <h3>Which option length suits a 2-3 week hold</h3>
-      <div className="scroll"><table className="dense" style={{ marginTop: 6 }}>{head('Option length')}
+      <div className="scroll"><table className="dense" style={{ marginTop: 8 }}>{head('Option length')}
         <tbody>{groups.map(g => <tr key={g.label}><td>{g.label}</td>{cells(g.e)}</tr>)}</tbody></table></div>
     </section>
   )

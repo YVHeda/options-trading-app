@@ -6,7 +6,7 @@ import { signedPct } from './format.ts'
 export const Board = ({ children }: { children: ReactNode }) => <div className="board"><div className="in">{children}</div></div>
 export const Sheet = ({ children }: { children: ReactNode }) => <div className="in sheet">{children}</div>
 
-const ROW = 21
+const ROW = 20
 
 /** Tickers stacked either side of a centre line, by how dear their options are against how much the stock has been moving. */
 export function QuoteBoard({ rows }: { rows: SummaryRow[] }) {
@@ -29,7 +29,7 @@ export function QuoteBoard({ rows }: { rows: SummaryRow[] }) {
     const x = Math.max(-1, Math.min(0.9999, r.volGap / reach))
     columns[Math.floor((x + 1) * half)].push(r)
   }
-  const tall = Math.max(...columns.map(c => c.length)), H = tall * ROW + 10
+  const tall = Math.max(...columns.map(c => c.length)), H = tall * ROW + 8
   return (
     <figure className="quotes">
       <div ref={ref} className="quotes-plot" style={{ height: H }}>

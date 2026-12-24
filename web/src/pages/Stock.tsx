@@ -124,7 +124,7 @@ function Drivers({ l, h }: Props) {
       <h2>What moves the forecast</h2>
       <p className="quiet small">Effect of each input on the average price by the exit date.</p>
       <Chart build={build} height={190} label="Contribution of each forecast input" table={{ head: ['Input', 'Effect'], rows: items.map(i => [i.name, signedPct(i.v, 2)]) }} />
-      <div className="stack small" style={{ marginTop: 14 }}>
+      <div className="stack small" style={{ marginTop: 16 }}>
         <p>Momentum score {minus(a.momentum.score)} on a −1 to +1 scale.{!on && ' Not used.'}</p>
         <p>{l.data.sentimentSource === 'finbert' ? `News score ${minus(a.news)}.` : 'News score unavailable.'} News can move the average by at most {pct(l.cfg.tilts.news.cap * f.sigma, 1)}.</p>
         <p>{a.surface.smiles.length ? `Volatility ${pct(f.vol.forecast)}: options imply ${pct(f.vol.implied)}, history suggests ${pct(f.vol.realized)}.` : `Volatility ${pct(f.vol.forecast)}, from the stock’s own history.`}</p>
